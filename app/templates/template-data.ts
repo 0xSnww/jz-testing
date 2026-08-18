@@ -26,7 +26,6 @@ export type DivisionTemplateData = {
   servicesLead: string;
   services: Array<{ name: string; detail: string; href?: string }>;
   feature: {
-    eyebrow: string;
     title: string;
     description: string;
     media: string;
@@ -79,7 +78,6 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
       { name: "Final turnover", detail: "A cleared work area left ready for the trade that follows.", href: "/demolition/projects" },
     ],
     feature: {
-      eyebrow: "Comparable healthcare work",
       title: "Baptist Medical Arts Building",
       description:
         "Fourth-floor selective interior demolition completed overnight while hospital operations continued around the work.",
@@ -131,7 +129,6 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
       { name: "Residential cleanouts", detail: "Direct removal and hauling for full-property cleanout scopes.", href: "/waste-management/services/dumpster-rentals" },
     ],
     feature: {
-      eyebrow: "Contractor support",
       title: "The site stays productive when material keeps moving.",
       description:
         "JZ Waste Management coordinates containers, hauling, fencing, and labor around the contractor's schedule rather than treating each request as an isolated delivery.",
@@ -183,7 +180,6 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
       { name: "Concrete work", detail: "Concrete support coordinated with the demands of the wider project.", href: "/construction/services/subcontracting" },
     ],
     feature: {
-      eyebrow: "Field execution",
       title: "Built by people who understand the full site.",
       description:
         "The construction team works within the same operating system as JZ's demolition and waste companies, giving overlapping scopes a clearer handoff and a single standard of accountability.",
@@ -235,7 +231,6 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
       { name: "Redevelopment", detail: "Reposition existing property through a coordinated plan and delivery strategy.", href: "/development/projects" },
     ],
     feature: {
-      eyebrow: "Current public project story",
       title: "Workforce housing development",
       description:
         "A development direction built around acquisition, execution, and operation. Final client-review photography will replace social-source footage once the project library is approved.",

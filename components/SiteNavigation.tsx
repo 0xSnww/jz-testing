@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Phone } from "lucide-react";
+import { useEffect, type MouseEvent } from "react";
 import { divisionContacts, divisionLabels } from "@/app/content-data";
 import type { TemplateSlug } from "@/app/templates/template-data";
 
@@ -12,20 +15,78 @@ const groupLinks = [
   { label: "About", href: "/about" },
 ];
 
+function closeMobileMenu(event: MouseEvent<HTMLAnchorElement>) {
+  const menu = event.currentTarget.closest("details");
+  window.requestAnimationFrame(() => menu?.removeAttribute("open"));
+}
+
+/* A <details> menu stays open until its own summary is tapped again, which on a
+   phone means the only way out is a second precise tap. Close it on an outside
+   tap or Escape instead. */
+function useDismissableMenus() {
+  useEffect(() => {
+    const openMenus = () =>
+      Array.from(
+        document.querySelectorAll<HTMLDetailsElement>(
+          "details.mobile-menu[open], details.template-mobile-menu[open]",
+        ),
+      );
+
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      for (const menu of openMenus()) {
+        if (!menu.contains(target)) menu.removeAttribute("open");
+      }
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      for (const menu of openMenus()) {
+        menu.removeAttribute("open");
+        menu.querySelector("summary")?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+}
+
 function Brand({ href = "/#top" }: { href?: string }) {
   return (
-    <Link className="brand" href={href} aria-label="JZ Group home">
+    <a className="brand" href={href} aria-label="JZ Group home">
       <Image src="/media/brand-logo.webp" alt="JZ Group" width={164} height={82} priority sizes="112px" />
-    </Link>
+    </a>
   );
 }
 
+function GroupNavigationLink({
+  href,
+  label,
+  onClick,
+}: {
+  href: string;
+  label: string;
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  if (href.startsWith("/#")) return <a href={href} onClick={onClick}>{label}</a>;
+  return <Link href={href} onClick={onClick}>{label}</Link>;
+}
+
 export function GroupHeader() {
+  useDismissableMenus();
+
   return (
     <header className="site-header">
       <Brand />
       <nav className="desktop-nav" aria-label="Primary navigation">
-        {groupLinks.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
+        {groupLinks.map((item) => (
+          <GroupNavigationLink href={item.href} label={item.label} key={item.href} />
+        ))}
       </nav>
       <div className="header-actions">
         <a className="header-phone" href="tel:+13057932984"><Phone aria-hidden="true" size={14} />(305) 793-2984</a>
@@ -34,9 +95,16 @@ export function GroupHeader() {
       <details className="mobile-menu">
         <summary>Menu</summary>
         <nav aria-label="Mobile navigation">
-          {groupLinks.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
-          <a href="tel:+13057932984">(305) 793-2984</a>
-          <Link href="/contact">Send a scope</Link>
+          {groupLinks.map((item) => (
+            <GroupNavigationLink
+              href={item.href}
+              label={item.label}
+              key={item.href}
+              onClick={closeMobileMenu}
+            />
+          ))}
+          <a href="tel:+13057932984" onClick={closeMobileMenu}>(305) 793-2984</a>
+          <Link href="/contact" onClick={closeMobileMenu}>Send a scope</Link>
         </nav>
       </details>
     </header>
@@ -57,6 +125,7 @@ function divisionLinks(division: TemplateSlug) {
 }
 
 export function DivisionHeader({ division }: { division: TemplateSlug }) {
+  useDismissableMenus();
   const links = divisionLinks(division);
   const contact = divisionContacts[division];
 
@@ -73,9 +142,9 @@ export function DivisionHeader({ division }: { division: TemplateSlug }) {
       <details className="template-mobile-menu">
         <summary>Menu</summary>
         <nav aria-label={`${divisionLabels[division]} mobile navigation`}>
-          {links.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
-          <Link href={`/${division}/contact`}>Contact</Link>
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          {links.map((item) => <Link href={item.href} key={item.href} onClick={closeMobileMenu}>{item.label}</Link>)}
+          <Link href={`/${division}/contact`} onClick={closeMobileMenu}>Contact</Link>
+          <a href={`mailto:${contact.email}`} onClick={closeMobileMenu}>{contact.email}</a>
         </nav>
       </details>
     </header>

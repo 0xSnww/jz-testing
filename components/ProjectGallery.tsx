@@ -8,6 +8,7 @@ import { featuredProjects } from "@/app/data";
 import { displayHeading } from "@/app/display-text";
 
 type FeaturedProject = (typeof featuredProjects)[number];
+const DIALOG_CLOSE_MS = 200;
 
 export function ProjectGallery() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -37,7 +38,7 @@ export function ProjectGallery() {
       setActive(null);
       setClosing(false);
       openerRef.current?.focus();
-    }, 320);
+    }, DIALOG_CLOSE_MS);
   };
 
   return (
@@ -59,9 +60,7 @@ export function ProjectGallery() {
                 sizes="(max-width: 760px) 100vw, (max-width: 1180px) 50vw, 33vw"
                 style={{ objectPosition: project.imagePosition }}
               />
-              <span className="project-image-caption">{project.index} / {project.market}</span>
             </span>
-            <span className="project-tile-meta">{project.market} / {project.location}</span>
             <strong className="project-tile-title">{project.title}</strong>
             <ArrowUpRight aria-hidden="true" size={21} strokeWidth={1.5} />
           </button>
@@ -88,7 +87,6 @@ export function ProjectGallery() {
                 sizes="(max-width: 900px) 100vw, 58vw"
                 style={{ objectPosition: active.imagePosition }}
               />
-              <span>{active.market} / {active.location}</span>
             </div>
             <article className="project-dialog-copy">
               <h2>{displayHeading(active.title)}</h2>

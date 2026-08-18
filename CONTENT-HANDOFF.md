@@ -68,7 +68,7 @@ The four overview pages use `app/templates/template-data.ts`. Shared navigation 
 
 ## Replacing placeholders
 
-Every empty media area names the asset it expects. Add approved files under `public/media/`, then replace the matching `MediaPlaceholder` with `next/image` or the approved video component. Keep the current aspect ratio and responsive container so the page layout does not shift while media loads.
+Every empty media area names the asset it expects. Content-page imagery is routed through `JZMedia` (`components/JZMedia.tsx`), which picks an asset from its division/group maps based on the page's media label. Add approved files under `public/media/`, then point the matching `JZMedia` entry (or the page's template data) at the new file. Keep the current aspect ratio and responsive container so the page layout does not shift while media loads.
 
 Recommended first asset pass:
 

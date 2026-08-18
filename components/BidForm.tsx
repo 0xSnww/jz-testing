@@ -70,6 +70,9 @@ export function BidForm({ defaultDivision = "demolition" }: { defaultDivision?: 
 
   return (
     <form className="bid-form" onSubmit={submit} aria-busy={status.type === "submitting"}>
+      <div className="bid-form-header">
+        <strong>Start with the essentials.</strong>
+      </div>
       <div className="form-row">
         <label><FieldLabel required>Name</FieldLabel><input name="name" autoComplete="name" required /></label>
         <label><FieldLabel required>Work email</FieldLabel><input name="email" type="email" autoComplete="email" required /></label>

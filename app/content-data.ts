@@ -16,7 +16,6 @@ export type Specification = {
 
 export type ContentSection = {
   id: string;
-  eyebrow?: string;
   title: string;
   paragraphs?: string[];
   bullets?: string[];
@@ -37,7 +36,6 @@ export type ContentPageData = {
   division?: TemplateSlug;
   path: string;
   category: "company" | "values" | "safety" | "service" | "team" | "projects" | "sector" | "contact";
-  eyebrow: string;
   title: string;
   introduction: string;
   mediaLabel: string;
@@ -95,7 +93,6 @@ export const groupPages: Record<string, ContentPageData> = {
     key: "about",
     path: "about",
     category: "company",
-    eyebrow: "JZ Group / Company",
     title: "A family legacy built into one operating group.",
     introduction:
       "JZ Group brings demolition, construction, waste management, and development together so clients can move through complex work with fewer handoffs and one shared standard.",
@@ -104,7 +101,6 @@ export const groupPages: Record<string, ContentPageData> = {
     sections: [
       {
         id: "history",
-        eyebrow: "Our history",
         title: "Founder - Jorge Balseiro",
         paragraphs: [
           "Jorge Balseiro began his entrepreneurial journey in 1998 after arriving in the United States from Cuba with his family. His dedication and work ethic fueled the establishment of J.Z. Drywall Inc., a business known for quality and reliability.",
@@ -115,7 +111,6 @@ export const groupPages: Record<string, ContentPageData> = {
       },
       {
         id: "mission",
-        eyebrow: "Our mission",
         title: "High-quality work, coordinated from one group.",
         paragraphs: [
           "JZ Group provides high-quality services in demolition, construction, property development, and waste removal. Its professionals are committed to quality and efficiency on every project.",
@@ -124,14 +119,12 @@ export const groupPages: Record<string, ContentPageData> = {
       },
       {
         id: "leadership",
-        eyebrow: "Office leadership",
         title: "The company behind every handoff.",
         cards: leadershipCards,
         mediaLabel: "OFFICE LEADERSHIP PHOTO",
       },
       {
         id: "field",
-        eyebrow: "Field leadership",
         title: "Experience where the work happens.",
         paragraphs: [
           "JZ Group hires verified, experienced people and relies on field leadership to manage work according to project requirements, schedule, safety expectations, and the conditions around each scope.",
@@ -156,7 +149,6 @@ export const groupPages: Record<string, ContentPageData> = {
     key: "values",
     path: "values",
     category: "values",
-    eyebrow: "JZ Group / Standards",
     title: "Four companies. One standard for how the work gets done.",
     introduction:
       "The divisions have different responsibilities, but they operate around the same expectations: safety, integrity, excellence, and a positive impact on the communities around the work.",
@@ -164,7 +156,6 @@ export const groupPages: Record<string, ContentPageData> = {
     sections: [
       {
         id: "standards",
-        eyebrow: "Core values",
         title: "The commitments that travel across every division.",
         cards: [
           {
@@ -191,7 +182,6 @@ export const groupPages: Record<string, ContentPageData> = {
       },
       {
         id: "one-group",
-        eyebrow: "The operating model",
         title: "Specialists by trade, aligned by one standard.",
         paragraphs: [
           "JZ Demolition defines and clears the scope. JZ Waste Management keeps material and site logistics moving. JZ Construction carries the project into the build. JZ Development extends the view through planning, delivery, and long-term value.",
@@ -210,7 +200,6 @@ export const groupPages: Record<string, ContentPageData> = {
     key: "safety",
     path: "safety",
     category: "safety",
-    eyebrow: "JZ Group / Safety",
     title: "Safety is part of the deliverable.",
     introduction:
       "In active hospitals, occupied facilities, and complex commercial environments, safe work depends on planning, communication, controlled access, experienced supervision, and disciplined execution.",
@@ -218,7 +207,6 @@ export const groupPages: Record<string, ContentPageData> = {
     sections: [
       {
         id: "planning",
-        eyebrow: "Before work begins",
         title: "Plan around the building that remains active.",
         paragraphs: [
           "JZ's public operating approach begins with site assessment, hazard review, logistics planning, and clear definition of the work zone. Access, sequencing, material movement, occupied areas, and turnover requirements are considered before production begins.",
@@ -234,7 +222,6 @@ export const groupPages: Record<string, ContentPageData> = {
       },
       {
         id: "active-facilities",
-        eyebrow: "Active environments",
         title: "Control dust, noise, debris, and disruption.",
         paragraphs: [
           "JZ Demolition's current public service information describes barriers, containment methods, negative-air equipment, HEPA filtration, dust control, noise mitigation, and coordination with hospital staff and facility management for sensitive interior work.",
@@ -244,7 +231,6 @@ export const groupPages: Record<string, ContentPageData> = {
       },
       {
         id: "field-readiness",
-        eyebrow: "Field readiness",
         title: "Training and accountability at the point of work.",
         paragraphs: [
           "JZ Construction's public safety program states that field personnel use appropriate PPE and follow site-specific safety protocols. The workforce is described as maintaining CPR and first-aid credentials, OSHA 30-hour training, and equipment certifications for aerial lifts, forklifts, and telehandlers.",
@@ -262,7 +248,6 @@ export const groupPages: Record<string, ContentPageData> = {
     key: "projects",
     path: "projects",
     category: "projects",
-    eyebrow: "JZ Group / Work",
     title: "Browse the work by company and operating environment.",
     introduction:
       "The project library brings demolition sectors, construction markets, and development records into one clear path. Approved photography can replace every labeled media position without changing the page structure.",
@@ -270,7 +255,6 @@ export const groupPages: Record<string, ContentPageData> = {
     sections: [
       {
         id: "featured",
-        eyebrow: "Featured records",
         title: "The right proof, one click away.",
         cards: [
           {
@@ -295,7 +279,6 @@ export const groupPages: Record<string, ContentPageData> = {
       },
       {
         id: "markets",
-        eyebrow: "Explore by market",
         title: "Find the most comparable experience quickly.",
         cards: [
           { title: "Healthcare", subtitle: "50+ public project count", href: "/demolition/projects/healthcare" },
@@ -318,7 +301,6 @@ export const groupPages: Record<string, ContentPageData> = {
     key: "contact",
     path: "contact",
     category: "contact",
-    eyebrow: "JZ Group / Estimating",
     title: "Send the scope once. We will route it to the right company.",
     introduction:
       "Share the project type, location, facility status, timeline, and available documents. The group can route demolition, construction, waste management, and development inquiries from one intake.",
@@ -326,7 +308,6 @@ export const groupPages: Record<string, ContentPageData> = {
     sections: [
       {
         id: "contacts",
-        eyebrow: "Direct contacts",
         title: "Four service lanes. One phone number.",
         cards: [
           { title: "JZ Demolition", subtitle: "estimating@jzdemo.com", href: "mailto:estimating@jzdemo.com" },
@@ -357,7 +338,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "about",
     category: "company",
-    eyebrow: "JZ Demolition / Our story",
     title: "Demolition should clear the way forward, not become a roadblock.",
     introduction:
       "JZ Demolition is a South Florida demolition contractor built around clear communication, controlled execution, dependable scheduling, and respect for the people and property around the work.",
@@ -372,7 +352,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "founder",
-        eyebrow: "Company story",
         title: "Founder - Jorge Balseiro",
         paragraphs: [
           "Jorge Balseiro began his entrepreneurial journey in 1998 after arriving in the United States from Cuba with his family. His dedication and tireless work ethic fueled the establishment of J.Z. Drywall Inc., a business known for quality and reliability.",
@@ -383,7 +362,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "mission",
-        eyebrow: "Our mission",
         title: "Safe, efficient, reliable demolition without unnecessary stress.",
         paragraphs: [
           "JZ Demolition's mission is to simplify every phase of demolition through clear communication, transparent pricing, and professional execution from start to finish. The company is focused on dependable solutions that align with each client's schedule, budget, and project goals.",
@@ -392,7 +370,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "who-we-are",
-        eyebrow: "Who we are",
         title: "A hands-on partner for difficult scopes.",
         paragraphs: [
           "JZ Demolition works with contractors, developers, and property owners across South Florida. The team brings hands-on experience in structural demolition, selective interior demolition, site clearing, complete building removals, interior gut-outs, and debris hauling.",
@@ -401,7 +378,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "values",
-        eyebrow: "Core values",
         title: "The demolition difference is how the work is managed.",
         cards: [
           { title: "Integrity", description: "Honest communication, transparent pricing, clear proposals, realistic timelines, and straightforward updates." },
@@ -414,7 +390,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "relationships",
-        eyebrow: "How we work",
         title: "We tear down structures. We build relationships.",
         paragraphs: [
           "JZ Demolition believes a successful project begins with open communication, precise planning, and commitment to safety and client satisfaction. The goal is a professional, environmentally responsible service that makes the next phase easier for the project team.",
@@ -429,7 +404,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "team",
     category: "team",
-    eyebrow: "JZ Demolition / Team",
     title: "The people behind the planning, field control, and turnover.",
     introduction:
       "JZ Demolition's office and field teams coordinate permitting, documentation, estimating, scheduling, client communication, production, safety, and closeout across South Florida.",
@@ -437,7 +411,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "office",
-        eyebrow: "Office staff",
         title: "Structure behind the field operation.",
         paragraphs: [
           "The office team supports scheduling, permitting, documentation, estimating, project management, and client communication. That work keeps field operations organized, compliant, and aligned with the project schedule.",
@@ -463,7 +436,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "field",
-        eyebrow: "Field staff",
         title: "Experience at the point of execution.",
         paragraphs: [
           "JZ Demolition's field staff combines hands-on experience with a focus on safety, efficiency, quality, and respect for the client's schedule. Experienced project managers and superintendents lead structural and selective interior work in the field.",
@@ -489,7 +461,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "services/interior-demolition",
     category: "service",
-    eyebrow: "JZ Demolition / Interior demolition",
     title: "Precision removal inside active and sensitive buildings.",
     introduction:
       "Interior demolition is planned around what must stay: structure, adjacent finishes, building systems, facility operations, people, access, and the schedule for the next trade.",
@@ -502,7 +473,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "preparation",
-        eyebrow: "01 / Prepare",
         title: "Job-site preparation",
         paragraphs: [
           "Every interior selective-demolition project begins with planning, hazard assessment, and coordinated safety measures, especially in occupied or sensitive buildings. The team plans the removal of walls, ceilings, flooring, and mechanical systems while preserving structural integrity and limiting disruption to surrounding areas.",
@@ -512,7 +482,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "interior-gut",
-        eyebrow: "02 / Clear",
         title: "Interior gut",
         paragraphs: [
           "Complete interior-gut services cover commercial, residential, and institutional spaces, with particular experience in active healthcare environments. Scope can include drywall, flooring, fixtures, ceilings, finishes, and interior systems.",
@@ -522,7 +491,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "selective",
-        eyebrow: "03 / Select",
         title: "Selective interior demolition",
         paragraphs: [
           "Selective demolition removes specific components while preserving surrounding structures and active systems. The work can range from limited renovations to full-floor gut-outs in hospitals, medical facilities, offices, and commercial buildings.",
@@ -545,7 +513,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "services/total-demolition",
     category: "service",
-    eyebrow: "JZ Demolition / Total demolition",
     title: "Controlled structural removal from first survey to final cleanup.",
     introduction:
       "Total-demolition work begins with assessment, utility coordination, environmental review, permitting, logistics, and a sequence that protects surrounding property and prepares the site for its next use.",
@@ -553,7 +520,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "preparation",
-        eyebrow: "01 / Prepare",
         title: "Job-site preparation",
         paragraphs: [
           "Before equipment moves on site, JZ describes completing hazard assessments, utility verification, environmental evaluation, access planning, and logistics review. The team coordinates utility disconnections, barricades, fencing, and the removal of initial obstructions to establish a controlled work area.",
@@ -563,7 +529,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "selective-total",
-        eyebrow: "02 / Separate",
         title: "Selective total demolition",
         paragraphs: [
           "Selective total demolition can remove specific portions of commercial, industrial, or residential structures while protecting the areas that remain. The work includes structural separation, debris removal, and final cleanup.",
@@ -572,7 +537,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "complete-removal",
-        eyebrow: "03 / Remove",
         title: "Complete structural demolition",
         paragraphs: [
           "Complete structural demolition covers planning, permitting, equipment, personnel, teardown, material handling, and site cleanup. Detailed sequencing and on-site management support structures of different sizes and complexity.",
@@ -595,7 +559,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "services/concrete-work",
     category: "service",
-    eyebrow: "JZ Demolition / Concrete work",
     title: "Scan first. Cut precisely. Restore with confidence.",
     introduction:
       "Concrete scanning, cutting, selective removal, pour-backs, and repairs are coordinated around structural integrity, hidden building systems, dust and vibration control, and the needs of active facilities.",
@@ -603,7 +566,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "scanning",
-        eyebrow: "01 / Locate",
         title: "Concrete scanning",
         paragraphs: [
           "JZ's concrete scanning service uses Ground-Penetrating Radar technology to locate embedded utilities, reinforcement, conduit, and post-tension cables before cutting, coring, or removal begins.",
@@ -613,7 +575,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "cutting",
-        eyebrow: "02 / Cut",
         title: "Concrete cutting",
         paragraphs: [
           "Walls, slabs, floors, and new openings are cut with precision tools selected for the scope. Each operation is planned around adjacent structure, dust, debris, vibration, access, and ongoing activity around the work.",
@@ -622,7 +583,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "repairs",
-        eyebrow: "03 / Restore",
         title: "Concrete repairs",
         paragraphs: [
           "Concrete repair can address surface cracks, spalling, weakened slabs, walls, columns, trench work, and other corrective scopes. The process begins with assessment and selection of a repair strategy appropriate to the condition.",
@@ -645,7 +605,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "services/waste-hauling",
     category: "service",
-    eyebrow: "JZ Demolition / In-house hauling",
     title: "Demolition and debris movement under one coordinated plan.",
     introduction:
       "JZ Demolition uses in-house dumpsters, hauling trucks, and waste-management support to move debris with the demolition sequence instead of waiting on an unrelated third party.",
@@ -653,7 +612,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "self-service",
-        eyebrow: "01 / Control",
         title: "Self-performed hauling support",
         paragraphs: [
           "In-house equipment and personnel give the demolition team greater control of schedule, safety, site cleanliness, and material movement. Debris can be removed as production advances so work areas remain organized and clear.",
@@ -663,7 +621,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "leed",
-        eyebrow: "02 / Document",
         title: "LEED-aligned material tracking",
         paragraphs: [
           "The public JZ waste-hauling program describes material sorting, load tracking, documentation, and project-specific waste-management planning intended to support green-building and LEED requirements.",
@@ -672,7 +629,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "rentals",
-        eyebrow: "03 / Support",
         title: "Dumpster and container rentals",
         paragraphs: [
           "Containers support commercial, residential, renovation, construction, and demolition scopes across South Florida. Placement, service, swaps, pickup, and disposal are coordinated around jobsite access and production needs.",
@@ -698,7 +654,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "projects",
     category: "projects",
-    eyebrow: "JZ Demolition / Portfolio",
     title: "Demolition experience organized around the environment.",
     introduction:
       "JZ Demolition's public portfolio spans healthcare, education, business and community, retail and entertainment, along with commercial, industrial, and residential work across South Florida.",
@@ -706,7 +661,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "sectors",
-        eyebrow: "View by sector",
         title: "Go directly to the work that is most comparable.",
         cards: [
           { title: "Healthcare", subtitle: "50+ projects completed", description: "Sensitive medical environments, active hospitals, clinic clear-outs, and occupied interior renovation work.", href: "/demolition/projects/healthcare" },
@@ -717,7 +671,6 @@ const demolitionPages: ContentPageData[] = [
       },
       {
         id: "approach",
-        eyebrow: "Across the portfolio",
         title: "The same standard at every scale.",
         paragraphs: [
           "From selective interior tear-outs to complete structural removals, JZ approaches each project around safety, quality, environmental responsibility, modern equipment, and a clean site prepared for the next construction phase.",
@@ -733,7 +686,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "projects/healthcare",
     category: "sector",
-    eyebrow: "JZ Demolition / Healthcare",
     title: "Precision in progress.",
     introduction:
       "Healthcare demolition is performed in environments where patient care, staff movement, building systems, and essential services may continue directly beside the work.",
@@ -746,7 +698,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "experience",
-        eyebrow: "Healthcare experience",
         title: "Work planned around spaces of healing.",
         paragraphs: [
           "JZ Demolition specializes in sensitive medical environments, from interior-floor renovations to clinic clear-outs. Crews coordinate closely with facility stakeholders and contractors to reduce disruption to patients, staff, access, and essential services.",
@@ -776,7 +727,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "projects/education",
     category: "sector",
-    eyebrow: "JZ Demolition / Education",
     title: "Building tomorrow starts with a controlled first phase.",
     introduction:
       "Educational demolition requires clean work zones, deliberate sequencing, and communication that protects students, staff, campus operations, and the schedule for renovation.",
@@ -789,7 +739,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "experience",
-        eyebrow: "Education experience",
         title: "Modern learning environments begin with precise removal.",
         paragraphs: [
           "JZ's education work ranges from classroom renovation to full-building interior gut scopes. The team coordinates with school administrators, contractors, and project stakeholders to limit disruption while maintaining safety and cleanliness.",
@@ -816,7 +765,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "projects/business-community",
     category: "sector",
-    eyebrow: "JZ Demolition / Business and community",
     title: "Built for business continuity.",
     introduction:
       "Office, restaurant, residential, mixed-use, and community demolition scopes are coordinated around productivity, neighboring occupants, property operations, access, and the project schedule.",
@@ -829,7 +777,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "experience",
-        eyebrow: "Commercial experience",
         title: "Transform the space without losing control of the building.",
         paragraphs: [
           "JZ performs interior demolition for offices, corporate spaces, restaurants, housing, mixed-use property, and community environments. Work ranges from reconfiguration to full interior renovation and is coordinated with property managers and contractors.",
@@ -857,7 +804,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "projects/retail-entertainment",
     category: "sector",
-    eyebrow: "JZ Demolition / Retail and entertainment",
     title: "Transforming customer environments with controlled execution.",
     introduction:
       "Retail and entertainment work is planned around patrons, neighboring tenants, access, property operations, cleanliness, and the deadlines that shape openings and renovations.",
@@ -870,7 +816,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "experience",
-        eyebrow: "Retail experience",
         title: "Clear the path for the next customer experience.",
         paragraphs: [
           "JZ supports store renovations, shopping environments, fitness facilities, entertainment spaces, and complex clear-outs. The team coordinates with property managers, developers, contractors, and adjacent businesses to maintain safe, clean conditions and limit interruption.",
@@ -896,7 +841,6 @@ const demolitionPages: ContentPageData[] = [
     division: "demolition",
     path: "contact",
     category: "contact",
-    eyebrow: "JZ Demolition / Estimating",
     title: "Have a demolition question? Bring the team into the scope early.",
     introduction:
       "Send plans, project conditions, bid dates, access constraints, and the demolition limits. Estimating can help route interior, total, concrete, and hauling inquiries.",
@@ -904,7 +848,6 @@ const demolitionPages: ContentPageData[] = [
     sections: [
       {
         id: "direct",
-        eyebrow: "Direct contact",
         title: "JZ Demolition",
         paragraphs: [
           "Email: estimating@jzdemo.com",
@@ -930,7 +873,6 @@ const wastePages: ContentPageData[] = [
     division: "waste-management",
     path: "about",
     category: "company",
-    eyebrow: "JZ Waste Management / Our story",
     title: "Reliable site support when the project needs it most.",
     introduction:
       "JZ Waste Management supports contractors, businesses, property owners, and homeowners with dumpsters, debris hauling, temporary fencing, recycling, and labor across South Florida.",
@@ -938,7 +880,6 @@ const wastePages: ContentPageData[] = [
     sections: [
       {
         id: "who-we-are",
-        eyebrow: "Who we are",
         title: "More than a dumpster rental company.",
         paragraphs: [
           "Every jobsite and cleanup comes with its own access, timing, and material challenges. JZ Waste Management has built its service around being available when the project needs support, from container delivery and debris hauling to temporary fencing and hands-on cleanup.",
@@ -948,7 +889,6 @@ const wastePages: ContentPageData[] = [
       },
       {
         id: "mission",
-        eyebrow: "Our mission",
         title: "Make cleanup simple and dependable.",
         paragraphs: [
           "JZ Waste Management's mission is to deliver waste removal and site services with clear pricing, reliable response, and professional support. The company emphasizes no hidden fees, no unnecessary delays, and solutions aligned with the project's timeline and budget.",
@@ -957,7 +897,6 @@ const wastePages: ContentPageData[] = [
       },
       {
         id: "reliability",
-        eyebrow: "Driven by reliability",
         title: "A hands-on team built for difficult site work.",
         paragraphs: [
           "The team delivers dumpsters, clears debris, secures job sites, and provides labor support with an emphasis on consistency, safety, and on-time service. Dependable equipment and a direct operating model help make cleanup more predictable.",
@@ -978,7 +917,6 @@ const wastePages: ContentPageData[] = [
     division: "waste-management",
     path: "team",
     category: "team",
-    eyebrow: "JZ Waste Management / Team",
     title: "The people who keep containers, material, and site support moving.",
     introduction:
       "The current public team page does not list individual profiles. This structure is ready for approved dispatch, driver, field-support, and leadership photography and bios without inventing names or credentials.",
@@ -986,7 +924,6 @@ const wastePages: ContentPageData[] = [
     sections: [
       {
         id: "operations",
-        eyebrow: "Operations",
         title: "One service team, coordinated around the site.",
         paragraphs: [
           "JZ Waste Management describes itself as a hands-on operation supporting container delivery, debris hauling, temporary fencing, material sorting, and jobsite cleanup. The team works across South Florida with contractors, businesses, and property owners.",
@@ -1006,7 +943,6 @@ const wastePages: ContentPageData[] = [
     division: "waste-management",
     path: "services/dumpster-rentals",
     category: "service",
-    eyebrow: "JZ Waste Management / Dumpster rentals",
     title: "No hidden fees. Clean bins. Reliable service.",
     introduction:
       "Roll-off dumpsters for construction, demolition, roofing, renovation, concrete disposal, and large property cleanouts across Miami, Fort Lauderdale, West Palm Beach, and surrounding South Florida communities.",
@@ -1019,7 +955,6 @@ const wastePages: ContentPageData[] = [
     sections: [
       {
         id: "service",
-        eyebrow: "Reliable dumpster service",
         title: "Sized, placed, and serviced around the project.",
         paragraphs: [
           "JZ offers multiple dumpster sizes and flexible rental options for residential and commercial work. Fast delivery, clear pickup schedules, and upfront pricing are intended to make waste removal predictable.",
@@ -1029,7 +964,6 @@ const wastePages: ContentPageData[] = [
       },
       {
         id: "sizes",
-        eyebrow: "Container guide",
         title: "Choose the right capacity and footprint.",
         specifications: [
           {
@@ -1069,7 +1003,6 @@ const wastePages: ContentPageData[] = [
     division: "waste-management",
     path: "services/temporary-fencing",
     category: "service",
-    eyebrow: "JZ Waste Management / Temporary fencing",
     title: "Durable fencing. Fair pricing. On-time site protection.",
     introduction:
       "Temporary fence rentals for active construction and demolition sites across South Florida, including delivery, setup, removal, flexible rental periods, and optional privacy screening.",
@@ -1082,7 +1015,6 @@ const wastePages: ContentPageData[] = [
     sections: [
       {
         id: "service",
-        eyebrow: "Site security",
         title: "Control access, protect material, and define the work zone.",
         paragraphs: [
           "JZ provides 6-foot and 8-foot temporary fence panels for construction sites in Miami, Fort Lauderdale, West Palm Beach, and surrounding South Florida areas. Applications include equipment protection, material security, controlled access, dust control, privacy, and separation from hazardous zones.",
@@ -1092,7 +1024,6 @@ const wastePages: ContentPageData[] = [
       },
       {
         id: "panel-options",
-        eyebrow: "Panel guide",
         title: "Four panel formats for different site conditions.",
         specifications: [
           { title: "6 ft high x 5 ft wide", dimensions: ["6 ft height", "5 ft width"], bestFor: ["Compact construction spaces", "Controlled walkways and entry points", "Smaller work areas and material protection", "Restricted-access zones"] },
@@ -1117,7 +1048,6 @@ const wastePages: ContentPageData[] = [
     division: "waste-management",
     path: "services/general-labor",
     category: "service",
-    eyebrow: "JZ Waste Management / General labor",
     title: "Clean work. Fast results. Trusted site support.",
     introduction:
       "Semi-skilled labor for cleanup, debris movement, material handling, egress maintenance, dust-control support, and day-to-day site organization across South Florida.",
@@ -1125,7 +1055,6 @@ const wastePages: ContentPageData[] = [
     sections: [
       {
         id: "support",
-        eyebrow: "Reliable labor support",
         title: "Extra hands for the work that keeps a site productive.",
         paragraphs: [
           "JZ laborers support construction and demolition projects with sweeping, mopping, debris pickup, material movement, common-area maintenance, sticky-mat service, and clear egress routes.",
@@ -1135,7 +1064,6 @@ const wastePages: ContentPageData[] = [
       },
       {
         id: "services",
-        eyebrow: "Services offered",
         title: "Three practical ways to support the field team.",
         cards: [
           { title: "General cleaning", description: "Sweeping, mopping, egress maintenance, sticky-mat service, and upkeep of common areas." },
@@ -1158,7 +1086,6 @@ const wastePages: ContentPageData[] = [
     division: "waste-management",
     path: "services/recycling",
     category: "service",
-    eyebrow: "JZ Waste Management / Recycling",
     title: "Responsible recycling. Reliable service. Real material recovery.",
     introduction:
       "Construction scrap-metal recycling focused on steel, aluminum, and copper generated by demolition and construction projects across South Florida.",
@@ -1166,7 +1093,6 @@ const wastePages: ContentPageData[] = [
     sections: [
       {
         id: "recycling",
-        eyebrow: "Material recovery",
         title: "Keep valuable metal in the supply chain.",
         paragraphs: [
           "JZ collects, separates, and hauls construction-specific metal from project sites so steel, aluminum, and copper can be processed and returned to the supply chain when possible.",
@@ -1176,7 +1102,6 @@ const wastePages: ContentPageData[] = [
       },
       {
         id: "leed",
-        eyebrow: "Sustainability",
         title: "Recycling aligned with project documentation goals.",
         paragraphs: [
           "JZ's public recycling program describes landfill diversion and material tracking intended to support LEED Construction Waste Management and Materials and Resources goals.",
@@ -1198,7 +1123,6 @@ const wastePages: ContentPageData[] = [
     division: "waste-management",
     path: "contact",
     category: "contact",
-    eyebrow: "JZ Waste Management / Dispatch",
     title: "Tell us the site, material, access, and schedule.",
     introduction:
       "Request container service, a swap, hauling, temporary fencing, recycling, or site-support labor through one project intake.",
@@ -1206,7 +1130,6 @@ const wastePages: ContentPageData[] = [
     sections: [
       {
         id: "direct",
-        eyebrow: "Direct contact",
         title: "JZ Waste Management",
         paragraphs: [
           "Email: estimating@jzwastemanagement.com",
@@ -1232,7 +1155,6 @@ const constructionPages: ContentPageData[] = [
     division: "construction",
     path: "about",
     category: "company",
-    eyebrow: "JZ Construction / Our story",
     title: "A construction company grown from disciplined field execution.",
     introduction:
       "JZ Construction developed from a trade-contractor foundation into an integrated general-contracting and subcontracting platform serving healthcare, commercial, mixed-use, and specialty work across South Florida.",
@@ -1247,7 +1169,6 @@ const constructionPages: ContentPageData[] = [
     sections: [
       {
         id: "story",
-        eyebrow: "Company story",
         title: "Built from accountability, responsiveness, and control.",
         paragraphs: [
           "JZ Construction grew from the disciplined management, clear communication, and dependable field performance established through JZ's demolition work. Clients increasingly relied on the team to manage complex scopes and coordinate beyond a single trade.",
@@ -1258,7 +1179,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "mission",
-        eyebrow: "Our mission",
         title: "Make the building process clear, reliable, and well managed.",
         paragraphs: [
           "JZ Construction guides clients from consulting and preconstruction through ground-up work, renovation, specialty trades, and final delivery. Clear communication, transparent expectations, and professional execution are intended to reduce confusion and delay.",
@@ -1267,7 +1187,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "values",
-        eyebrow: "Core values",
         title: "Confidence is built before the finished space.",
         cards: [
           { title: "Integrity", description: "Clear proposals, realistic schedules, honest communication, and dependable follow-through." },
@@ -1280,7 +1199,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "relationships",
-        eyebrow: "How we work",
         title: "Construction is a partnership, not a handoff.",
         paragraphs: [
           "JZ Construction focuses on long-term relationships with owners, contractors, consultants, and communities. Planning, coordination, consulting, and field management are used to keep the client's goals visible from the first conversation through final completion.",
@@ -1295,7 +1213,6 @@ const constructionPages: ContentPageData[] = [
     division: "construction",
     path: "team",
     category: "team",
-    eyebrow: "JZ Construction / Team",
     title: "Technology, field knowledge, and clear leadership in one team.",
     introduction:
       "JZ Construction's office and field professionals support preconstruction modeling, estimating, scheduling, digital project management, procurement, permitting, trade coordination, field supervision, and project delivery.",
@@ -1303,7 +1220,6 @@ const constructionPages: ContentPageData[] = [
     sections: [
       {
         id: "office",
-        eyebrow: "Office staff",
         title: "The planning structure behind the jobsite.",
         paragraphs: [
           "The office team coordinates scheduling, permitting, documentation, procurement, estimating, project management, and client communication. Modern construction platforms and real-time information support clearer decisions and more predictable delivery.",
@@ -1318,7 +1234,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "field",
-        eyebrow: "Field staff",
         title: "Experienced leadership at the point of work.",
         paragraphs: [
           "The field team manages ground-up construction, interior build-outs, and specialty trade work around safety, efficiency, craftsmanship, the project plan, and the client's vision.",
@@ -1341,7 +1256,6 @@ const constructionPages: ContentPageData[] = [
     division: "construction",
     path: "services/general-contracting",
     category: "service",
-    eyebrow: "JZ Construction / General contracting",
     title: "Clarity before construction. Control through delivery.",
     introduction:
       "Preconstruction, project management, owner representation, consulting, and safety oversight coordinated as one general-contracting service lane.",
@@ -1349,7 +1263,6 @@ const constructionPages: ContentPageData[] = [
     sections: [
       {
         id: "preconstruction",
-        eyebrow: "01 / Preconstruction",
         title: "Align scope, cost, schedule, and logistics before work begins.",
         paragraphs: [
           "JZ works with owners, architects, and engineers on cost estimating, budgeting, constructability review, design-document evaluation, value analysis, risk identification, and procurement planning.",
@@ -1359,7 +1272,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "project-management",
-        eyebrow: "02 / Project management",
         title: "Hands-on leadership through every phase.",
         paragraphs: [
           "Project managers coordinate trades, schedules, resources, subcontractors, quality control, owners, designers, and field teams. Cost tracking, change management, documentation, and detailed scheduling keep responsibilities and decisions visible.",
@@ -1368,7 +1280,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "owners-rep",
-        eyebrow: "03 / Owner representation",
         title: "An extension of the owner's team.",
         paragraphs: [
           "Owner's Representative and consulting services protect the client's interests across planning, budgeting, scheduling, contractor coordination, contractual requirements, and financial expectations.",
@@ -1377,7 +1288,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "safety",
-        eyebrow: "04 / Safety",
         title: "A site-specific program supported by accountability.",
         paragraphs: [
           "JZ Construction describes a safety program built around training, accountability, applicable OSHA requirements, safety meetings, job-hazard analysis, site inspection, corrective action, and active participation from management and field personnel.",
@@ -1392,7 +1302,6 @@ const constructionPages: ContentPageData[] = [
     division: "construction",
     path: "services/subcontracting",
     category: "service",
-    eyebrow: "JZ Construction / Subcontracting",
     title: "In-house trade capability with one standard of field control.",
     introduction:
       "Drywall and framing, acoustical ceilings, wall protection, Division 10 specialties, concrete work, and waste support coordinated inside one subcontracting platform.",
@@ -1400,7 +1309,6 @@ const constructionPages: ContentPageData[] = [
     sections: [
       {
         id: "drywall",
-        eyebrow: "01 / Drywall",
         title: "Framing through finish.",
         paragraphs: [
           "JZ provides metal and wood framing, insulation, backing, drywall installation, taping, and finish work. Layout, code-compliant systems, sound control, energy performance, and in-wall support are coordinated with architectural and specialty requirements.",
@@ -1410,7 +1318,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "act",
-        eyebrow: "02 / ACT",
         title: "Acoustical ceiling systems.",
         paragraphs: [
           "Scope includes layout, suspension systems, specialty ceiling configurations, acoustical panels, and tile installation for commercial and institutional spaces.",
@@ -1419,7 +1326,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "specialties",
-        eyebrow: "03 / Wall protection and Division 10",
         title: "Durability for healthcare and high-traffic interiors.",
         paragraphs: [
           "JZ installs wall panels, corner guards, handrails, and impact-resistant wall-protection systems for healthcare and hospital environments where durability, safety, hygiene, and patient support are critical.",
@@ -1428,7 +1334,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "concrete",
-        eyebrow: "04 / Concrete",
         title: "Scanning, selective removal, pour-backs, and repair.",
         paragraphs: [
           "Concrete services begin with scanning for embedded utilities, reinforcement, and post-tension systems. Controlled removal, slab penetrations, trenches, pour-backs, reinforcement, preparation, and finishing are coordinated around the engineer's requirements and surrounding construction.",
@@ -1436,7 +1341,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "waste",
-        eyebrow: "05 / Waste",
         title: "In-house roll-off and hauling support.",
         paragraphs: [
           "Container delivery, scheduled and on-demand hauling, and responsible disposal are coordinated around the construction schedule. Direct control can reduce downtime, simplify logistics, and maintain cleaner, safer job sites.",
@@ -1444,7 +1348,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "safety",
-        eyebrow: "06 / Safety",
         title: "Training, certification, and active oversight.",
         paragraphs: [
           "JZ's public subcontracting program states that field personnel use appropriate PPE and follow site-specific safety requirements. The workforce is described as maintaining CPR and first-aid credentials, OSHA 30-hour training, and equipment certifications for aerial lifts, forklifts, and telehandlers, supported by toolbox talks and safety oversight.",
@@ -1459,7 +1362,6 @@ const constructionPages: ContentPageData[] = [
     division: "construction",
     path: "projects",
     category: "projects",
-    eyebrow: "JZ Construction / Portfolio",
     title: "Construction work organized for rapid project review.",
     introduction:
       "The current public portfolio centers on healthcare and commercial work. This page is ready for approved project photography, detailed case records, and client-authorized scope information.",
@@ -1467,7 +1369,6 @@ const constructionPages: ContentPageData[] = [
     sections: [
       {
         id: "sectors",
-        eyebrow: "View by sector",
         title: "Two clear paths into the current public record.",
         cards: [
           { title: "Healthcare", subtitle: "50+ public project count", description: "Medical build-outs and clinic renovations in sensitive, active environments.", href: "/construction/projects/healthcare" },
@@ -1476,7 +1377,6 @@ const constructionPages: ContentPageData[] = [
       },
       {
         id: "delivery",
-        eyebrow: "Integrated delivery",
         title: "General contracting and self-performed scopes in one view.",
         paragraphs: [
           "JZ Construction combines planning and project management with in-house drywall, framing, ceilings, specialties, concrete, and waste support. That operating model gives reviewers one place to understand both management capability and field execution.",
@@ -1492,7 +1392,6 @@ const constructionPages: ContentPageData[] = [
     division: "construction",
     path: "projects/healthcare",
     category: "sector",
-    eyebrow: "JZ Construction / Healthcare",
     title: "Precision construction in environments built around care.",
     introduction:
       "Healthcare construction is coordinated around patients, staff, essential services, facility requirements, sensitive equipment, cleanliness, and the operations that continue around the work.",
@@ -1505,7 +1404,6 @@ const constructionPages: ContentPageData[] = [
     sections: [
       {
         id: "experience",
-        eyebrow: "Healthcare experience",
         title: "Build-outs and renovations planned around essential operations.",
         paragraphs: [
           "JZ Construction works in sensitive medical environments, including interior floor build-outs and complete clinic renovations. Crews coordinate with the project and facility teams to limit disruption to patients, staff, access, and essential services.",
@@ -1531,7 +1429,6 @@ const constructionPages: ContentPageData[] = [
     division: "construction",
     path: "projects/commercial",
     category: "sector",
-    eyebrow: "JZ Construction / Commercial",
     title: "Construction for the places where business keeps moving.",
     introduction:
       "Retail, entertainment, office, and active commercial projects are coordinated around property operations, customers, neighboring tenants, schedule, safety, and the finished experience.",
@@ -1544,7 +1441,6 @@ const constructionPages: ContentPageData[] = [
     sections: [
       {
         id: "experience",
-        eyebrow: "Commercial experience",
         title: "Build and transform high-traffic spaces with control.",
         paragraphs: [
           "JZ's commercial construction work includes interior store build-outs, retail and entertainment environments, office support, and active commercial facilities. The team coordinates with owners, property managers, developers, contractors, and surrounding businesses.",
@@ -1570,7 +1466,6 @@ const constructionPages: ContentPageData[] = [
     division: "construction",
     path: "contact",
     category: "contact",
-    eyebrow: "JZ Construction / Preconstruction",
     title: "Bring us into the scope before the field decisions become expensive.",
     introduction:
       "Send plans, project conditions, delivery expectations, bid dates, and the services under consideration. JZ can route general-contracting and subcontracting inquiries from one intake.",
@@ -1578,7 +1473,6 @@ const constructionPages: ContentPageData[] = [
     sections: [
       {
         id: "direct",
-        eyebrow: "Direct contact",
         title: "JZ Construction",
         paragraphs: [
           "Email: estimating@jzconstruction.com",
@@ -1597,7 +1491,6 @@ const developmentPages: ContentPageData[] = [
     division: "development",
     path: "about",
     category: "company",
-    eyebrow: "JZ Development / About",
     title: "Development built around long-term value and community.",
     introduction:
       "JZ Development is a Miami-based development company focused on residential, commercial, mixed-use, workforce-housing, luxury, and entertainment opportunities across South Florida.",
@@ -1610,7 +1503,6 @@ const developmentPages: ContentPageData[] = [
     sections: [
       {
         id: "mission",
-        eyebrow: "Our mission",
         title: "Create safe, welcoming, and sustainable places.",
         paragraphs: [
           "JZ Development's public mission is to deliver high-quality affordable and luxury development across mixed-use, workforce-housing, and entertainment spaces.",
@@ -1620,7 +1512,6 @@ const developmentPages: ContentPageData[] = [
       },
       {
         id: "experience",
-        eyebrow: "Experience",
         title: "From opportunity through completion.",
         paragraphs: [
           "The public site describes more than 20 years of combined real-estate-development experience and a team capable of guiding land acquisition, project planning, design, construction oversight, partnerships, and property management.",
@@ -1629,7 +1520,6 @@ const developmentPages: ContentPageData[] = [
       },
       {
         id: "values",
-        eyebrow: "Values",
         title: "Integrity, innovation, and collaboration.",
         cards: [
           { title: "Integrity", description: "Transparent, honest communication across partnerships, planning, and project delivery." },
@@ -1639,7 +1529,6 @@ const developmentPages: ContentPageData[] = [
       },
       {
         id: "team",
-        eyebrow: "Office staff",
         title: "Leadership across the development lifecycle.",
         cards: [
           { title: "Alexander DeArmas", subtitle: "President", description: "Leads JZ strategy, growth, operations, innovation, and the entrepreneurial family legacy established with Jorge Balseiro." },
@@ -1661,7 +1550,6 @@ const developmentPages: ContentPageData[] = [
     division: "development",
     path: "projects",
     category: "projects",
-    eyebrow: "JZ Development / Portfolio",
     title: "South Florida residential development in the public record.",
     introduction:
       "The current public portfolio lists boutique and waterfront condominium developments in Coral Gables and Fort Lauderdale. Final project attribution, status, and image rights should be confirmed before launch.",
@@ -1669,7 +1557,6 @@ const developmentPages: ContentPageData[] = [
     sections: [
       {
         id: "portfolio",
-        eyebrow: "Current public portfolio",
         title: "Projects listed across Coral Gables and Las Olas.",
         cards: [
           {
@@ -1712,7 +1599,6 @@ const developmentPages: ContentPageData[] = [
       },
       {
         id: "lifecycle",
-        eyebrow: "Development platform",
         title: "Acquire, plan, oversee, and manage.",
         paragraphs: [
           "JZ Development's broader public positioning covers land acquisition, project planning, construction oversight, property management, partnership, and investment conversations.",
@@ -1730,7 +1616,6 @@ const developmentPages: ContentPageData[] = [
     division: "development",
     path: "contact",
     category: "contact",
-    eyebrow: "JZ Development / Partnerships",
     title: "Start with the opportunity and the people behind it.",
     introduction:
       "Schedule a consultation to discuss development opportunities, partnerships, investment, planning, construction oversight, and the long-term direction of a property.",
@@ -1738,7 +1623,6 @@ const developmentPages: ContentPageData[] = [
     sections: [
       {
         id: "meeting",
-        eyebrow: "Schedule a meeting",
         title: "Discuss a potential partnership.",
         paragraphs: [
           "JZ Development invites owners, partners, and investors to meet the team and discuss opportunities that can contribute to the continued growth of Miami and South Florida.",

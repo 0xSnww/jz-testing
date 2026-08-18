@@ -18,6 +18,19 @@ test("homepage presents the JZ operating group with real field proof", async ({ 
   await expect(page.locator(".metric-contact .bid-form")).toHaveCount(1);
   await expect(page.locator(".metric-logo")).toHaveCount(10);
 
+  const polishStyles = await page.evaluate(() => ({
+    statementFrame: getComputedStyle(document.querySelector(".metric-statement")!, "::after").display,
+    processBorder: getComputedStyle(document.querySelector(".metric-process")!).borderTopWidth,
+    proofBorder: getComputedStyle(document.querySelector(".metric-proof-grid")!).borderTopWidth,
+    proofDivider: getComputedStyle(document.querySelectorAll(".metric-proof-grid > a")[1]!).borderLeftWidth,
+  }));
+  expect(polishStyles).toEqual({
+    statementFrame: "none",
+    processBorder: "0px",
+    proofBorder: "0px",
+    proofDivider: "0px",
+  });
+
   await expect(page.getByText(/ASSETS? PENDING/i)).toHaveCount(0);
   await expect(page.getByText(/PROJECT PHOTO/i)).toHaveCount(0);
   await expect(page.getByText(/content review/i)).toHaveCount(0);
@@ -48,6 +61,7 @@ test("homepage presents the JZ operating group with real field proof", async ({ 
 test("mobile presentation copy is centered while form fields stay scannable", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "Mobile layout only");
   await page.goto("/");
+  await expect(page.locator(".division-stack")).toHaveClass(/division-stack--static/);
 
   for (const selector of [
     ".compact-hero-intro",
@@ -86,6 +100,24 @@ test("mobile presentation copy is centered while form fields stay scannable", as
   }
 });
 
+test("mobile menus close after in-page navigation", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "Mobile navigation only");
+
+  await page.goto("/");
+  const groupMenu = page.locator(".mobile-menu");
+  await groupMenu.locator("summary").click();
+  await groupMenu.locator('a[href="/#companies"]').click();
+  await expect(page).toHaveURL(/\/#companies$/);
+  await expect(groupMenu).not.toHaveAttribute("open", "");
+
+  await page.goto("/demolition");
+  const divisionMenu = page.locator(".template-mobile-menu");
+  await divisionMenu.locator("summary").click();
+  await divisionMenu.locator('a[href="/demolition#capabilities"]').click();
+  await expect(page).toHaveURL(/\/demolition#capabilities$/);
+  await expect(divisionMenu).not.toHaveAttribute("open", "");
+});
+
 test("hero tells four phases at a deliberate scroll pace", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile", "Desktop scroll choreography");
   await page.goto("/");
@@ -98,6 +130,8 @@ test("hero tells four phases at a deliberate scroll pace", async ({ page }, test
 
   const travel = heroHeight - viewportHeight;
   const checkpoints = [0.08, 0.32, 0.6, 0.8];
+  await expect(page.locator(".compact-hero-chapter-structure")).toHaveCount(0);
+  await expect(page.locator(".compact-hero-chapter-kicker")).toHaveCount(0);
 
   for (let index = 0; index < checkpoints.length; index += 1) {
     await page.evaluate((y) => window.scrollTo(0, y), travel * checkpoints[index]);
@@ -107,16 +141,21 @@ test("hero tells four phases at a deliberate scroll pace", async ({ page }, test
 
     const activeCard = await page.locator(".compact-hero-chapter[data-active]").evaluate((element) => {
       const bounds = element.getBoundingClientRect();
-      const surface = element.querySelector<HTMLElement>(".compact-hero-chapter-surface");
+      const frame = element.querySelector<HTMLElement>(".compact-hero-chapter-frame");
+      const frameStyles = frame ? getComputedStyle(frame) : null;
       return {
         centerX: bounds.left + bounds.width / 2,
         centerY: bounds.top + bounds.height / 2,
-        background: surface ? getComputedStyle(surface).backgroundColor : "missing",
+        borderWidths: frameStyles
+          ? [frameStyles.borderTopWidth, frameStyles.borderRightWidth, frameStyles.borderBottomWidth, frameStyles.borderLeftWidth]
+          : ["missing"],
+        scrim: getComputedStyle(element, "::before").backgroundImage,
       };
     });
     expect(Math.abs(activeCard.centerX - page.viewportSize()!.width / 2)).toBeLessThan(2);
     expect(Math.abs(activeCard.centerY - viewportHeight / 2)).toBeLessThan(2);
-    expect(activeCard.background).toBe("rgba(0, 0, 0, 0)");
+    expect(activeCard.borderWidths).toEqual(["0px", "0px", "0px", "0px"]);
+    expect(activeCard.scrim).toContain("radial-gradient");
   }
 
   await page.evaluate((y) => window.scrollTo(0, y), travel * 0.96);
@@ -155,6 +194,17 @@ test("jump scrolling and anchor navigation never produce an empty viewport", asy
     await page.waitForTimeout(120);
     await expect(page.locator(`#${target}`)).toBeInViewport();
   }
+});
+
+test("refreshing the homepage returns to the top instead of restoring a section hash", async ({ page }) => {
+  await page.goto("/#companies");
+  await expect(page.locator("#companies")).toBeInViewport();
+
+  await page.reload({ waitUntil: "networkidle" });
+
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".compact-hero-stage")).toBeInViewport();
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(1);
 });
 
 test("homepage content remains visible without JavaScript", async ({ browser }) => {
@@ -212,12 +262,15 @@ test("project proof and safety details expand in place", async ({ page }) => {
   await expect(page.getByRole("dialog")).not.toBeVisible();
 
   const safetyRecord = page.locator(".metric-qualification-list details").nth(1);
+  const safetyAnswer = safetyRecord.locator(".metric-qualification-answer");
   await safetyRecord.locator("summary").click();
   await expect(safetyRecord).toHaveAttribute("open", "");
+  await expect(safetyAnswer).toHaveCSS("opacity", "1");
+  expect(await safetyAnswer.evaluate((element) => getComputedStyle(element).transitionDuration)).toContain("0.26s");
   await expect(safetyRecord.getByText(/Access, work zones, material movement/)).toBeVisible();
 });
 
-test("company sequence reveals from blank and opens into four columns", async ({ page }, testInfo) => {
+test("company cards use the final-testing stack and fan out at the end", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile", "Desktop scroll choreography");
   await page.goto("/#companies");
 
@@ -225,40 +278,47 @@ test("company sequence reveals from blank and opens into four columns", async ({
   const section = page.locator(".division-stack");
   const heading = page.locator(".division-stack-heading");
   const cards = page.locator(".division-stack-card");
-  const progressTrack = page.locator(".division-stack-progress");
+  const overlays = page.locator(".division-card-overlay");
   const sectionHeight = await section.evaluate((element) => element.getBoundingClientRect().height);
-  expect(sectionHeight).toBeLessThanOrEqual(viewportHeight * 1.8 + 2);
-
-  await expect(heading).toHaveCSS("opacity", "0");
-  await expect(cards.first()).toHaveCSS("opacity", "0");
-  await expect(progressTrack).toHaveCSS("opacity", "0");
-
-  const sectionTop = await section.evaluate((element) => element.offsetTop);
-  const travel = sectionHeight - viewportHeight;
-
-  await page.evaluate((y) => window.scrollTo(0, y), sectionTop + travel * 0.2);
-  await page.waitForTimeout(500);
-  await expect(heading).toHaveCSS("opacity", "1");
-  await expect(cards.first()).toHaveCSS("opacity", "0");
-  await expect(progressTrack).toHaveCSS("opacity", "1");
-
-  await page.evaluate((y) => window.scrollTo(0, y), sectionTop + travel * 0.4);
-  await page.waitForTimeout(500);
-  expect(Number(await cards.first().evaluate((element) => getComputedStyle(element).opacity))).toBeGreaterThan(0.95);
-
-  await page.evaluate((y) => window.scrollTo(0, y), sectionTop + travel * 0.98);
-  await page.waitForTimeout(500);
-
+  expect(sectionHeight).toBeGreaterThanOrEqual(viewportHeight * 4.49);
+  expect(sectionHeight).toBeLessThanOrEqual(viewportHeight * 4.51);
+  await expect(heading).toContainText("Four companies one operating group");
   await expect(cards).toHaveCount(4);
-  const positions = await cards.evaluateAll((elements) =>
-    elements.map((element) => {
-      const bounds = element.getBoundingClientRect();
-      return { left: Math.round(bounds.left), opacity: Number(getComputedStyle(element).opacity) };
+  const cardImages = page.locator(".division-card-media img");
+  await expect(cardImages).toHaveCount(4);
+  const cardImagePaths = await cardImages.evaluateAll((images) =>
+    images.map((image) => {
+      const source = image.getAttribute("src") ?? "";
+      return new URL(source, window.location.origin).searchParams.get("url") ?? source;
     }),
   );
+  expect(cardImagePaths).toEqual([
+    "/media/field-story/demolition-floor.webp",
+    "/media/field-story/hero-field.webp",
+    "/media/field-story/waste-truck.webp",
+    "/media/field-story/one-group.webp",
+  ]);
 
-  expect(positions.every((position) => position.opacity > 0.95)).toBe(true);
-  expect(new Set(positions.map((position) => position.left)).size).toBe(4);
+  const sectionTop = await section.evaluate((element) => (element as HTMLElement).offsetTop);
+  const travel = sectionHeight - viewportHeight;
+
+  await page.evaluate((y) => window.scrollTo(0, y), sectionTop + travel * 0.78);
+  await page.waitForTimeout(800);
+  await expect(heading).toHaveCSS("opacity", "1");
+  expect(Number(await overlays.first().evaluate((element) => getComputedStyle(element).opacity))).toBeGreaterThan(0.19);
+  expect(await cards.first().evaluate((element) => getComputedStyle(element).transform)).toContain("matrix3d");
+
+  await page.evaluate((y) => window.scrollTo(0, y), sectionTop + travel * (4.5 / 5.25) + 2);
+  await page.waitForTimeout(1100);
+  const overlayOpacities = await overlays.evaluateAll((elements) =>
+    elements.map((element) => Number(getComputedStyle(element).opacity)),
+  );
+  expect(overlayOpacities.every((opacity) => opacity <= 0.01)).toBe(true);
+
+  const fanPositions = await cards.evaluateAll((elements) =>
+    elements.map((element) => Math.round(element.getBoundingClientRect().left)),
+  );
+  expect(new Set(fanPositions).size).toBe(4);
 });
 
 test("bid endpoint fails honestly until delivery credentials are configured", async ({ request }) => {

@@ -26,13 +26,9 @@ export default function Home() {
             <Link className="metric-text-link" href="/about">How the group works <ArrowUpRight aria-hidden="true" size={17} /></Link>
           </div>
         </div>
-        <div className="metric-system-line" aria-hidden="true">
-          <span>Plan</span><i /><span>Protect</span><i /><span>Execute</span><i /><span>Turn over</span>
-        </div>
       </section>
 
       <section className="metric-trust" aria-label="Selected client relationships">
-        <p>Trusted across South Florida</p>
         <div className="metric-logo-row">
           {clientLogos.map((client) => (
             <span className="metric-logo" key={client.name}>
@@ -57,7 +53,6 @@ export default function Home() {
           {activeProcess.map((step) => (
             <li key={step.title}>
               <Link href={step.href}>
-                <span>{step.number}</span>
                 <strong>{step.title}</strong>
                 <p>{step.description}</p>
                 <ArrowUpRight aria-hidden="true" size={19} />
@@ -127,8 +122,10 @@ export default function Home() {
           <div className="metric-qualification-list">
             {qualificationRecords.map((record, index) => (
               <details key={record.title} open={index === 0}>
-                <summary><span>{String(index + 1).padStart(2, "0")}</span>{record.title}<i aria-hidden="true">+</i></summary>
-                <p>{record.description}</p>
+                <summary>{record.title}<i aria-hidden="true">+</i></summary>
+                <div className="metric-qualification-answer">
+                  <p>{record.description}</p>
+                </div>
               </details>
             ))}
           </div>

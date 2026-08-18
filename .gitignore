@@ -1,5 +1,6 @@
 # Dependencies and Next.js output
 node_modules/
+node_modules.audit-backup-*/
 .next/
 out/
 
@@ -22,3 +23,11 @@ artifacts/
 Thumbs.db
 *.tsbuildinfo
 .vercel
+.env*.local
+
+# Local editor/agent tooling
+.claude/
+
+# Stale editor duplicates ("File 2.tsx") — superseded, not imported
+*\ 2.ts
+*\ 2.tsx

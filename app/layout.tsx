@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${neue.variable} ${frama.variable}`}>
+    <html lang="en" className={`${neue.variable} ${frama.variable}`} data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#top">Skip to content</a>
         {children}

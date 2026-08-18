@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { divisionPageList, getDivisionPage } from "@/app/content-data";
+import { divisionLabels, divisionPageList, getDivisionPage } from "@/app/content-data";
 import { ContentPage } from "@/components/ContentPage";
 
 type ContentRouteProps = {
@@ -21,8 +21,10 @@ export async function generateMetadata({ params }: ContentRouteProps): Promise<M
   const data = getDivisionPage(division, path);
   if (!data) return {};
 
+  const owner = data.division ? divisionLabels[data.division] : "JZ Group";
+
   return {
-    title: `${data.title} | ${data.eyebrow.split(" / ")[0]}`,
+    title: `${data.title} | ${owner}`,
     description: data.introduction,
     openGraph: {
       title: data.title,

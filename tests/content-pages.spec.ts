@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 import { publicContentRoutes } from "../app/content-data";
 
 test("every public company, service, and project page is reachable", async ({ request }) => {
+  expect(publicContentRoutes).toHaveLength(35);
+
   for (const route of publicContentRoutes) {
     const response = await request.get(route);
     expect(response.status(), `${route} should return 200`).toBe(200);
@@ -20,7 +22,7 @@ const representativePages = [
 ];
 
 for (const route of representativePages) {
-  test(`${route} is readable and accessible`, async ({ page }) => {
+  test(`${route} is readable and accessible`, async ({ page }, testInfo) => {
     await page.goto(route);
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -32,11 +34,14 @@ for (const route of representativePages) {
     const headingCopy = await page.locator("main h1, main h2, main h3, main h4").allTextContents();
     expect(headingCopy.every((heading) => !heading.includes("."))).toBe(true);
 
-    const supportAlignment = await page.locator(
-      ".metric-content-hero-bottom > p, .metric-content-body > p, .metric-content-card p, .metric-spec-grid article > p",
+    const expectedAlignment = testInfo.project.name === "mobile" ? "center" : "left";
+    await expect(page.locator(".metric-content-hero-bottom > p")).toHaveCSS("text-align", expectedAlignment);
+
+    const editorialAlignment = await page.locator(
+      ".metric-content-section .metric-content-body > p",
     ).evaluateAll((elements) => elements.map((element) => getComputedStyle(element).textAlign));
-    expect(supportAlignment.length).toBeGreaterThan(0);
-    expect(supportAlignment.every((alignment) => alignment === "center")).toBe(true);
+    expect(editorialAlignment.length).toBeGreaterThan(0);
+    expect(editorialAlignment.every((alignment) => alignment === expectedAlignment)).toBe(true);
 
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
@@ -68,11 +73,6 @@ test("mobile division and service pages preserve the centered hierarchy", async 
   await page.goto("/demolition");
   await expect(page.locator(".metric-division-hero-copy")).toHaveCSS("text-align", "center");
   await expect(page.locator(".metric-division-intro")).toHaveCSS("text-align", "center");
-  const cueCenter = await page.locator(".metric-scroll-cue").evaluate((element) => {
-    const bounds = element.getBoundingClientRect();
-    return bounds.left + bounds.width / 2;
-  });
-  expect(Math.abs(cueCenter - page.viewportSize()!.width / 2)).toBeLessThan(2);
 
   await page.goto("/demolition/services/interior-demolition");
   await expect(page.locator(".metric-content-hero-copy")).toHaveCSS("text-align", "center");
@@ -94,4 +94,151 @@ test("contact intake marks required fields and keeps a direct fallback visible",
 
   await expect(page.getByRole("link", { name: "(305) 793-2984" }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: "estimating@jzdemo.com" }).first()).toBeVisible();
+  await expect(page.locator(".metric-page-cta")).toHaveCount(0);
+  await expect(page.locator(".metric-content-sections > section")).toHaveCount(0);
+});
+
+test("all content routes obey the responsive editorial contract", async ({ page, request }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "One project exercises all three editorial breakpoints");
+  test.setTimeout(240_000);
+
+  const viewports = [
+    { width: 1440, height: 900, maxLines: 3, alignment: "left", bottomClearance: 56 },
+    { width: 768, height: 1024, maxLines: 3, alignment: "center", bottomClearance: 32 },
+    { width: 390, height: 844, maxLines: 4, alignment: "center", bottomClearance: 32 },
+  ] as const;
+  const checkedMedia = new Set<string>();
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+
+    for (const route of publicContentRoutes) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+
+      const heroMetrics = await page.locator(".metric-content-hero").evaluate((hero) => {
+        const title = hero.querySelector("h1");
+        const lowerCopy = hero.querySelector<HTMLElement>(".metric-content-hero-bottom");
+        if (!(title instanceof HTMLElement) || !lowerCopy) throw new Error("Content hero is incomplete");
+
+        const heroRect = hero.getBoundingClientRect();
+        const titleRect = title.getBoundingClientRect();
+        const lowerRect = lowerCopy.getBoundingClientRect();
+        const titleStyle = getComputedStyle(title);
+        const lineHeight = Number.parseFloat(titleStyle.lineHeight);
+
+        return {
+          alignment: titleStyle.textAlign,
+          lines: Math.round(titleRect.height / lineHeight),
+          left: titleRect.left,
+          right: titleRect.right,
+          titleGap: lowerRect.top - titleRect.bottom,
+          bottomClearance: heroRect.bottom - lowerRect.bottom,
+          overflow: document.documentElement.scrollWidth > window.innerWidth,
+        };
+      });
+
+      expect(heroMetrics.alignment, `${route} alignment at ${viewport.width}px`).toBe(viewport.alignment);
+      expect(heroMetrics.lines, `${route} title lines at ${viewport.width}px`).toBeLessThanOrEqual(viewport.maxLines);
+      expect(heroMetrics.left, `${route} left title edge at ${viewport.width}px`).toBeGreaterThanOrEqual(0);
+      expect(heroMetrics.right, `${route} right title edge at ${viewport.width}px`).toBeLessThanOrEqual(viewport.width + 1);
+      expect(heroMetrics.titleGap, `${route} title gap at ${viewport.width}px`).toBeGreaterThanOrEqual(24);
+      expect(heroMetrics.bottomClearance, `${route} hero bottom clearance at ${viewport.width}px`).toBeGreaterThanOrEqual(viewport.bottomClearance - 1);
+      expect(heroMetrics.overflow, `${route} horizontal overflow at ${viewport.width}px`).toBe(false);
+
+      const mediaSources = await page.locator("[data-media-src]").evaluateAll((elements) =>
+        elements.map((element) => element.getAttribute("data-media-src") ?? ""),
+      );
+      expect(new Set(mediaSources).size, `${route} repeats a media source`).toBe(mediaSources.length);
+
+      for (const source of mediaSources) {
+        expect(source, `${route} has an invalid media path`).toMatch(/^\/media\//);
+        if (!checkedMedia.has(source)) {
+          const response = await request.get(source);
+          expect(response.status(), `${source} should exist`).toBe(200);
+          checkedMedia.add(source);
+        }
+      }
+
+      const mediaFigures = await page.locator(".metric-content-media").evaluateAll((figures) =>
+        figures.map((figure) => {
+          const rect = figure.getBoundingClientRect();
+          const orientation = figure.getAttribute("data-media-orientation");
+          const image = figure.querySelector("img");
+          return {
+            width: rect.width,
+            height: rect.height,
+            ratio: rect.width / rect.height,
+            orientation,
+            alt: image?.getAttribute("alt") ?? "",
+          };
+        }),
+      );
+
+      for (const figure of mediaFigures) {
+        const widthCap = viewport.width >= 1100 ? 560 : viewport.width > 560 ? 680 : viewport.width - 40;
+        const heightCap = viewport.width >= 1100 ? 650 : viewport.width > 560 ? 650 : 520;
+        const expectedRatio = figure.orientation === "portrait" ? 4 / 5 : figure.orientation === "wide" ? 16 / 9 : 4 / 3;
+        expect(figure.width, `${route} media width at ${viewport.width}px`).toBeLessThanOrEqual(widthCap + 1);
+        expect(figure.height, `${route} media height at ${viewport.width}px`).toBeLessThanOrEqual(heightCap + 1);
+        expect(Math.abs(figure.ratio - expectedRatio), `${route} media ratio at ${viewport.width}px`).toBeLessThan(0.04);
+        expect(figure.alt, `${route} media needs truthful alt text`).not.toBe("");
+      }
+
+      const cardGrids = await page.locator(".metric-content-card-grid[data-card-count], .metric-related > div[data-card-count]").evaluateAll(
+        (grids) => grids.map((grid) => ({
+          count: Number(grid.getAttribute("data-card-count")),
+          columns: getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length,
+        })),
+      );
+
+      for (const grid of cardGrids) {
+        const desktopColumns = grid.count <= 2 ? grid.count : grid.count <= 3 ? 3 : grid.count <= 4 ? 4 : grid.count <= 6 ? 3 : 4;
+        const expectedColumns = viewport.width <= 560 ? 1 : viewport.width <= 820 ? Math.min(grid.count, 2) : desktopColumns;
+        expect(grid.columns, `${route} card columns at ${viewport.width}px`).toBe(expectedColumns);
+      }
+    }
+  }
+});
+
+test("service narratives use chapter rails and unmatched photography is omitted", async ({ page }) => {
+  for (const route of [
+    "/demolition/services/interior-demolition",
+    "/demolition/services/total-demolition",
+    "/demolition/services/concrete-work",
+    "/construction/services/general-contracting",
+    "/construction/services/subcontracting",
+  ]) {
+    await page.goto(route);
+    await expect(page.locator(".metric-content-chapter-rail")).toHaveCount(1);
+  }
+
+  await page.goto("/demolition/services/concrete-work");
+  await expect(page.locator("#scanning .metric-content-media, #scanning.metric-content-media")).toHaveCount(0);
+
+  await page.goto("/waste-management/services/temporary-fencing");
+  await expect(page.locator(".metric-content-media")).toHaveCount(0);
+
+  await page.goto("/waste-management/services/recycling");
+  await expect(page.locator(".metric-content-media")).toHaveCount(0);
+});
+
+test("reduced motion and keyboard focus remain explicit", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/about");
+
+  const card = page.locator(".metric-content-card.is-linked").first();
+  await card.focus();
+  const styles = await card.evaluate((element) => {
+    const computed = getComputedStyle(element);
+    return {
+      duration: computed.transitionDuration,
+      outlineStyle: computed.outlineStyle,
+      outlineWidth: computed.outlineWidth,
+    };
+  });
+
+  const longestDuration = Math.max(...styles.duration.split(",").map((duration) => Number.parseFloat(duration)));
+  expect(longestDuration).toBeLessThanOrEqual(0.001);
+  expect(styles.outlineStyle).not.toBe("none");
+  expect(styles.outlineWidth).not.toBe("0px");
 });

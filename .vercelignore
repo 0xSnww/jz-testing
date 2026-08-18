@@ -1,0 +1,11 @@
+# Local audit backup of node_modules — 30MB, never part of the app
+node_modules.audit-backup-*
+
+# Stale editor duplicates ("File 2.tsx"); superseded and not imported anywhere
+**/* 2.ts
+**/* 2.tsx
+
+# Local test output
+test-results/
+playwright-report/
+tests/

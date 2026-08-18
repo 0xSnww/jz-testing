@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { divisionContacts } from "@/app/content-data";
 import { displayHeading } from "@/app/display-text";
 import type { DivisionTemplateData } from "@/app/templates/template-data";
@@ -63,11 +63,9 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
             </div>
           </div>
         </div>
-        <a className="metric-scroll-cue" href="#capabilities" aria-label="Continue to capabilities"><span>Explore</span><ArrowDown aria-hidden="true" size={18} /></a>
       </section>
 
       <section className="metric-division-proof" aria-label={`${data.name} project facts`}>
-        <p>{data.name}</p>
         <dl>
           {data.proof.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
@@ -78,10 +76,9 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
       </section>
 
       <section className="metric-service-index" aria-label={`${data.name} services`}>
-        {data.services.map((service, index) => {
+        {data.services.map((service) => {
           const content = (
             <>
-              <span>{String(index + 1).padStart(2, "0")}</span>
               <h3>{displayHeading(service.name)}</h3>
               <p>{service.detail}</p>
               <ArrowUpRight aria-hidden="true" size={24} />
@@ -112,9 +109,11 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
         <ol>
           {data.process.map((step) => (
             <li key={step.number}>
-              <span>{step.number}</span>
-              <h3>{displayHeading(step.title)}</h3>
-              <p>{step.description}</p>
+              <span className="metric-division-process-number" aria-hidden="true">{step.number}</span>
+              <div>
+                <h3>{displayHeading(step.title)}</h3>
+                <p>{step.description}</p>
+              </div>
             </li>
           ))}
         </ol>
