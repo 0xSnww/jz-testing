@@ -27,10 +27,10 @@ const SCROLL_DAMPING = 0.18;
 const SETTLE_EPSILON = 0.0004;
 
 const divisionCardImage: Record<string, string> = {
-  demolition: "/media/field-story/demolition-floor.webp",
-  construction: "/media/field-story/hero-field.webp",
-  "waste-management": "/media/field-story/waste-truck.webp",
-  development: "/media/field-story/one-group.webp",
+  demolition: "/media/jzg/mob-pompano-demolition.webp",
+  construction: "/media/jzg/division-construction.webp",
+  "waste-management": "/media/jzg/division-waste.webp",
+  development: "/media/development/workforce-housing-kitchen.webp",
 };
 
 const clamp = (value: number, min = 0, max = 1) =>

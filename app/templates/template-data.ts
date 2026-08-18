@@ -60,7 +60,7 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
       type: "video",
       media: "/media/video/hero-demolition.mp4",
       mobileMedia: "/media/video/hero-demolition-mobile.mp4",
-      poster: "/media/video/hero-demolition-poster.jpg",
+      poster: "/media/website-photos/demolition-active-interior.webp",
     },
     proof: [
       { label: "Featured scope", value: "16,300 SF" },
@@ -162,7 +162,7 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
     hero: {
       type: "video",
       media: "/media/video/workflow-build.mp4",
-      poster: "/media/video/workflow-build-poster.jpg",
+      poster: "/media/website-photos/construction-framed-interior.webp",
     },
     proof: [
       { label: "Field start", value: "Site preparation" },
@@ -183,7 +183,7 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
       title: "Built by people who understand the full site.",
       description:
         "The construction team works within the same operating system as JZ's demolition and waste companies, giving overlapping scopes a clearer handoff and a single standard of accountability.",
-      media: "/media/field-story/field-control.webp",
+      media: "/media/website-photos/construction-project-coordination.webp",
       mediaType: "image",
       facts: [
         { label: "Capability", value: "Commercial interiors" },

@@ -6,6 +6,7 @@ export type ContentCard = {
   subtitle?: string;
   description?: string;
   href?: string;
+  image?: string;
 };
 
 export type Specification = {
@@ -78,11 +79,11 @@ export const divisionLabels: Record<TemplateSlug, string> = {
 };
 
 const leadershipCards: ContentCard[] = [
-  { title: "Alexander DeArmas", subtitle: "President" },
+  { title: "Alexander DeArmas", subtitle: "President", image: "/media/jzg/team-alex-dearmas.webp" },
   { title: "Jonathan Lantigua", subtitle: "Vice President / Chief Estimator" },
   { title: "Zenaida Balseiro", subtitle: "Secretary" },
   { title: "Katherine Lantigua", subtitle: "Treasurer" },
-  { title: "Christopher Carter", subtitle: "Project leadership / Estimating" },
+  { title: "Christopher Carter", subtitle: "Project leadership / Estimating", image: "/media/jzg/team-chris-carter.webp" },
   { title: "Alberto DeArmas", subtitle: "Development leadership" },
   { title: "Luis Perez", subtitle: "Director of Construction" },
   { title: "Bryan Gonzalez", subtitle: "Marketing" },
@@ -131,7 +132,7 @@ export const groupPages: Record<string, ContentPageData> = {
         ],
         cards: [
           { title: "Yacel Frontela", subtitle: "Lead Superintendent" },
-          { title: "Miguel Muniz", subtitle: "Superintendent" },
+          { title: "Miguel Muniz", subtitle: "Superintendent", image: "/media/jzg/team-miguel-munoz.webp" },
           { title: "Kaleb Perez", subtitle: "Superintendent" },
           { title: "Yeser Martinez", subtitle: "Superintendent" },
         ],
@@ -420,6 +421,7 @@ const demolitionPages: ContentPageData[] = [
             title: "Alexander DeArmas",
             subtitle: "President",
             description: "President and co-founder of JZ Demolition, responsible for company strategy, growth, operations, client relationships, and the family legacy established with Jorge Balseiro.",
+            image: "/media/jzg/team-alex-dearmas.webp",
           },
           {
             title: "Zenaida Balseiro",
@@ -430,6 +432,7 @@ const demolitionPages: ContentPageData[] = [
             title: "Christopher Carter",
             subtitle: "Vice President / Lead Estimator",
             description: "Oversees operations and estimating while developing client relationships, company culture, process improvement, and innovation.",
+            image: "/media/jzg/team-chris-carter.webp",
           },
         ],
         mediaLabel: "DEMOLITION OFFICE TEAM",
@@ -441,11 +444,11 @@ const demolitionPages: ContentPageData[] = [
           "JZ Demolition's field staff combines hands-on experience with a focus on safety, efficiency, quality, and respect for the client's schedule. Experienced project managers and superintendents lead structural and selective interior work in the field.",
         ],
         cards: [
-          { title: "Juan Machado", subtitle: "Project Manager" },
+          { title: "Juan Machado", subtitle: "Project Manager", image: "/media/jzg/team-juan-machado.webp" },
           { title: "Yacel Frontela", subtitle: "Superintendent" },
           { title: "Yeser Martinez", subtitle: "Superintendent" },
           { title: "Alejandro Osorio", subtitle: "Superintendent" },
-          { title: "Miguel Muniz", subtitle: "Superintendent" },
+          { title: "Miguel Muniz", subtitle: "Superintendent", image: "/media/jzg/team-miguel-munoz.webp" },
         ],
         mediaLabel: "DEMOLITION FIELD TEAM",
       },
@@ -1225,9 +1228,9 @@ const constructionPages: ContentPageData[] = [
           "The office team coordinates scheduling, permitting, documentation, procurement, estimating, project management, and client communication. Modern construction platforms and real-time information support clearer decisions and more predictable delivery.",
         ],
         cards: [
-          { title: "Alexander DeArmas", subtitle: "President", description: "Oversees company operations, strategy, growth, project direction, and client relationships while carrying forward the JZ family legacy." },
+          { title: "Alexander DeArmas", subtitle: "President", description: "Oversees company operations, strategy, growth, project direction, and client relationships while carrying forward the JZ family legacy.", image: "/media/jzg/team-alex-dearmas.webp" },
           { title: "Zenaida Balseiro", subtitle: "Secretary", description: "Provides administrative support, documentation control, scheduling assistance, and office coordination." },
-          { title: "Christopher Carter", subtitle: "Vice President / Lead Estimator", description: "Manages operations and evaluates scope, budget, and schedule while supporting client relationships and process improvement." },
+          { title: "Christopher Carter", subtitle: "Vice President / Lead Estimator", description: "Manages operations and evaluates scope, budget, and schedule while supporting client relationships and process improvement.", image: "/media/jzg/team-chris-carter.webp" },
           { title: "Alberto DeArmas", subtitle: "Head of Development", description: "Supports development, general-contracting oversight, consulting, strategic planning, and project delivery from concept through completion." },
         ],
         mediaLabel: "CONSTRUCTION OFFICE TEAM",
@@ -1531,10 +1534,10 @@ const developmentPages: ContentPageData[] = [
         id: "team",
         title: "Leadership across the development lifecycle.",
         cards: [
-          { title: "Alexander DeArmas", subtitle: "President", description: "Leads JZ strategy, growth, operations, innovation, and the entrepreneurial family legacy established with Jorge Balseiro." },
+          { title: "Alexander DeArmas", subtitle: "President", description: "Leads JZ strategy, growth, operations, innovation, and the entrepreneurial family legacy established with Jorge Balseiro.", image: "/media/jzg/team-alex-dearmas.webp" },
           { title: "Zenaida Balseiro", subtitle: "Secretary", description: "Supports administration, documentation, and organization across JZ Development and the wider JZ Group." },
           { title: "Alberto DeArmas", subtitle: "Head of Development", description: "Oversees development work from concept through completion through experience in construction, project management, and strategic planning." },
-          { title: "Christopher Carter", subtitle: "Vice President", description: "Supports operations, estimating, project opportunities, relationships, company culture, and continued process improvement." },
+          { title: "Christopher Carter", subtitle: "Vice President", description: "Supports operations, estimating, project opportunities, relationships, company culture, and continued process improvement.", image: "/media/jzg/team-chris-carter.webp" },
         ],
         mediaLabel: "DEVELOPMENT LEADERSHIP PHOTO",
       },

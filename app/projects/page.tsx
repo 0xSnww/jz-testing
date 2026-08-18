@@ -7,6 +7,12 @@ const data = groupPages.projects;
 export const metadata: Metadata = {
   title: "Projects & Markets | JZ Group",
   description: data.introduction,
+  openGraph: {
+    images: [{ url: "/media/website-photos/construction-framed-interior.webp", alt: "Interior framing inside a JZ Construction project" }],
+  },
+  twitter: {
+    images: ["/media/website-photos/construction-framed-interior.webp"],
+  },
 };
 
 export default function ProjectsPage() {

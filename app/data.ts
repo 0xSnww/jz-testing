@@ -14,7 +14,7 @@ export const divisions = [
     kicker: "Define the cut.",
     description:
       "Selective interior, structural, and concrete demolition planned around active and occupied environments.",
-    media: "/media/field-story/demolition-floor.webp",
+    media: "/media/jzg/mob-pompano-demolition.webp",
     type: "image" as const,
   },
   {
@@ -26,7 +26,7 @@ export const divisions = [
     description:
       "Framing, drywall, finishing, concrete support, and commercial construction delivered by the same group.",
     media: "/media/video/workflow-build.mp4",
-    poster: "/media/field-story/hero-field.webp",
+    poster: "/media/jzg/division-construction.webp",
     type: "video" as const,
   },
   {
@@ -38,7 +38,7 @@ export const divisions = [
     description:
       "Dumpsters, hauling, temporary fencing, and site cleanup coordinated around the pace of the work.",
     media: "/media/video/workflow-waste.mp4",
-    poster: "/media/field-story/waste-truck.webp",
+    poster: "/media/jzg/division-waste.webp",
     type: "video" as const,
   },
   {
@@ -49,7 +49,7 @@ export const divisions = [
     kicker: "Extend the lifecycle.",
     description:
       "Development capability spanning acquisition, planning, construction oversight, and property management.",
-    media: "/media/field-story/one-group.webp",
+    media: "/media/development/workforce-housing-kitchen.webp",
     type: "image" as const,
   },
 ];
@@ -115,9 +115,9 @@ export const featuredProjects = [
       ["Condition", "Active hospital"],
       ["Execution", "Overnight"],
     ],
-    image: "/media/video/hero-demolition-poster.jpg",
-    imageAlt: "Specialty demolition equipment operating inside a commercial project",
-    imagePosition: "center 52%",
+    image: "/media/website-photos/demolition-active-interior.webp",
+    imageAlt: "JZ crews performing selective interior demolition inside an active facility",
+    imagePosition: "center 50%",
     href: "/demolition/projects/healthcare",
   },
   {
@@ -133,9 +133,9 @@ export const featuredProjects = [
       ["Scope", "Interior demolition"],
       ["Concrete", "Scanning + cutting"],
     ],
-    image: "/media/field-story/field-control.webp",
-    imageAlt: "JZ field operations inside a framed commercial interior",
-    imagePosition: "center",
+    image: "/media/jzg/mob-pompano-demolition.webp",
+    imageAlt: "Controlled interior demolition underway at the Pompano Beach medical office building",
+    imagePosition: "center 45%",
     href: "/demolition/projects/healthcare",
   },
   {
@@ -151,8 +151,8 @@ export const featuredProjects = [
       ["Market", "Healthcare"],
       ["Record", "Public portfolio"],
     ],
-    image: "/media/video/workflow-exterior-poster.jpg",
-    imageAlt: "Exterior of Memorial Cancer Institute in South Florida",
+    image: "/media/website-photos/construction-framed-interior.webp",
+    imageAlt: "Interior framing and glazing during a JZ Construction healthcare build-out",
     imagePosition: "center",
     href: "/construction/projects/healthcare",
   },

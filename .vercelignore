@@ -2,8 +2,8 @@
 node_modules.audit-backup-*
 
 # Stale editor duplicates ("File 2.tsx"); superseded and not imported anywhere
-**/* 2.ts
-**/* 2.tsx
+**/* [0-9].ts
+**/* [0-9].tsx
 
 # Local test output
 test-results/

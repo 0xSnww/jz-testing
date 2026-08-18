@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, Phone } from "lucide-react";
 import type {
@@ -41,9 +42,30 @@ function ActionLink({ action }: { action: ContentAction }) {
   return <Link className="metric-button" href={action.href}>{content}</Link>;
 }
 
-function LinkedCard({ card }: { card: ContentCard }) {
+/** First letters of the first two words, e.g. "Zenaida Balseiro" -> "ZB". */
+function initials(name: string) {
+  return name.trim().split(/\s+/).slice(0, 2).map((word) => word[0]?.toUpperCase() ?? "").join("");
+}
+
+function LinkedCard({ card, portraitRow = false }: { card: ContentCard; portraitRow?: boolean }) {
   const body = (
     <>
+      {card.image ? (
+        <Image
+          className="metric-card-portrait"
+          src={card.image}
+          alt={`${card.title}, ${card.subtitle ?? "JZ Group"}`}
+          width={1200}
+          height={1500}
+          sizes="(max-width: 560px) 100vw, (max-width: 820px) 50vw, 300px"
+        />
+      ) : portraitRow ? (
+        /* Keeps every card in a roster on the same baseline when only some of
+           the people have a photo on file. */
+        <span className="metric-card-portrait is-placeholder" aria-hidden="true">
+          {initials(card.title)}
+        </span>
+      ) : null}
       <div>
         <h3>{displayHeading(card.title)}</h3>
         {card.subtitle ? <p className="metric-card-subtitle">{card.subtitle}</p> : null}
@@ -53,9 +75,10 @@ function LinkedCard({ card }: { card: ContentCard }) {
     </>
   );
 
-  if (!card.href) return <article className="metric-content-card">{body}</article>;
-  if (card.href.startsWith("mailto:")) return <a className="metric-content-card is-linked" href={card.href}>{body}</a>;
-  return <Link className="metric-content-card is-linked" href={card.href}>{body}</Link>;
+  const className = `metric-content-card${portraitRow ? " has-portrait" : ""}`;
+  if (!card.href) return <article className={className}>{body}</article>;
+  if (card.href.startsWith("mailto:")) return <a className={`${className} is-linked`} href={card.href}>{body}</a>;
+  return <Link className={`${className} is-linked`} href={card.href}>{body}</Link>;
 }
 
 function sectionVariant(data: ContentPageData, section: ContentSection, media: MediaRef | null): SectionVariant {
@@ -123,9 +146,13 @@ function SectionBody({ section }: { section: ContentSection }) {
 function SectionCards({ section }: { section: ContentSection }) {
   if (!section.cards?.length) return null;
 
+  const portraitRow = section.cards.some((card) => Boolean(card.image));
+
   return (
     <div className="metric-content-card-grid" data-card-count={section.cards.length}>
-      {section.cards.map((card, index) => <LinkedCard card={card} key={`${card.title}-${index}`} />)}
+      {section.cards.map((card, index) => (
+        <LinkedCard card={card} portraitRow={portraitRow} key={`${card.title}-${index}`} />
+      ))}
     </div>
   );
 }

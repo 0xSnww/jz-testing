@@ -6483,6 +6483,43 @@ main.metric-content-page .metric-content-hero-bottom > p,
   min-height: 190px;
 }
 
+/* Roster cards that carry a headshot: portrait sits above the name block, and
+   the card switches to a single column so the image is not squeezed beside the
+   arrow slot the linked-card grid reserves. Every card in such a row gets the
+   treatment — photoless people fall back to a monogram — so the names stay on
+   one baseline instead of riding to the top of their card. */
+.metric-content-page .metric-content-card.has-portrait {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding-top: 0;
+  padding-right: 0;
+  padding-left: 0;
+  overflow: hidden;
+}
+
+.metric-content-page .metric-content-card.has-portrait > div {
+  padding: 0 1.4rem;
+}
+
+.metric-card-portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+  background: color-mix(in srgb, var(--concrete) 70%, white);
+}
+
+.metric-card-portrait.is-placeholder {
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--steel) 55%, white);
+  background: color-mix(in srgb, var(--concrete) 82%, white);
+  font-family: var(--font-frama), var(--font-neue), sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  letter-spacing: 0.04em;
+}
+
 .metric-content-page .layout-portfolio .metric-content-card {
   min-height: 225px;
 }
