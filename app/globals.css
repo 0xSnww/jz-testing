@@ -7073,7 +7073,10 @@ main.metric-content-page .metric-content-hero-bottom > p,
   }
 }
 
-@media (max-width: 760px) {
+/* Touch ergonomics are a property of the input device, not the viewport
+   width: a phone in landscape is 844px wide and matched none of these.
+   The comma is an OR — narrow screens, or any touch-primary device. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -7262,6 +7265,32 @@ main.metric-content-page .metric-content-hero-bottom > p,
     align-items: center;
   }
 
+  /* /templates is an unlinked internal review index, but it is built and
+     publicly reachable, so it gets the same minimums as the rest of the site. */
+  .review-header a,
+  .review-tile,
+  .review-footer a {
+    min-height: 44px;
+  }
+
+  .review-header a,
+  .review-footer a {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .review-header p,
+  .review-header a,
+  .review-tile-copy small,
+  .review-tile-index,
+  .review-footer,
+  .review-footer :is(span, small, a) {
+    font-size: 0.75rem;
+  }
+
+}
+
+@media (max-width: 760px) {
   /* --- Scroll-scrubbed hero, phone scale -------------------------------
      The hero now scrubs the video against scroll at every width. The shared
      rules above are sized for a desktop stage (440px floor, 3rem type), so
