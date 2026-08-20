@@ -8,25 +8,14 @@ import type {
   ContentSection,
   Specification,
 } from "@/app/content-data";
-import { divisionContacts, divisionLabels } from "@/app/content-data";
 import { displayHeading } from "@/app/display-text";
 import { BidForm } from "@/components/BidForm";
 import { JZMedia, resolveJZMedia, type MediaRef } from "@/components/JZMedia";
-import { DivisionHeader, GroupHeader } from "@/components/SiteNavigation";
-
-type SectionVariant =
-  | "editorial"
-  | "media-split"
-  | "roster"
-  | "principles"
-  | "directory"
-  | "portfolio"
-  | "specifications";
+import { GroupHeader } from "@/components/SiteNavigation";
 
 type ResolvedSection = {
   section: ContentSection;
   media: MediaRef | null;
-  variant: SectionVariant;
 };
 
 type SectionRun =
@@ -92,49 +81,27 @@ export function LinkedCard({
   return <Link className={`${className} is-linked`} href={card.href}>{body}</Link>;
 }
 
-function sectionVariant(data: ContentPageData, section: ContentSection, media: MediaRef | null): SectionVariant {
-  const cards = section.cards ?? [];
-
-  if (section.specifications?.length) return "specifications";
-  if (["markets", "sectors"].includes(section.id)) return "directory";
-  if (cards.length && cards.every((card) => Boolean(card.href))) return "directory";
-  if (
-    cards.length
-    && (
-      data.category === "team"
-      || ["leadership", "team", "office", "field"].includes(section.id)
-    )
-  ) return "roster";
-  if (cards.length && ["values", "standards", "reliability"].includes(section.id)) {
-    return "principles";
-  }
-  if (cards.length && data.category === "service") return "directory";
-  if (media) return "media-split";
-  if (cards.length) return "principles";
-  return "editorial";
-}
-
-function groupEditorialSections(items: ResolvedSection[]): SectionRun[] {
+function groupContentSections(items: ResolvedSection[]): SectionRun[] {
   const runs: SectionRun[] = [];
   let index = 0;
 
   while (index < items.length) {
     const item = items[index];
 
-    if (item.variant !== "editorial") {
+    if (item.section.layout !== "chapter") {
       runs.push({ kind: "section", item });
       index += 1;
       continue;
     }
 
-    const editorialRun: ResolvedSection[] = [];
-    while (items[index]?.variant === "editorial") {
-      editorialRun.push(items[index]);
+    const chapterRun: ResolvedSection[] = [];
+    while (items[index]?.section.layout === "chapter") {
+      chapterRun.push(items[index]);
       index += 1;
     }
 
-    if (editorialRun.length > 1) runs.push({ kind: "rail", items: editorialRun });
-    else runs.push({ kind: "section", item: editorialRun[0] });
+    if (chapterRun.length > 1) runs.push({ kind: "rail", items: chapterRun });
+    else runs.push({ kind: "section", item: chapterRun[0] });
   }
 
   return runs;
@@ -201,22 +168,21 @@ export function SectionSpecifications({
 }
 
 function EditorialSection({ item, contactHref }: { item: ResolvedSection; contactHref: string }) {
-  const { section, media, variant } = item;
+  const { section, media } = item;
   const cardCount = section.cards?.length ?? section.specifications?.length;
 
   return (
     <section
       className={[
         "metric-content-section",
-        `layout-${variant}`,
-        `tone-${section.tone ?? "paper"}`,
         section.paragraphs?.length || section.bullets?.length ? "has-body" : "",
         media ? "has-media" : "",
         section.cards?.length ? "has-cards" : "",
         section.specifications?.length ? "has-specifications" : "",
       ].filter(Boolean).join(" ")}
       id={section.id}
-      data-layout={variant}
+      data-layout={section.layout}
+      data-align={section.align}
       data-card-count={cardCount}
       data-media-orientation={media?.orientation}
     >
@@ -241,7 +207,7 @@ function EditorialSection({ item, contactHref }: { item: ResolvedSection; contac
 function ChapterRail({ items }: { items: ResolvedSection[] }) {
   return (
     <section
-      className="metric-content-chapter-rail tone-paper"
+      className="metric-content-chapter-rail"
       data-layout="chapter-rail"
       aria-label="More about this capability"
     >
@@ -257,32 +223,28 @@ function ChapterRail({ items }: { items: ResolvedSection[] }) {
 }
 
 export function ContentPage({ data, defaultDivision }: { data: ContentPageData; defaultDivision?: string }) {
-  const contact = data.division ? divisionContacts[data.division] : null;
-  const contactHref = data.division ? `/contact?division=${data.division}` : "/contact";
-  const breadcrumb = data.division ? divisionLabels[data.division] : "JZ Group";
-  const heroAsset = resolveJZMedia(data, { motion: Boolean(data.division) });
-  const isContactPage = data.category === "contact";
+  const contactHref = "/contact";
+  const breadcrumb = "JZ Group";
+  const heroAsset = resolveJZMedia(data);
+  const contactSection = data.sections.find((section) => section.layout === "contact");
+  const isContactPage = Boolean(contactSection);
   const resolvedSections = isContactPage
     ? []
     : data.sections.map((section) => {
       const media = resolveJZMedia(data, { sectionId: section.id });
-      return { section, media, variant: sectionVariant(data, section, media) };
+      return { section, media };
     });
-  const sectionRuns = groupEditorialSections(resolvedSections);
-  const contactCards = isContactPage ? data.sections.flatMap((section) => section.cards ?? []) : [];
-  const supplementalContactLines = isContactPage
-    ? data.sections
-      .flatMap((section) => section.paragraphs ?? [])
-      .filter((line) => !/^(email|phone|address|group office):/i.test(line))
-    : [];
+  const sectionRuns = groupContentSections(resolvedSections);
+  const contactCards = contactSection?.cards ?? [];
+  const supplementalContactLines = contactSection?.paragraphs ?? [];
 
   return (
     <main
-      className={`content-page metric-content-page content-${data.division ?? "group"} content-${data.category}`}
+      className={`content-page metric-content-page content-group content-${data.category}`}
       data-content-source={data.sourceUrl}
       data-page-key={data.key}
     >
-      {data.division ? <DivisionHeader division={data.division} /> : <GroupHeader />}
+      <GroupHeader />
 
       <section className="metric-content-hero" id="top">
         <div className="metric-content-hero-media">
@@ -300,12 +262,6 @@ export function ContentPage({ data, defaultDivision }: { data: ContentPageData; 
           </div>
         </div>
       </section>
-
-      {data.stats?.length ? (
-        <section className="metric-content-stats" aria-label="Page facts">
-          {data.stats.map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
-        </section>
-      ) : null}
 
       <div className="metric-content-sections">
         {sectionRuns.map((run) => run.kind === "rail"
@@ -336,12 +292,12 @@ export function ContentPage({ data, defaultDivision }: { data: ContentPageData; 
             <p>Include the service lane, location, facility status, bid date, and the scope information currently available.</p>
             <div className="metric-contact-identity">
               <strong>{breadcrumb}</strong>
-              <span>{contact?.address ?? "15219 NW 60th Ave, Miami Lakes, Florida 33014"}</span>
+              <span>15219 NW 60th Ave, Miami Lakes, Florida 33014</span>
               {supplementalContactLines.map((line) => <span key={line}>{line}</span>)}
             </div>
             <div className="metric-direct-contact">
               <a href="tel:+13057932984"><Phone aria-hidden="true" size={18} />(305) 793-2984</a>
-              <a href={`mailto:${contact?.email ?? "estimating@jzdemo.com"}`}>{contact?.email ?? "estimating@jzdemo.com"}</a>
+              <a href="mailto:estimating@jzdemo.com">estimating@jzdemo.com</a>
             </div>
             {contactCards.length ? (
               <div className="metric-contact-lanes" aria-label="JZ service lane emails">
@@ -349,7 +305,7 @@ export function ContentPage({ data, defaultDivision }: { data: ContentPageData; 
               </div>
             ) : null}
           </div>
-          <BidForm defaultDivision={defaultDivision ?? data.division} />
+          <BidForm defaultDivision={defaultDivision} />
         </section>
       ) : null}
 
@@ -365,14 +321,14 @@ export function ContentPage({ data, defaultDivision }: { data: ContentPageData; 
       ) : null}
 
       {!isContactPage ? (
-        <section className="metric-page-cta">
+        <section className="metric-page-cta" data-align="center">
           <h2>Let&apos;s put the right JZ company behind it</h2>
           <Link href={contactHref}>Send project details <ArrowUpRight aria-hidden="true" size={22} /></Link>
         </section>
       ) : null}
 
       <footer className="metric-subpage-footer">
-        <div><strong>{breadcrumb}</strong><span>{contact?.address ?? "15219 NW 60th Ave, Miami Lakes, Florida 33014"}</span></div>
+        <div><strong>{breadcrumb}</strong><span>15219 NW 60th Ave, Miami Lakes, Florida 33014</span></div>
         <div><span>South Florida</span><a href="tel:+13057932984">(305) 793-2984</a></div>
         <div><Link href="/">JZ Group</Link><Link href={contactHref}>Contact</Link></div>
       </footer>

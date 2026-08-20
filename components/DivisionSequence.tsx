@@ -352,6 +352,7 @@ export function DivisionSequence() {
       ref={sectionRef}
       className={`division-stack${isStatic ? " division-stack--static" : ""}`}
       id="companies"
+      data-align="center"
       style={isStatic ? undefined : { height: `${(TIMELINE_END + 1) * SCROLL_UNIT_SVH}svh` }}
       aria-labelledby="division-stack-title"
     >

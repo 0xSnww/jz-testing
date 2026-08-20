@@ -56,7 +56,7 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
     <main className={`metric-division metric-division-${data.slug}`}>
       <DivisionHeader division={data.slug} />
 
-      <section className="metric-division-hero" id="top">
+      <section className="metric-division-hero" id="top" data-align="center">
         <div className="metric-division-hero-media"><HeroMedia data={data} /></div>
         <div className="metric-division-hero-shade" />
         <div className="metric-division-hero-copy">
@@ -77,7 +77,7 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
         </dl>
       </section>
 
-      <section className="metric-division-intro" id="capabilities">
+      <section className="metric-division-intro" id="capabilities" data-align="center">
         <h2>{displayHeading(data.servicesLead)}</h2>
       </section>
 
@@ -99,7 +99,7 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
       {data.specifications ? (
         <div className="metric-content-page">
           <section
-            className="metric-content-section layout-specifications has-specifications"
+            className="metric-content-section has-specifications"
             id="specifications"
             data-layout="specifications"
             data-card-count={data.specifications.items.length}
@@ -131,9 +131,10 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
         <div className="metric-content-page metric-division-record">
           <div className="metric-content-sections">
             <section
-              className="metric-content-section layout-editorial"
+              className="metric-content-section"
               id="record"
               data-layout="editorial"
+              data-align="center"
             >
               <header>
                 <h2>{displayHeading(data.record.title)}</h2>
@@ -152,7 +153,7 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
 
             {data.record.sectors.map((sector) => (
               <section
-                className="metric-content-section layout-portfolio has-body has-cards"
+                className="metric-content-section has-body has-cards"
                 id={sector.id}
                 data-layout="portfolio"
                 data-card-count={sector.cards.length}
@@ -173,7 +174,7 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
 
       <div className="metric-content-page">
         <section
-          className={`metric-content-section tone-paper has-body${data.team?.length ? " has-cards" : ""}`}
+          className={`metric-content-section has-body${data.team?.length ? " has-cards" : ""}`}
           id="about"
           data-layout={data.team?.length ? "roster" : "editorial"}
           data-card-count={data.team?.length}

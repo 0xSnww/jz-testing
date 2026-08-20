@@ -15,7 +15,7 @@ export default function Home() {
 
       <CinematicHero />
 
-      <section className="metric-statement" id="standard">
+      <section className="metric-statement" id="standard" data-align="center">
         <div className="metric-statement-grid">
           <h2>One standard across every handoff</h2>
           <div>
@@ -99,7 +99,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="metric-projects" id="projects" aria-labelledby="projects-title">
+      <section className="metric-projects" id="projects" aria-labelledby="projects-title" data-align="center">
         <header className="metric-section-header">
           <h2 id="projects-title">Comparable work, clear project records</h2>
           <Link className="metric-text-link" href="/#projects">View all projects <ArrowUpRight aria-hidden="true" size={17} /></Link>

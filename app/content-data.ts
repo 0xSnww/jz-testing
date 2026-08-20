@@ -15,14 +15,26 @@ export type Specification = {
   bestFor: string[];
 };
 
+export type ContentLayout =
+  | "editorial"
+  | "chapter"
+  | "media-split"
+  | "roster"
+  | "principles"
+  | "directory"
+  | "portfolio"
+  | "specifications"
+  | "contact";
+
 export type ContentSection = {
   id: string;
   title: string;
+  layout: ContentLayout;
+  align?: "center";
   paragraphs?: string[];
   bullets?: string[];
   cards?: ContentCard[];
   specifications?: Specification[];
-  tone?: "paper" | "concrete" | "ink";
 };
 
 export type ContentAction = {
@@ -33,12 +45,10 @@ export type ContentAction = {
 
 export type ContentPageData = {
   key: string;
-  division?: TemplateSlug;
   path: string;
-  category: "company" | "safety" | "service" | "team" | "contact";
+  category: "company" | "safety" | "contact";
   title: string;
   introduction: string;
-  stats?: Stat[];
   actions?: ContentAction[];
   sections: ContentSection[];
   faqs?: Array<{ question: string; answer: string }>;
@@ -100,6 +110,7 @@ export const groupPages: Record<string, ContentPageData> = {
       {
         id: "history",
         title: "Founder - Jorge Balseiro",
+        layout: "chapter",
         paragraphs: [
           "Jorge Balseiro began his entrepreneurial journey in 1998 after arriving in the United States from Cuba with his family. His dedication and work ethic fueled the establishment of J.Z. Drywall Inc., a business known for quality and reliability.",
           "In 2021, Jorge partnered with his grandson, Alexander DeArmas, to launch JZ Demolition. Together they carried a commitment to excellence, family, and innovation into a new generation of the construction industry.",
@@ -109,6 +120,7 @@ export const groupPages: Record<string, ContentPageData> = {
       {
         id: "mission",
         title: "High-quality work, coordinated from one group.",
+        layout: "chapter",
         paragraphs: [
           "JZ Group provides high-quality services in demolition, construction, property development, and waste removal. Its professionals are committed to quality and efficiency on every project.",
           "The group coordinates the machinery, tools, supplies, planning, and field support needed to complete the work. The goal is a clear process, dependable execution, and a result the client can stand behind.",
@@ -117,6 +129,7 @@ export const groupPages: Record<string, ContentPageData> = {
       {
         id: "standards",
         title: "One standard for how the work gets done.",
+        layout: "principles",
         paragraphs: [
           "The divisions have different responsibilities, but they operate around the same expectations. JZ Demolition defines and clears the scope. JZ Waste Management keeps material and site logistics moving. JZ Construction carries the project into the build. JZ Development extends the view through planning, delivery, and long-term value.",
         ],
@@ -146,11 +159,13 @@ export const groupPages: Record<string, ContentPageData> = {
       {
         id: "leadership",
         title: "The company behind every handoff.",
+        layout: "roster",
         cards: leadershipCards,
       },
       {
         id: "field",
         title: "Experience where the work happens.",
+        layout: "roster",
         paragraphs: [
           "JZ Group hires verified, experienced people and relies on field leadership to manage work according to project requirements, schedule, safety expectations, and the conditions around each scope.",
         ],
@@ -180,6 +195,7 @@ export const groupPages: Record<string, ContentPageData> = {
       {
         id: "planning",
         title: "Plan around the building that remains active.",
+        layout: "editorial",
         paragraphs: [
           "Every JZ scope begins with site assessment, hazard review, logistics planning, and clear definition of the work zone. Access, sequencing, material movement, occupied areas, and turnover requirements are considered before production begins.",
           "Construction work runs on a site-specific program supported by training, accountability, safety meetings, job hazard analyses, and regular inspections.",
@@ -195,6 +211,7 @@ export const groupPages: Record<string, ContentPageData> = {
       {
         id: "active-facilities",
         title: "Control dust, noise, debris, and disruption.",
+        layout: "media-split",
         paragraphs: [
           "Sensitive interior work is supported by barriers, containment, negative-air equipment, HEPA filtration, dust control, noise mitigation, and direct coordination with hospital staff and facility management.",
           "These measures support the larger goal: protect people and property while allowing critical operations beside the scope to continue.",
@@ -203,6 +220,7 @@ export const groupPages: Record<string, ContentPageData> = {
       {
         id: "field-readiness",
         title: "Training and accountability at the point of work.",
+        layout: "editorial",
         paragraphs: [
           "Field personnel use appropriate PPE and follow site-specific safety protocols. The workforce maintains CPR and first-aid credentials, OSHA 30-hour training, and equipment certifications for aerial lifts, forklifts, and telehandlers.",
           "Current credential records and project-specific safety documentation are available through estimating for qualification packages.",
@@ -226,6 +244,7 @@ export const groupPages: Record<string, ContentPageData> = {
       {
         id: "contacts",
         title: "Four service lanes. One phone number.",
+        layout: "contact",
         cards: [
           { title: "JZ Demolition", subtitle: "estimating@jzdemo.com", href: "mailto:estimating@jzdemo.com" },
           { title: "JZ Construction", subtitle: "estimating@jzconstruction.com", href: "mailto:estimating@jzconstruction.com" },
@@ -233,8 +252,6 @@ export const groupPages: Record<string, ContentPageData> = {
           { title: "JZ Development", subtitle: "estimating@jzdevelopment.com", href: "mailto:estimating@jzdevelopment.com" },
         ],
         paragraphs: [
-          "Phone: (305) 793-2984",
-          "Group office: 15219 NW 60th Ave, Miami Lakes, Florida 33014",
           "Operations yard: 8015 NW 37th Ave, Miami, Florida 33147",
         ],
       },

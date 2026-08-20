@@ -196,6 +196,7 @@ export function CinematicHero() {
       className="compact-hero"
       data-pinned-scroll="compact"
       data-state="intro"
+      data-align="center"
       id="top"
       ref={root}
       aria-labelledby="home-title"
