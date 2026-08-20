@@ -10,7 +10,6 @@ type HeroChapter = {
   detail: string;
   start: number;
   end: number;
-  placement: "lower-left" | "upper-right" | "upper-left" | "lower-right";
 };
 
 const START_TIME = 2;
@@ -22,28 +21,24 @@ const chapters = [
     detail: "Selective removal planned around an active environment.",
     start: 2,
     end: 4.8,
-    placement: "lower-left",
   },
   {
     title: "Framing",
     detail: "The new floor plan begins taking shape.",
     start: 4.8,
     end: 7.5,
-    placement: "upper-right",
   },
   {
     title: "Drywall and ceiling systems",
     detail: "Interiors are rebuilt around the next phase of work.",
     start: 7.5,
     end: 10.1,
-    placement: "upper-left",
   },
   {
     title: "Ready for work",
     detail: "A clean turnover for the people coming next.",
     start: 10.1,
     end: 13,
-    placement: "lower-right",
   },
 ] as const satisfies readonly HeroChapter[];
 
@@ -90,20 +85,6 @@ export function CinematicHero() {
     if (!element) return;
 
     let anchorFrame = 0;
-    let resetTimer = 0;
-    const navigationEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-    const isReload = navigationEntry?.type === "reload";
-    window.history.scrollRestoration = "manual";
-
-    if (isReload) {
-      if (window.location.hash) {
-        window.history.replaceState(
-          window.history.state,
-          "",
-          `${window.location.pathname}${window.location.search}`,
-        );
-      }
-    }
 
     const alignAnchor = () => {
       const anchorId = decodeURIComponent(window.location.hash.slice(1));
@@ -121,23 +102,7 @@ export function CinematicHero() {
       });
     };
 
-    const resetTop = () => {
-      const previousBehavior = document.documentElement.style.scrollBehavior;
-      document.documentElement.style.scrollBehavior = "auto";
-      window.scrollTo(0, 0);
-      document.documentElement.style.scrollBehavior = previousBehavior;
-    };
-
-    if (isReload) {
-      resetTop();
-      anchorFrame = requestAnimationFrame(() => {
-        anchorFrame = requestAnimationFrame(resetTop);
-      });
-      resetTimer = window.setTimeout(resetTop, 180);
-      window.addEventListener("pageshow", resetTop);
-    } else {
-      alignAnchor();
-    }
+    alignAnchor();
     window.addEventListener("hashchange", alignAnchor);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -145,8 +110,6 @@ export function CinematicHero() {
 
     return () => {
       if (anchorFrame) cancelAnimationFrame(anchorFrame);
-      if (resetTimer) window.clearTimeout(resetTimer);
-      window.removeEventListener("pageshow", resetTop);
       window.removeEventListener("hashchange", alignAnchor);
     };
   }, []);
@@ -288,9 +251,8 @@ export function CinematicHero() {
         >
           {chapters.map((chapter, index) => (
             <li
-              className={`compact-hero-chapter is-${chapter.placement}`}
+              className="compact-hero-chapter"
               data-active={index === 0 ? "" : undefined}
-              data-placement={chapter.placement}
               aria-current={index === 0 ? "step" : undefined}
               key={chapter.title}
             >

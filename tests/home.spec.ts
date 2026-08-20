@@ -126,8 +126,8 @@ test("hero tells four phases at a deliberate scroll pace", async ({ page }, test
   const viewportHeight = page.viewportSize()!.height;
   const hero = page.locator(".compact-hero");
   const heroHeight = await hero.evaluate((element) => element.getBoundingClientRect().height);
-  expect(heroHeight).toBeGreaterThanOrEqual(viewportHeight * 2.15);
-  expect(heroHeight).toBeLessThanOrEqual(viewportHeight * 2.2 + 2);
+  expect(heroHeight).toBeGreaterThanOrEqual(viewportHeight * 1.35);
+  expect(heroHeight).toBeLessThanOrEqual(viewportHeight * 1.4 + 2);
 
   const travel = heroHeight - viewportHeight;
   const checkpoints = [0.08, 0.32, 0.6, 0.8];
@@ -164,6 +164,15 @@ test("hero tells four phases at a deliberate scroll pace", async ({ page }, test
   await expect(page.locator(".compact-hero-resolution")).toHaveCSS("opacity", "1");
 });
 
+test("reduced motion keeps both homepage set-pieces static", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  await expect(page.locator(".compact-hero")).not.toHaveAttribute("data-enhanced", "true");
+  await expect(page.locator(".compact-hero-stage")).toHaveCSS("position", "relative");
+  await expect(page.locator(".division-stack")).toHaveClass(/division-stack--static/);
+});
+
 test("jump scrolling and anchor navigation never produce an empty viewport", async ({ page }) => {
   await page.goto("/");
 
@@ -197,15 +206,15 @@ test("jump scrolling and anchor navigation never produce an empty viewport", asy
   }
 });
 
-test("refreshing the homepage returns to the top instead of restoring a section hash", async ({ page }) => {
+test("refreshing the homepage lets the browser restore the current section", async ({ page }) => {
   await page.goto("/#companies");
   await expect(page.locator("#companies")).toBeInViewport();
 
   await page.reload({ waitUntil: "networkidle" });
 
-  await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator(".compact-hero-stage")).toBeInViewport();
-  expect(await page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(1);
+  await expect(page).toHaveURL(/\/#companies$/);
+  await expect(page.locator("#companies")).toBeInViewport();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1);
 });
 
 test("homepage content remains visible without JavaScript", async ({ browser }) => {
@@ -281,8 +290,13 @@ test("company cards use the final-testing stack and fan out at the end", async (
   const cards = page.locator(".division-stack-card");
   const overlays = page.locator(".division-card-overlay");
   const sectionHeight = await section.evaluate((element) => element.getBoundingClientRect().height);
-  expect(sectionHeight).toBeGreaterThanOrEqual(viewportHeight * 4.49);
-  expect(sectionHeight).toBeLessThanOrEqual(viewportHeight * 4.51);
+  expect(sectionHeight).toBeGreaterThanOrEqual(viewportHeight * 2.49);
+  expect(sectionHeight).toBeLessThanOrEqual(viewportHeight * 2.51);
+  await expect(section).not.toHaveAttribute("data-scroll-gate");
+  expect(await page.evaluate(() => window.dispatchEvent(new WheelEvent("wheel", {
+    cancelable: true,
+    deltaY: 120,
+  })))).toBe(true);
   await expect(heading).toContainText("Four companies, one operating group");
   await expect(cards).toHaveCount(4);
   const cardImages = page.locator(".division-card-media img");

@@ -20,9 +20,7 @@ const FINAL_HOLD_DURATION = 0.75;
 const TIMELINE_END = SPREAD_TRIGGER_T + FINAL_HOLD_DURATION;
 const SPREAD_THRESHOLD = SPREAD_TRIGGER_T / TIMELINE_END;
 const SPREAD_ANIM_MS = 620;
-const SCROLL_GATE_MS = 360;
-const SCROLL_UNIT_SVH = 72;
-const GATE_RESET_DISTANCE = 48;
+const SCROLL_UNIT_SVH = 40;
 const SCROLL_DAMPING = 0.18;
 const SETTLE_EPSILON = 0.0004;
 
@@ -220,25 +218,6 @@ export function DivisionSequence() {
       return;
     }
 
-    const desktopWheelQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    let wheelGateActive = false;
-    let wheelGateReleased = false;
-    let wheelGateStartedAt = 0;
-    let lockedScrollY = 0;
-
-    const setWheelGateState = (
-      section: HTMLElement,
-      state: "idle" | "active" | "released",
-    ) => {
-      if (section.dataset.scrollGate !== state) section.dataset.scrollGate = state;
-    };
-
-    const getWheelGateY = (section: HTMLElement) => {
-      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-      const scrollRange = section.offsetHeight - window.innerHeight;
-      return sectionTop + scrollRange * SPREAD_THRESHOLD;
-    };
-
     function tick() {
       frameRef.current = 0;
       const target = targetRef.current;
@@ -289,89 +268,10 @@ export function DivisionSequence() {
       if (!frameRef.current) frameRef.current = window.requestAnimationFrame(tick);
     }
 
-    function handleWheel(event: WheelEvent) {
-      if (
-        event.defaultPrevented ||
-        event.ctrlKey ||
-        !desktopWheelQuery.matches ||
-        !isNearViewportRef.current ||
-        document.body.classList.contains("menu-is-open")
-      ) {
-        return;
-      }
-
-      const section = sectionRef.current;
-      if (!section || event.deltaY === 0) return;
-
-      const deltaMultiplier =
-        event.deltaMode === WheelEvent.DOM_DELTA_LINE
-          ? 16
-          : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
-            ? window.innerHeight
-            : 1;
-      const deltaY = event.deltaY * deltaMultiplier;
-
-      if (deltaY < 0) {
-        if (wheelGateActive) {
-          wheelGateActive = false;
-          wheelGateReleased = false;
-          setWheelGateState(section, "idle");
-        }
-        return;
-      }
-
-      const gateY = getWheelGateY(section);
-      if (wheelGateReleased && window.scrollY < gateY - GATE_RESET_DISTANCE) {
-        wheelGateReleased = false;
-        setWheelGateState(section, "idle");
-      }
-      if (wheelGateReleased) return;
-
-      const now = performance.now();
-      if (wheelGateActive) {
-        if (now - wheelGateStartedAt >= SCROLL_GATE_MS) {
-          wheelGateActive = false;
-          wheelGateReleased = true;
-          setWheelGateState(section, "released");
-          return;
-        }
-
-        event.preventDefault();
-        if (Math.abs(window.scrollY - lockedScrollY) > 1) {
-          window.scrollTo(0, lockedScrollY);
-        }
-        return;
-      }
-
-      const nextScrollY = window.scrollY + deltaY;
-      const reachesGate = window.scrollY < gateY && nextScrollY >= gateY - 1;
-      const isAtGate = Math.abs(window.scrollY - gateY) <= 2;
-      if (!reachesGate && !isAtGate) return;
-
-      event.preventDefault();
-      wheelGateActive = true;
-      wheelGateStartedAt = now;
-      lockedScrollY = Math.ceil(gateY + 1);
-      setWheelGateState(section, "active");
-      window.scrollTo(0, lockedScrollY);
-      syncTarget(true);
-    }
-
-    let wheelListenerAttached = false;
-    const setWheelListenerActive = (active: boolean) => {
-      if (active === wheelListenerAttached) return;
-      wheelListenerAttached = active;
-      if (active) window.addEventListener("wheel", handleWheel, { passive: false });
-      else window.removeEventListener("wheel", handleWheel);
-    };
-
     let lastWidth = window.innerWidth;
     const handleResize = () => {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
-      wheelGateActive = false;
-      wheelGateReleased = false;
-      if (sectionRef.current) setWheelGateState(sectionRef.current, "idle");
       measure();
       syncTarget(true);
     };
@@ -415,7 +315,6 @@ export function DivisionSequence() {
           const isNear = entry?.isIntersecting ?? false;
           isNearViewportRef.current = isNear;
           animatedSection.classList.toggle("is-active", isNear);
-          setWheelListenerActive(isNear);
           if (isNear) {
             measure();
             syncTarget(true);
@@ -427,31 +326,19 @@ export function DivisionSequence() {
     } else if (animatedSection) {
       isNearViewportRef.current = true;
       animatedSection.classList.add("is-active");
-      setWheelListenerActive(true);
     }
 
-    const handleScroll = () => {
-      if (wheelGateReleased && sectionRef.current) {
-        const gateY = getWheelGateY(sectionRef.current);
-        if (window.scrollY < gateY - GATE_RESET_DISTANCE) {
-          wheelGateReleased = false;
-          setWheelGateState(sectionRef.current, "idle");
-        }
-      }
-      syncTarget();
-    };
+    const handleScroll = () => syncTarget();
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
     mobileQuery.addEventListener("change", handleMobileChange);
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      setWheelListenerActive(false);
       window.removeEventListener("resize", handleResize);
       mobileQuery.removeEventListener("change", handleMobileChange);
       sectionObserver?.disconnect();
       animatedSection?.classList.remove("is-active");
-      if (animatedSection) setWheelGateState(animatedSection, "idle");
       isNearViewportRef.current = false;
       if (frameRef.current) {
         window.cancelAnimationFrame(frameRef.current);
@@ -464,7 +351,6 @@ export function DivisionSequence() {
     <section
       ref={sectionRef}
       className={`division-stack${isStatic ? " division-stack--static" : ""}`}
-      data-scroll-gate="idle"
       id="companies"
       style={isStatic ? undefined : { height: `${(TIMELINE_END + 1) * SCROLL_UNIT_SVH}svh` }}
       aria-labelledby="division-stack-title"

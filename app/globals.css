@@ -392,7 +392,7 @@ ul {
 }
 
 .compact-hero[data-enhanced="true"] {
-  height: 220svh;
+  height: 140svh;
 }
 
 .compact-hero-stage {
@@ -596,18 +596,6 @@ ul {
 
 .compact-hero[data-enhanced="true"] .compact-hero-chapter + .compact-hero-chapter {
   border-left: 0;
-}
-
-.compact-hero[data-enhanced="true"] .compact-hero-chapter.is-lower-left,
-.compact-hero[data-enhanced="true"] .compact-hero-chapter.is-upper-right,
-.compact-hero[data-enhanced="true"] .compact-hero-chapter.is-upper-left,
-.compact-hero[data-enhanced="true"] .compact-hero-chapter.is-lower-right {
-  top: 50%;
-  right: auto;
-  bottom: auto;
-  left: 50%;
-  color: var(--paper);
-  transform: translate3d(-50%, calc(-50% + 18px), 0) scale(0.985);
 }
 
 .compact-hero[data-enhanced="true"] .compact-hero-chapter[data-active] {
@@ -922,8 +910,8 @@ ul {
 .division-stack {
   position: relative;
   overflow: clip;
-  color: #1b2e37;
-  background: #f3f6f7;
+  color: var(--ink);
+  background: var(--concrete);
 }
 
 .division-stack .anchor-target {
@@ -970,11 +958,11 @@ ul {
   height: 416px;
   flex-direction: column;
   overflow: hidden;
-  color: #1b2e37;
-  background: #fff;
-  border: 1px solid #dbe2e6;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  box-shadow: 0 24px 64px rgb(27 46 55 / 0.16);
+  box-shadow: 0 24px 64px color-mix(in srgb, var(--ink) 16%, transparent);
   transform: translate(-50%, -50%) translateY(160vh);
   transform-origin: 50% 100%;
 }
@@ -989,8 +977,8 @@ ul {
   flex: none;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  color: #fff;
-  background: #1b2e37;
+  color: var(--paper);
+  background: var(--ink);
 }
 
 .division-card-media img {
@@ -1009,7 +997,7 @@ ul {
   bottom: 20px;
   left: 24px;
   margin: 0;
-  color: #fff;
+  color: var(--paper);
   font-size: 26px;
   line-height: 1.2;
   text-align: left;
@@ -1022,7 +1010,7 @@ ul {
   flex: auto;
   padding: 16px 20px 6px;
   margin: 0;
-  color: #60727a;
+  color: var(--steel);
   font-size: 14px;
   line-height: 1.45;
   text-align: left;
@@ -1033,7 +1021,7 @@ ul {
   flex: none;
   align-self: flex-start;
   margin: 0 20px 16px;
-  color: #1b2e37;
+  color: var(--ink);
   font-size: 14px;
   font-weight: 600;
   transition: color 180ms ease;
@@ -1043,7 +1031,7 @@ ul {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: #000;
+  background: var(--ink);
   border-radius: inherit;
   opacity: 0;
   pointer-events: none;
@@ -1051,7 +1039,7 @@ ul {
 
 @media (hover: hover) and (pointer: fine) {
   .division-card-link:hover {
-    color: #30454c;
+    color: var(--graphite);
   }
 }
 
@@ -3823,8 +3811,8 @@ main h4 {
 .division-stack-card {
   width: min(440px, 88vw);
   height: 458px;
-  border-color: rgb(27 46 55 / 0.1);
-  box-shadow: 0 30px 80px rgb(27 46 55 / 0.18);
+  border-color: var(--line);
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
 .division-card-media {
@@ -5557,7 +5545,7 @@ main .metric-contact-intro > p,
 
 .metric-service-index p {
   max-width: 680px;
-  color: rgb(27 46 55 / 0.7);
+  color: var(--steel);
   font-size: clamp(0.92rem, 1.1vw, 1.02rem);
   line-height: 1.58;
 }
@@ -5691,7 +5679,7 @@ main .metric-contact-intro > p,
 .metric-division-process li p {
   max-width: 310px;
   margin-top: 1rem;
-  color: rgb(27 46 55 / 0.7);
+  color: var(--steel);
   font-size: 0.94rem;
   line-height: 1.58;
 }
@@ -7132,12 +7120,6 @@ main.metric-content-page .metric-content-hero-bottom > p,
      The hero now scrubs the video against scroll at every width. The shared
      rules above are sized for a desktop stage (440px floor, 3rem type), so
      the phone needs its own scale — the behaviour is identical. */
-
-  .compact-hero[data-enhanced="true"] {
-    /* A little more travel than desktop's 220svh so each of the four
-       chapters holds long enough to read on a short screen. */
-    height: 260svh;
-  }
 
   /* Stand the carousel down: without this the rail is still a snapping scroll
      box, and it drags the absolutely-positioned chapter off centre. */
