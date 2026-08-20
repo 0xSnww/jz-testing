@@ -55,7 +55,7 @@ export function LinkedCard({
           alt={`${card.title}, ${card.subtitle ?? "JZ Group"}`}
           width={1200}
           height={1500}
-          sizes="(max-width: 560px) 100vw, (max-width: 820px) 50vw, 300px"
+          sizes="(max-width: 560px) 100vw, (max-width: 768px) 50vw, 300px"
         />
       ) : portraitRow ? (
         /* Keeps every card in a roster on the same baseline when only some of

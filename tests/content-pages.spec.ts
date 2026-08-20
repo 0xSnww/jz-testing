@@ -261,7 +261,7 @@ test("all content routes obey the responsive editorial contract", async ({ page,
 
       for (const grid of cardGrids) {
         const desktopColumns = grid.count <= 2 ? grid.count : grid.count <= 3 ? 3 : grid.count <= 4 ? 4 : grid.count <= 6 ? 3 : 4;
-        const expectedColumns = viewport.width <= 560 ? 1 : viewport.width <= 820 ? Math.min(grid.count, 2) : desktopColumns;
+        const expectedColumns = viewport.width <= 560 ? 1 : viewport.width <= 768 ? Math.min(grid.count, 2) : desktopColumns;
         expect(grid.columns, `${route} card columns at ${viewport.width}px`).toBe(expectedColumns);
       }
     }

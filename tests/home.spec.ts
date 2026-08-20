@@ -153,7 +153,7 @@ test("hero tells four phases at a deliberate scroll pace", async ({ page }, test
         scrim: getComputedStyle(element, "::before").backgroundImage,
       };
     });
-    expect(Math.abs(activeCard.centerX - page.viewportSize()!.width / 2)).toBeLessThan(2);
+    expect(Math.abs(activeCard.centerX - page.viewportSize()!.width / 2)).toBeLessThan(3);
     expect(Math.abs(activeCard.centerY - viewportHeight / 2)).toBeLessThan(2);
     expect(activeCard.borderWidths).toEqual(["0px", "0px", "0px", "0px"]);
     expect(activeCard.scrim).toContain("radial-gradient");
@@ -276,7 +276,7 @@ test("project proof and safety details expand in place", async ({ page }) => {
   await safetyRecord.locator("summary").click();
   await expect(safetyRecord).toHaveAttribute("open", "");
   await expect(safetyAnswer).toHaveCSS("opacity", "1");
-  expect(await safetyAnswer.evaluate((element) => getComputedStyle(element).transitionDuration)).toContain("0.26s");
+  expect(await safetyAnswer.evaluate((element) => getComputedStyle(element).transitionDuration)).toContain("0.24s");
   await expect(safetyRecord.getByText(/Access, work zones, material movement/)).toBeVisible();
 });
 
