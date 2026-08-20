@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { publicContentRoutes } from "@/app/content-data";
 import { getSiteUrl } from "@/app/site-url";
-import { templateOrder } from "@/app/templates/template-data";
+import { templateOrder } from "@/app/division-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();

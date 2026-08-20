@@ -472,7 +472,7 @@ export function DivisionSequence() {
       <span className="anchor-target" id="group" aria-hidden="true" />
       <div className="division-stack-pin">
         <header className="division-stack-heading" ref={headerRef}>
-          <h2 id="division-stack-title">Four companies one operating group</h2>
+          <h2 id="division-stack-title">Four companies, one operating group</h2>
         </header>
 
         <div className="division-card-deck" ref={stageRef}>

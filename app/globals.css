@@ -107,8 +107,7 @@ main :is(
   .metric-division-feature-copy > div > p,
   .metric-content-hero-bottom > p,
   .metric-content-form > div:first-child > p,
-  .project-dialog-copy > p,
-  .review-intro > p
+  .project-dialog-copy > p
 ) {
   margin-right: auto;
   margin-left: auto;
@@ -2309,151 +2308,6 @@ ul {
   margin-top: 3rem;
 }
 
-/* Private company-direction review */
-
-.template-review {
-  min-height: 100svh;
-  padding: 0 var(--gutter) 3rem;
-  background: var(--concrete);
-}
-
-.review-header {
-  display: grid;
-  min-height: var(--header-height);
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-}
-
-.review-header img {
-  width: 76px;
-  height: auto;
-  object-fit: contain;
-}
-
-.review-header > a:last-child {
-  justify-self: end;
-  border-bottom: 1px solid;
-}
-
-.review-intro {
-  display: grid;
-  grid-template-columns: 0.3fr 1.25fr 0.45fr;
-  gap: 3rem;
-  align-items: end;
-  padding: 6rem 0 4rem;
-}
-
-.review-intro > p:first-child {
-  color: var(--steel);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-}
-
-.review-intro h1 {
-  font-size: 5rem;
-  text-transform: uppercase;
-}
-
-.review-intro > p:last-child {
-  color: var(--steel);
-}
-
-.review-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
-.review-tile {
-  position: relative;
-  display: block;
-  min-height: 570px;
-  overflow: hidden;
-  color: var(--paper);
-  background: var(--ink);
-}
-
-.review-tile > img {
-  object-fit: cover;
-  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.2, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .review-tile:hover > img {
-    transform: scale(1.035);
-  }
-}
-
-.review-tile-shade {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(0deg, rgb(0 0 0 / 0.82), transparent 65%);
-}
-
-.review-tile-index,
-.review-tile-copy,
-.review-tile-link {
-  position: absolute;
-  z-index: 2;
-}
-
-.review-tile-index {
-  top: 1.25rem;
-  left: 1.25rem;
-  font-size: 0.72rem;
-}
-
-.review-tile-copy {
-  right: 1.5rem;
-  bottom: 1.5rem;
-  left: 1.5rem;
-  display: grid;
-  gap: 0.4rem;
-}
-
-.review-tile-copy small {
-  color: rgb(255 255 255 / 0.7);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-}
-
-.review-tile-copy strong {
-  font-family: var(--font-frama), sans-serif;
-  font-size: 3rem;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.review-tile-copy em {
-  max-width: 520px;
-  font-size: 0.9rem;
-  font-style: normal;
-}
-
-.review-tile-link {
-  top: 1.25rem;
-  right: 1.25rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-}
-
-.review-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 2rem 0 0;
-  color: var(--steel);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-}
-
 /* Responsive */
 
 @media (max-width: 1280px) {
@@ -3775,35 +3629,6 @@ ul {
     text-align: center;
   }
 
-  .review-header {
-    grid-template-columns: 1fr auto;
-  }
-
-  .review-header > p {
-    display: none;
-  }
-
-  .review-intro,
-  .review-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .review-intro {
-    gap: 1.5rem;
-    padding: 4rem 0 3rem;
-  }
-
-  .review-intro h1 {
-    font-size: 3.2rem;
-  }
-
-  .review-tile {
-    min-height: 480px;
-  }
-
-  .review-footer {
-    flex-direction: column;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6513,7 +6338,7 @@ main.metric-content-page .metric-content-hero-bottom > p,
 .metric-card-portrait.is-placeholder {
   display: grid;
   place-items: center;
-  color: color-mix(in srgb, var(--steel) 55%, white);
+  color: var(--steel);
   background: color-mix(in srgb, var(--concrete) 82%, white);
   font-family: var(--font-frama), var(--font-neue), sans-serif;
   font-size: clamp(2.4rem, 4vw, 3.4rem);
@@ -7294,35 +7119,10 @@ main.metric-content-page .metric-content-hero-bottom > p,
     font-size: 0.75rem;
   }
 
-  .compact-hero-summary a,
-  .walkthrough-page header a,
-  .walkthrough-copy a {
+  .compact-hero-summary a {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
-  }
-
-  /* /templates is an unlinked internal review index, but it is built and
-     publicly reachable, so it gets the same minimums as the rest of the site. */
-  .review-header a,
-  .review-tile,
-  .review-footer a {
-    min-height: 44px;
-  }
-
-  .review-header a,
-  .review-footer a {
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .review-header p,
-  .review-header a,
-  .review-tile-copy small,
-  .review-tile-index,
-  .review-footer,
-  .review-footer :is(span, small, a) {
-    font-size: 0.75rem;
   }
 
 }

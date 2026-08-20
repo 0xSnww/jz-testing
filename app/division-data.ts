@@ -1,0 +1,379 @@
+export type TemplateSlug =
+  | "demolition"
+  | "waste-management"
+  | "construction"
+  | "development";
+
+export type DivisionSpecification = {
+  title: string;
+  dimensions: string[];
+  bestFor: string[];
+};
+
+export type DivisionTeamMember = {
+  name: string;
+  role: string;
+  image?: string;
+};
+
+export type DivisionTemplateData = {
+  slug: TemplateSlug;
+  index: string;
+  name: string;
+  shortName: string;
+  legalName: string;
+  discipline: string;
+  headline: string;
+  introduction: string;
+  email: string;
+  hero: {
+    type: "video" | "triptych" | "image";
+    media?: string;
+    poster?: string;
+    mobileMedia?: string;
+    alt?: string;
+    triptych?: Array<{ media: string; poster: string }>;
+  };
+  proof: Array<{ label: string; value: string }>;
+  servicesLead: string;
+  services: Array<{ name: string; detail: string; href?: string }>;
+  specifications?: {
+    title: string;
+    items: DivisionSpecification[];
+  };
+  feature: {
+    title: string;
+    description: string;
+    media: string;
+    mediaType: "image" | "video";
+    poster?: string;
+    facts: Array<{ label: string; value: string }>;
+  };
+  about: {
+    title: string;
+    paragraphs: string[];
+  };
+  team?: DivisionTeamMember[];
+  process: Array<{ number: string; title: string; description: string }>;
+  faqs?: Array<{ question: string; answer: string }>;
+  close: string;
+};
+
+export const templateOrder: TemplateSlug[] = [
+  "demolition",
+  "construction",
+  "waste-management",
+  "development",
+];
+
+export const templates: Record<TemplateSlug, DivisionTemplateData> = {
+  demolition: {
+    slug: "demolition",
+    index: "01",
+    name: "JZ Demolition",
+    shortName: "Demolition",
+    legalName: "A JZ Group company",
+    discipline: "Selective / Structural / Concrete",
+    headline: "Specialty demolition where the building cannot stop.",
+    introduction:
+      "Built for active hospitals, occupied facilities, and complex commercial scopes where precision, safety, and continuity matter as much as removal.",
+    email: "estimating@jzdemo.com",
+    hero: {
+      type: "video",
+      media: "/media/video/hero-demolition.mp4",
+      mobileMedia: "/media/video/hero-demolition-mobile.mp4",
+      poster: "/media/website-photos/demolition-active-interior.webp",
+    },
+    proof: [
+      { label: "Featured scope", value: "16,300 SF" },
+      { label: "Operating condition", value: "Active hospital" },
+      { label: "Execution window", value: "Overnight" },
+    ],
+    servicesLead:
+      "JZ Demolition removes exactly what the next phase requires while protecting what stays in service around it.",
+    services: [
+      { name: "Selective interior demolition", detail: "Walls, ceilings, floors, and systems removed while structure, adjacent finishes, and occupied areas stay protected behind containment." },
+      { name: "Structural demolition", detail: "Full takedowns and selective structural separations planned around utilities, permits, environmental controls, and adjacent property." },
+      { name: "Concrete scanning, cutting, and repair", detail: "GPR scanning locates embedded utilities and post-tension cables before precision cutting, removal, pour-backs, and repairs." },
+      { name: "Active-facility work", detail: "Healthcare and commercial work planned around continuing operations.", href: "/demolition/projects#healthcare" },
+      { name: "Waste hauling", detail: "In-house dumpsters and trucks move debris with the demolition sequence, with material sorting and LEED-aligned load tracking." },
+      { name: "Final turnover", detail: "A cleared work area left ready for the trade that follows.", href: "/demolition/projects" },
+    ],
+    feature: {
+      title: "Baptist Medical Arts Building",
+      description:
+        "Fourth-floor selective interior demolition completed overnight while hospital operations continued around the work.",
+      media: "/media/field-story/demolition-floor.webp",
+      mediaType: "image",
+      facts: [
+        { label: "Floor area", value: "16,300 SF" },
+        { label: "Environment", value: "Active hospital" },
+        { label: "Result", value: "Ready for next phase" },
+      ],
+    },
+    about: {
+      title: "A hands-on partner for difficult scopes.",
+      paragraphs: [
+        "JZ Demolition works with contractors, developers, and property owners across South Florida on structural demolition, selective interior demolition, site clearing, interior gut-outs, and debris hauling. The mission is simple: safe, efficient, reliable demolition without unnecessary stress, delivered through clear communication, transparent pricing, and professional execution.",
+        "The company grew from the family business Jorge Balseiro founded after arriving from Cuba in 1998, and it carries that legacy through modern equipment, experienced field leadership, and respect for the people and property around every scope.",
+      ],
+    },
+    team: [
+      { name: "Alexander DeArmas", role: "President", image: "/media/jzg/team-alex-dearmas.webp" },
+      { name: "Christopher Carter", role: "Vice President / Lead Estimator", image: "/media/jzg/team-chris-carter.webp" },
+      { name: "Zenaida Balseiro", role: "Secretary" },
+      { name: "Juan Machado", role: "Project Manager", image: "/media/jzg/team-juan-machado.webp" },
+      { name: "Yacel Frontela", role: "Superintendent" },
+      { name: "Yeser Martinez", role: "Superintendent" },
+      { name: "Alejandro Osorio", role: "Superintendent" },
+      { name: "Miguel Muniz", role: "Superintendent", image: "/media/jzg/team-miguel-munoz.webp" },
+    ],
+    process: [
+      { number: "01", title: "Define", description: "Walk the site, document the conditions, and isolate the exact scope." },
+      { number: "02", title: "Protect", description: "Plan around the people, systems, and operations that remain active." },
+      { number: "03", title: "Remove", description: "Execute with experienced crews, clear supervision, and the right equipment." },
+      { number: "04", title: "Turn over", description: "Clear the area and leave the next trade with a work-ready site." },
+    ],
+    faqs: [
+      { question: "What sets JZ Demolition apart from other demolition contractors?", answer: "Skilled crews, specialty experience in active facilities, modern equipment, and in-house waste management keep demolition and debris movement on one schedule with one accountable team." },
+      { question: "How is safety maintained during interior demolition?", answer: "Every project starts with a site assessment, safety plan, and containment setup. Barriers, negative-air equipment, and HEPA filtration control dust and debris, and crews coordinate directly with facility staff in occupied buildings." },
+      { question: "Why scan concrete before cutting or coring?", answer: "Ground-penetrating radar locates hidden utilities, rebar, conduit, and post-tension cables so cuts can be planned safely and costly damage avoided." },
+      { question: "What happens to demolition debris?", answer: "Materials are sorted on site, hauled with in-house trucks and containers, and recycled where practical. Load tracking and documentation are available to support LEED and project sustainability goals." },
+      { question: "Can JZ work in tight or urban environments?", answer: "Yes. Confined and high-traffic settings are handled with precision equipment, dust suppression, and deliberate sequencing." },
+      { question: "What happens after demolition is complete?", answer: "The team completes cleanup and debris removal so the area is clear, documented, and ready for the next construction phase." },
+    ],
+    close: "Send the plans. We will define the demolition approach.",
+  },
+  "waste-management": {
+    slug: "waste-management",
+    index: "02",
+    name: "JZ Waste Management",
+    shortName: "Waste Management",
+    legalName: "A JZ Group company",
+    discipline: "Dumpsters / Hauling / Site support",
+    headline: "Keep the site moving.",
+    introduction:
+      "Dumpsters, debris hauling, temporary fencing, and cleanup support for contractors who need material to keep moving without slowing the work.",
+    email: "estimating@jzwastemanagement.com",
+    hero: {
+      type: "video",
+      media: "/media/video/workflow-waste.mp4",
+      poster: "/media/video/workflow-waste-poster.jpg",
+    },
+    proof: [
+      { label: "Service", value: "Deliver" },
+      { label: "Response", value: "Swap" },
+      { label: "Closeout", value: "Haul" },
+    ],
+    servicesLead:
+      "One accountable service lane for the equipment, labor, and hauling that keep a commercial site clear and productive.",
+    services: [
+      { name: "Dumpster rentals", detail: "15, 20, and 30-yard roll-off containers with upfront pricing and same-day or next-day delivery in many cases." },
+      { name: "Debris hauling", detail: "Scheduled and on-demand removal that follows the actual pace of field production." },
+      { name: "Temporary fencing", detail: "6 and 8-foot panels with delivery, setup, removal, and optional privacy screening included." },
+      { name: "Site cleanup labor", detail: "Hourly crews for sweeping, debris pickup, egress maintenance, and common-area upkeep." },
+      { name: "Material handling", detail: "Unloading deliveries and moving supplies where the project team needs them." },
+      { name: "Scrap-metal recycling", detail: "Steel, aluminum, and copper separated and returned to the supply chain, with tracking that supports LEED goals." },
+    ],
+    specifications: {
+      title: "Choose the right container for the job.",
+      items: [
+        {
+          title: "15-yard pull trailer",
+          dimensions: ["15 ft length", "8 ft width", "6 ft height"],
+          bestFor: ["Tight driveways and restricted access", "Neighborhood placement limits", "Smaller renovation or cleanup jobs", "Sites where a dumpster cannot remain overnight"],
+        },
+        {
+          title: "15-yard roll-off bin",
+          dimensions: ["15 ft length", "8 ft width", "4 ft height"],
+          bestFor: ["Small to medium renovations", "Garage, attic, or property cleanouts", "Roofing projects", "Landscaping and yard debris"],
+        },
+        {
+          title: "20-yard roll-off bin",
+          dimensions: ["20 ft length", "8 ft width", "4 ft height"],
+          bestFor: ["Medium construction and remodeling", "Roofing or flooring removal", "Multi-room renovation", "Sites where a container can remain for several days"],
+        },
+        {
+          title: "30-yard roll-off bin",
+          dimensions: ["20 ft length", "8 ft width", "6 ft height"],
+          bestFor: ["Large construction and demolition", "Major cleanouts and commercial remodels", "Bulky or high-volume material", "Longer projects requiring hauling efficiency"],
+        },
+      ],
+    },
+    feature: {
+      title: "The site stays productive when material keeps moving.",
+      description:
+        "JZ Waste Management coordinates containers, hauling, fencing, and labor around the contractor's schedule rather than treating each request as an isolated delivery.",
+      media: "/media/field-story/waste-truck.webp",
+      mediaType: "image",
+      facts: [
+        { label: "Coverage", value: "South Florida" },
+        { label: "Support", value: "Commercial sites" },
+        { label: "Program", value: "Ongoing GC service" },
+      ],
+    },
+    about: {
+      title: "More than a dumpster rental company.",
+      paragraphs: [
+        "Every jobsite comes with its own access, timing, and material challenges. JZ Waste Management is built around being available when the project needs support — from container delivery and debris hauling to temporary fencing and hands-on cleanup — and tailoring service around the job rather than forcing every project into the same package.",
+        "The mission is to make cleanup simple and dependable: clear pricing with no hidden fees, on-time deliveries and pickups, and solutions aligned with the project's timeline and budget, so the project team can stay focused on production.",
+      ],
+    },
+    process: [
+      { number: "01", title: "Size", description: "Match the container and support plan to the project and access conditions." },
+      { number: "02", title: "Deliver", description: "Coordinate placement with the superintendent and active site logistics." },
+      { number: "03", title: "Move", description: "Swap and haul around production so debris does not become a bottleneck." },
+      { number: "04", title: "Leave clean", description: "Support ongoing cleanup and a deliberate final closeout." },
+    ],
+    faqs: [
+      { question: "What size dumpster do I need?", answer: "A 15-yard container fits smaller cleanup work, a 20-yard fits most renovations and roofing scopes, and a 30-yard supports larger construction projects. JZ can confirm the best fit from the material and access conditions." },
+      { question: "How quickly can a dumpster be delivered or swapped?", answer: "Same-day or next-day service is available in many cases across the service area, subject to schedule and availability." },
+      { question: "Are concrete-specific dumpsters available?", answer: "Yes. Concrete-specific containers handle heavy material such as concrete, asphalt, and brick." },
+      { question: "What fencing options are available?", answer: "6-foot and 8-foot panels in 5-foot and 10-foot widths, with delivery, installation, and removal included and green or orange privacy screening available." },
+      { question: "How does site-support labor work?", answer: "Semi-skilled crews are billed hourly and can usually be scheduled within 24 to 48 hours for cleanup, debris handling, material movement, and egress maintenance." },
+      { question: "What areas does JZ Waste Management serve?", answer: "Miami, Fort Lauderdale, West Palm Beach, and surrounding South Florida communities." },
+    ],
+    close: "Tell us the site, the material, and the schedule.",
+  },
+  construction: {
+    slug: "construction",
+    index: "03",
+    name: "JZ Construction",
+    shortName: "Construction",
+    legalName: "A JZ Group company",
+    discipline: "Commercial / Interiors / Field execution",
+    headline: "Field execution, made visible.",
+    introduction:
+      "Field-ready construction for framing, drywall, finishes, concrete support, remodeling, and site preparation across South Florida.",
+    email: "estimating@jzconstruction.com",
+    hero: {
+      type: "video",
+      media: "/media/video/workflow-build.mp4",
+      poster: "/media/website-photos/construction-framed-interior.webp",
+    },
+    proof: [
+      { label: "Field start", value: "Site preparation" },
+      { label: "Build", value: "Framing + drywall" },
+      { label: "Handover", value: "Finished space" },
+    ],
+    servicesLead:
+      "JZ Construction brings field execution and accountable supervision to commercial interiors, renovations, and supporting concrete scopes.",
+    services: [
+      { name: "General contracting", detail: "Preconstruction, estimating, project management, and delivery coordinated from one accountable team." },
+      { name: "Owner representation", detail: "Independent analysis, risk assessment, and progress monitoring that protect the owner's interests through delivery." },
+      { name: "Framing and drywall", detail: "Metal framing, insulation, board, taping, and finish work sequenced with adjacent trades." },
+      { name: "Acoustical ceilings", detail: "Layout, suspension systems, and panel installation coordinated with lighting, HVAC, and fire protection." },
+      { name: "Healthcare specialties", detail: "Wall protection, corner guards, handrails, and impact-resistant systems for hospitals and high-traffic interiors." },
+      { name: "Concrete work", detail: "Scanning, selective removal, pour-backs, and repair coordinated with the engineer's requirements." },
+    ],
+    feature: {
+      title: "Built by people who understand the full site.",
+      description:
+        "The construction team works within the same operating system as JZ's demolition and waste companies, giving overlapping scopes a clearer handoff and a single standard of accountability.",
+      media: "/media/website-photos/construction-project-coordination.webp",
+      mediaType: "image",
+      facts: [
+        { label: "Capability", value: "Commercial interiors" },
+        { label: "Delivery", value: "Field-led" },
+        { label: "Region", value: "South Florida" },
+      ],
+    },
+    about: {
+      title: "Grown from disciplined field execution.",
+      paragraphs: [
+        "JZ Construction grew from the dependable field performance established through JZ's demolition work, as clients increasingly relied on the team to manage complex scopes beyond a single trade. Today it operates as an integrated general-contracting and subcontracting platform serving healthcare, commercial, mixed-use, and specialty work across South Florida.",
+        "The goal on every project is the same: make the building process clear, reliable, and well managed — from consulting and preconstruction through renovation, specialty trades, and final delivery — with a site-specific safety program built on training, OSHA 30-hour credentials, job-hazard analysis, and active field oversight.",
+      ],
+    },
+    team: [
+      { name: "Alexander DeArmas", role: "President", image: "/media/jzg/team-alex-dearmas.webp" },
+      { name: "Christopher Carter", role: "Vice President / Lead Estimator", image: "/media/jzg/team-chris-carter.webp" },
+      { name: "Alberto DeArmas", role: "Head of Development" },
+      { name: "Zenaida Balseiro", role: "Secretary" },
+      { name: "Alfredo Valdez", role: "Project Manager" },
+      { name: "Alejandro Osorio", role: "Superintendent" },
+    ],
+    process: [
+      { number: "01", title: "Scope", description: "Confirm the plans, field conditions, interfaces, and responsible parties." },
+      { number: "02", title: "Schedule", description: "Sequence labor and material around the project team's milestones." },
+      { number: "03", title: "Build", description: "Execute with experienced supervision and visible field coordination." },
+      { number: "04", title: "Handover", description: "Close the details and turn over a clean, finished environment." },
+    ],
+    faqs: [
+      { question: "Does JZ work as a general contractor or a subcontractor?", answer: "Both. JZ delivers full general-contracting and owner-representation services, and self-performs drywall, framing, ceilings, specialties, and concrete as a subcontractor within one standard of field control." },
+      { question: "What happens in preconstruction?", answer: "Cost estimating, budgeting, constructability review, value analysis, risk identification, and procurement planning — so the delivery plan starts with fewer unknowns." },
+      { question: "How is safety managed on site?", answer: "Field personnel use appropriate PPE and follow site-specific protocols. Crews maintain CPR and first-aid credentials, OSHA 30-hour training, and equipment certifications for aerial lifts, forklifts, and telehandlers, supported by toolbox talks and regular inspections." },
+      { question: "Can JZ handle work in active healthcare facilities?", answer: "Yes. Healthcare build-outs and renovations are coordinated with facility teams to protect patients, staff, access, and essential services while the work proceeds." },
+    ],
+    close: "Bring us the scope. We will bring the field plan.",
+  },
+  development: {
+    slug: "development",
+    index: "04",
+    name: "JZ Development",
+    shortName: "Development",
+    legalName: "A JZ Group company",
+    discipline: "Acquire / Plan / Build / Manage",
+    headline: "Think beyond completion.",
+    introduction:
+      "Land acquisition, project planning, construction oversight, and property management under one accountable team.",
+    email: "estimating@jzdevelopment.com",
+    hero: {
+      type: "image",
+      media: "/media/development/workforce-housing-kitchen.webp",
+      alt: "Completed workforce housing unit interior delivered by JZ Development",
+    },
+    proof: [
+      { label: "Start", value: "Land acquisition" },
+      { label: "Delivery", value: "Project oversight" },
+      { label: "Long term", value: "Property management" },
+    ],
+    servicesLead:
+      "JZ Development connects opportunity, delivery, and long-term ownership through one clear development lifecycle.",
+    services: [
+      { name: "Land acquisition", detail: "Identify and evaluate opportunities that align with the development strategy." },
+      { name: "Project planning", detail: "Shape the program, team, schedule, and delivery path before work begins." },
+      { name: "Construction oversight", detail: "Maintain owner-side visibility as the project moves from plan to field." },
+      { name: "Property management", detail: "Carry accountability beyond completion into the operation of the asset." },
+      { name: "Workforce housing", detail: "Development focused on practical housing needs and long-term community value.", href: "/development/projects" },
+      { name: "Redevelopment", detail: "Reposition existing property through a coordinated plan and delivery strategy.", href: "/development/projects" },
+    ],
+    feature: {
+      title: "Workforce housing development",
+      description:
+        "A development model built around acquisition, execution, and operation — creating communities that are functional, safe, welcoming, and sustainable.",
+      media: "/media/video/development-kitchen.mp4",
+      mediaType: "video",
+      poster: "/media/video/development-kitchen-poster.jpg",
+      facts: [
+        { label: "Asset type", value: "Workforce housing" },
+        { label: "Model", value: "Full lifecycle" },
+        { label: "Region", value: "South Florida" },
+      ],
+    },
+    about: {
+      title: "Development built around long-term value.",
+      paragraphs: [
+        "JZ Development is a Miami-based development company focused on residential, commercial, mixed-use, workforce-housing, luxury, and entertainment opportunities across South Florida. The team brings more than 20 years of combined real-estate-development experience across land acquisition, planning, design, construction oversight, partnerships, and property management.",
+        "The mission is to create communities that are functional, innovative, safe, welcoming, and sustainable — supporting the needs of residents, investors, and the wider community while pursuing quality and long-term performance.",
+      ],
+    },
+    team: [
+      { name: "Alexander DeArmas", role: "President", image: "/media/jzg/team-alex-dearmas.webp" },
+      { name: "Alberto DeArmas", role: "Head of Development" },
+      { name: "Christopher Carter", role: "Vice President", image: "/media/jzg/team-chris-carter.webp" },
+      { name: "Zenaida Balseiro", role: "Secretary" },
+    ],
+    process: [
+      { number: "01", title: "Acquire", description: "Find the opportunity and establish a grounded investment thesis." },
+      { number: "02", title: "Plan", description: "Define the program, partners, approvals, schedule, and delivery model." },
+      { number: "03", title: "Build", description: "Oversee execution with owner-level visibility from start to completion." },
+      { number: "04", title: "Manage", description: "Operate the finished asset with long-term performance in view." },
+    ],
+    close: "Start with the opportunity. Build toward the long term.",
+  },
+};
+
+export function isTemplateSlug(value: string): value is TemplateSlug {
+  return templateOrder.includes(value as TemplateSlug);
+}

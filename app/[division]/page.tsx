@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DivisionTemplate } from "@/components/DivisionTemplate";
-import { isTemplateSlug, templateOrder, templates } from "@/app/templates/template-data";
+import { isTemplateSlug, templateOrder, templates } from "@/app/division-data";
 
 type DivisionPageProps = { params: Promise<{ division: string }> };
 
-export const dynamicParams = false;
+/* Unknown slugs fall through to notFound() below; dynamicParams=false would
+   surface them as internal NoFallbackErrors in the server log instead. */
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return templateOrder.map((division) => ({ division }));

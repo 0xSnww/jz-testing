@@ -1,9 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { publicContentRoutes } from "../app/content-data";
+import { templateOrder } from "../app/division-data";
 
-test("every public company, service, and project page is reachable", async ({ request }) => {
-  expect(publicContentRoutes).toHaveLength(35);
+test("every public content page is reachable", async ({ request }) => {
+  expect(publicContentRoutes).toHaveLength(7);
 
   for (const route of publicContentRoutes) {
     const response = await request.get(route);
@@ -13,11 +14,34 @@ test("every public company, service, and project page is reachable", async ({ re
   }
 });
 
+test("retired routes redirect to their consolidated destinations", async ({ request }) => {
+  const redirects: Array<[string, string]> = [
+    ["/values", "/about"],
+    ["/templates", "/"],
+    ["/templates/demolition", "/demolition"],
+    ["/walkthrough", "/"],
+    ["/demolition/about", "/demolition#about"],
+    ["/demolition/team", "/demolition#about"],
+    ["/demolition/services/interior-demolition", "/demolition#capabilities"],
+    ["/waste-management/services/dumpster-rentals", "/waste-management#capabilities"],
+    ["/construction/services/general-contracting", "/construction#capabilities"],
+    ["/demolition/contact", "/contact?division=demolition"],
+    ["/demolition/projects/healthcare", "/demolition/projects#healthcare"],
+    ["/construction/projects/commercial", "/construction/projects#commercial"],
+  ];
+
+  for (const [source, destination] of redirects) {
+    const response = await request.get(source, { maxRedirects: 0 });
+    expect(response.status(), `${source} should redirect`).toBe(308);
+    expect(response.headers().location, `${source} destination`).toBe(destination);
+  }
+});
+
 const representativePages = [
   "/about",
-  "/demolition/services/interior-demolition",
-  "/waste-management/services/dumpster-rentals",
-  "/construction/projects/healthcare",
+  "/safety",
+  "/demolition/projects",
+  "/construction/projects",
   "/development/projects",
 ];
 
@@ -53,28 +77,30 @@ for (const route of representativePages) {
   });
 }
 
-test("division service links lead into the detailed route system", async ({ page }) => {
-  await page.goto("/demolition");
-  expect(await page.locator('a[href="/demolition/services/interior-demolition"]').count()).toBeGreaterThan(0);
+test("division pages carry capabilities, about, and contact in one place", async ({ page }) => {
+  for (const division of templateOrder) {
+    await page.goto(`/${division}`);
+    await expect(page.locator("#capabilities"), `${division} capabilities`).toHaveCount(1);
+    await expect(page.locator("#about"), `${division} about section`).toHaveCount(1);
+    expect(await page.locator(`a[href="/contact?division=${division}"]`).count(), `${division} contact CTA`).toBeGreaterThan(0);
+  }
 
   await page.goto("/waste-management");
-  expect(await page.locator('a[href="/waste-management/services/dumpster-rentals"]').count()).toBeGreaterThan(0);
+  await expect(page.locator(".metric-spec-grid article")).toHaveCount(4);
 
-  await page.goto("/construction");
-  expect(await page.locator('a[href="/construction/services/general-contracting"]').count()).toBeGreaterThan(0);
-
-  await page.goto("/development");
-  expect(await page.locator('a[href="/development/projects"]').count()).toBeGreaterThan(0);
+  await page.goto("/demolition");
+  await expect(page.locator(".metric-faq details").first()).toBeVisible();
+  expect(await page.locator('a[href="/demolition/projects"]').count()).toBeGreaterThan(0);
 });
 
-test("mobile division and service pages preserve the centered hierarchy", async ({ page }, testInfo) => {
+test("mobile division and project pages preserve the centered hierarchy", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "Mobile layout only");
 
   await page.goto("/demolition");
   await expect(page.locator(".metric-division-hero-copy")).toHaveCSS("text-align", "center");
   await expect(page.locator(".metric-division-intro")).toHaveCSS("text-align", "center");
 
-  await page.goto("/demolition/services/interior-demolition");
+  await page.goto("/demolition/projects");
   await expect(page.locator(".metric-content-hero-copy")).toHaveCSS("text-align", "center");
   await expect(page.locator(".metric-content-section > header").first()).toHaveCSS("text-align", "center");
 
@@ -96,6 +122,11 @@ test("contact intake marks required fields and keeps a direct fallback visible",
   await expect(page.getByRole("link", { name: "estimating@jzdemo.com" }).first()).toBeVisible();
   await expect(page.locator(".metric-page-cta")).toHaveCount(0);
   await expect(page.locator(".metric-content-sections > section")).toHaveCount(0);
+});
+
+test("contact intake preselects the division from the query string", async ({ page }) => {
+  await page.goto("/contact?division=waste-management");
+  await expect(page.locator('.bid-form select[name="division"]')).toHaveValue("waste-management");
 });
 
 test("all content routes obey the responsive editorial contract", async ({ page, request }, testInfo) => {
@@ -198,28 +229,6 @@ test("all content routes obey the responsive editorial contract", async ({ page,
       }
     }
   }
-});
-
-test("service narratives use chapter rails and unmatched photography is omitted", async ({ page }) => {
-  for (const route of [
-    "/demolition/services/interior-demolition",
-    "/demolition/services/total-demolition",
-    "/demolition/services/concrete-work",
-    "/construction/services/general-contracting",
-    "/construction/services/subcontracting",
-  ]) {
-    await page.goto(route);
-    await expect(page.locator(".metric-content-chapter-rail")).toHaveCount(1);
-  }
-
-  await page.goto("/demolition/services/concrete-work");
-  await expect(page.locator("#scanning .metric-content-media, #scanning.metric-content-media")).toHaveCount(0);
-
-  await page.goto("/waste-management/services/temporary-fencing");
-  await expect(page.locator(".metric-content-media")).toHaveCount(0);
-
-  await page.goto("/waste-management/services/recycling");
-  await expect(page.locator(".metric-content-media")).toHaveCount(0);
 });
 
 test("reduced motion and keyboard focus remain explicit", async ({ page }) => {

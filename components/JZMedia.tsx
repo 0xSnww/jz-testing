@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { ContentPageData } from "@/app/content-data";
-import type { TemplateSlug } from "@/app/templates/template-data";
+import type { TemplateSlug } from "@/app/division-data";
 
 export type MediaOrientation = "landscape" | "portrait" | "wide";
 
@@ -191,7 +191,6 @@ const mediaAssets = {
 
 const groupHeroRegistry: Record<string, MediaRef> = {
   about: mediaAssets.groupFieldTeam,
-  values: mediaAssets.groupFieldTeam,
   safety: mediaAssets.safetyContainmentBarrier,
   projects: mediaAssets.planReview100Biscayne,
   contact: mediaAssets.planReview100Biscayne,
@@ -240,23 +239,15 @@ const divisionHeroRegistry: Record<TemplateSlug, MediaRef> = {
 const sectionMediaRegistry: Record<string, Record<string, MediaRef>> = {
   about: { field: mediaAssets.jzGroupFieldOps },
   safety: { "active-facilities": mediaAssets.safetyAirControl },
-  "demolition/about": { "who-we-are": mediaAssets.demolitionFloor },
-  "demolition/team": { field: mediaAssets.demolitionFieldTeamPhoto },
-  "demolition/services/interior-demolition": { preparation: mediaAssets.safetyDetail },
-  "demolition/services/total-demolition": { preparation: mediaAssets.demolitionFloor },
-  "demolition/services/waste-hauling": { "self-service": mediaAssets.wasteTruck },
-  "demolition/projects": { approach: mediaAssets.demolitionFloor },
-  "demolition/projects/healthcare": { experience: mediaAssets.medicalFinish },
-  "waste-management/about": { "who-we-are": mediaAssets.wasteTruck },
-  "waste-management/services/dumpster-rentals": { service: mediaAssets.wasteTruck },
-  "construction/about": { story: mediaAssets.constructionFramedInterior },
-  "construction/team": { field: mediaAssets.constructionCoordination },
-  "construction/services/general-contracting": { preconstruction: mediaAssets.constructionPlanReview },
-  "construction/services/subcontracting": { drywall: mediaAssets.constructionCeilingFraming },
-  "construction/projects": { delivery: mediaAssets.divisionConstructionFramed },
-  "construction/projects/healthcare": { experience: mediaAssets.medicalFinish },
-  "construction/projects/commercial": { experience: mediaAssets.fieldControl },
-  "development/about": { mission: mediaAssets.developmentKitchen },
+  "demolition/projects": {
+    healthcare: mediaAssets.medicalFinish,
+    approach: mediaAssets.demolitionFloor,
+  },
+  "construction/projects": {
+    healthcare: mediaAssets.constructionFramedInterior,
+    commercial: mediaAssets.fieldControl,
+    delivery: mediaAssets.divisionConstructionFramed,
+  },
   "development/projects": { portfolio: mediaAssets.developmentKitchen },
 };
 

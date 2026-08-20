@@ -68,10 +68,10 @@ export const clientLogos = [
 ];
 
 export const publicPortfolioStats = [
-  { value: "50+", label: "Healthcare projects", href: "/demolition/projects/healthcare" },
-  { value: "25+", label: "Education projects", href: "/demolition/projects/education" },
-  { value: "33+", label: "Business + community", href: "/demolition/projects/business-community" },
-  { value: "45+", label: "Retail + entertainment", href: "/demolition/projects/retail-entertainment" },
+  { value: "50+", label: "Healthcare projects", href: "/demolition/projects#healthcare" },
+  { value: "25+", label: "Education projects", href: "/demolition/projects#education" },
+  { value: "33+", label: "Business + community", href: "/demolition/projects#business-community" },
+  { value: "45+", label: "Retail + entertainment", href: "/demolition/projects#retail-entertainment" },
 ] as const;
 
 export const activeProcess = [
@@ -118,7 +118,7 @@ export const featuredProjects = [
     image: "/media/website-photos/demolition-active-interior.webp",
     imageAlt: "JZ crews performing selective interior demolition inside an active facility",
     imagePosition: "center 50%",
-    href: "/demolition/projects/healthcare",
+    href: "/demolition/projects#healthcare",
   },
   {
     index: "02",
@@ -136,7 +136,7 @@ export const featuredProjects = [
     image: "/media/jzg/mob-pompano-demolition.webp",
     imageAlt: "Controlled interior demolition underway at the Pompano Beach medical office building",
     imagePosition: "center 45%",
-    href: "/demolition/projects/healthcare",
+    href: "/demolition/projects#healthcare",
   },
   {
     index: "03",
@@ -145,16 +145,16 @@ export const featuredProjects = [
     location: "South Florida",
     scope: "Completed healthcare project record",
     summary:
-      "A recognizable healthcare environment included in JZ Construction's public portfolio of medical and commercial work.",
+      "A recognizable healthcare environment from JZ Construction's portfolio of medical and commercial work.",
     facts: [
       ["Division", "JZ Construction"],
       ["Market", "Healthcare"],
-      ["Record", "Public portfolio"],
+      ["Status", "Completed"],
     ],
     image: "/media/website-photos/construction-framed-interior.webp",
     imageAlt: "Interior framing and glazing during a JZ Construction healthcare build-out",
     imagePosition: "center",
-    href: "/construction/projects/healthcare",
+    href: "/construction/projects#healthcare",
   },
 ] as const;
 

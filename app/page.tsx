@@ -47,7 +47,7 @@ export default function Home() {
         />
         <div className="metric-field-shade" />
         <div className="metric-field-copy">
-          <h2 id="field-title">The building keeps moving so do we</h2>
+          <h2 id="field-title">The building keeps moving — so do we</h2>
         </div>
         <ol className="metric-process">
           {activeProcess.map((step) => (
@@ -75,12 +75,12 @@ export default function Home() {
           />
         </div>
         <div className="metric-delivery-copy">
-          <h2 id="delivery-title">First to plan last to leave</h2>
+          <h2 id="delivery-title">First to plan, last to leave</h2>
           <p>
             The scope is not finished when material comes down. JZ plans the handoff,
             coordinates the supporting companies, and leaves the next team ready to move.
           </p>
-          <Link className="metric-text-link" href="/values">Review group standards <ArrowUpRight aria-hidden="true" size={17} /></Link>
+          <Link className="metric-text-link" href="/about#standards">Review group standards <ArrowUpRight aria-hidden="true" size={17} /></Link>
         </div>
       </section>
 
@@ -101,7 +101,7 @@ export default function Home() {
 
       <section className="metric-projects" id="projects" aria-labelledby="projects-title">
         <header className="metric-section-header">
-          <h2 id="projects-title">Comparable work clear project records</h2>
+          <h2 id="projects-title">Comparable work, clear project records</h2>
           <Link className="metric-text-link" href="/projects">View all projects <ArrowUpRight aria-hidden="true" size={17} /></Link>
         </header>
         <ProjectGallery />

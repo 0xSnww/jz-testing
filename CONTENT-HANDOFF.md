@@ -1,91 +1,60 @@
 # JZ Group Content Handoff
 
-## Where to edit
+## Site structure (simplified 2026-08)
 
-All detailed-page copy and records live in `app/content-data.ts`. Each page object contains:
-
-- `path`: the public URL after its division name
-- `title` and `introduction`: first-screen message
-- `mediaLabel`: the exact photography needed for the hero placeholder
-- `sections`: body copy, service lists, project records, and supporting media placeholders
-- `faqs`: expandable reviewer questions
-- `related`: internal links shown at the bottom of the page
-- `sourceUrl`: the official public JZ page used during migration
-
-The four overview pages use `app/templates/template-data.ts`. Shared navigation is in `components/SiteNavigation.tsx`, and the reusable detail-page design is in `components/ContentPage.tsx`.
-
-## Public page map
+The site is 12 pages. Each division has one deep landing page carrying its
+services, container/fencing specifications (waste), company story, team roster,
+and FAQs; divisions with a public project record also have one projects page.
 
 ### JZ Group
 
-- `/about`
-- `/values`
+- `/` — homepage
+- `/about` — history, mission, group standards (former `/values`), leadership, field team
 - `/safety`
-- `/projects`
-- `/contact`
+- `/projects` — cross-company project index
+- `/contact` — single intake for all four companies (`?division=` preselects the service lane)
 
-### JZ Demolition
+### Divisions
 
-- `/demolition/about`
-- `/demolition/team`
-- `/demolition/services/interior-demolition`
-- `/demolition/services/total-demolition`
-- `/demolition/services/concrete-work`
-- `/demolition/services/waste-hauling`
-- `/demolition/projects`
-- `/demolition/projects/healthcare`
-- `/demolition/projects/education`
-- `/demolition/projects/business-community`
-- `/demolition/projects/retail-entertainment`
-- `/demolition/contact`
+- `/demolition`, `/construction`, `/waste-management`, `/development` — full
+  division pages (hero, proof, capabilities, feature project, about + team,
+  process, FAQs, contact close)
+- `/demolition/projects`, `/construction/projects`, `/development/projects` —
+  project pages with sector sections (`#healthcare`, `#education`,
+  `#business-community`, `#retail-entertainment`, `#commercial`, `#portfolio`)
 
-### JZ Waste Management
+All retired URLs (`/values`, `/*/about`, `/*/team`, `/*/services/*`,
+`/*/contact`, `/*/projects/<sector>`, `/templates`, `/walkthrough`) permanently
+redirect to their consolidated destinations via `next.config.ts`.
 
-- `/waste-management/about`
-- `/waste-management/team`
-- `/waste-management/services/dumpster-rentals`
-- `/waste-management/services/temporary-fencing`
-- `/waste-management/services/general-labor`
-- `/waste-management/services/recycling`
-- `/waste-management/contact`
+## Where to edit
 
-### JZ Construction
+- `app/division-data.ts` — the four division pages: headline, services,
+  specifications, feature, about paragraphs, team roster, process, FAQs.
+- `app/content-data.ts` — the group pages and the three division project pages.
+  Each page object has `title`, `introduction`, `sections`, optional `stats`,
+  `faqs`, `related`, and `sourceUrl` (the official JZ page used during
+  migration).
+- `components/SiteNavigation.tsx` — group and division headers.
+- `components/DivisionTemplate.tsx` — division page layout.
+- `components/ContentPage.tsx` — reusable detail-page layout.
+- `components/JZMedia.tsx` — maps page keys and section ids to photography.
+  A missing entry intentionally means no truthful supporting image exists yet.
 
-- `/construction/about`
-- `/construction/team`
-- `/construction/services/general-contracting`
-- `/construction/services/subcontracting`
-- `/construction/projects`
-- `/construction/projects/healthcare`
-- `/construction/projects/commercial`
-- `/construction/contact`
+## Adding photography
 
-### JZ Development
-
-- `/development/about`
-- `/development/projects`
-- `/development/contact`
-
-## Replacing placeholders
-
-Every empty media area names the asset it expects. Content-page imagery is routed through `JZMedia` (`components/JZMedia.tsx`), which picks an asset from its division/group maps based on the page's media label. Add approved files under `public/media/`, then point the matching `JZMedia` entry (or the page's template data) at the new file. Keep the current aspect ratio and responsive container so the page layout does not shift while media loads.
-
-Recommended first asset pass:
-
-1. JZ Group team photograph
-2. One image connecting all four companies
-3. Active-hospital protection and controlled-demolition photography
-4. Approved project galleries by market
-5. Division team photographs
-6. Equipment, containers, fencing, cleanup, framing, and finished-interior details
-7. Development project photography with confirmed usage rights
+Add approved files under `public/media/`, register them in
+`components/JZMedia.tsx` (`mediaAssets` plus the hero/section registries), and
+keep the existing aspect ratios so layouts do not shift. Division-page hero and
+feature media are set directly in `app/division-data.ts`.
 
 ## Before launch
 
 - Confirm names, titles, addresses, emails, and project counts with JZ.
-- Confirm every safety, training, equipment, and active-facility statement is current.
+- Confirm every safety, training, equipment, and active-facility statement is
+  current. (Copy is now written in direct voice — it states these programs as
+  fact, so JZ must stand behind each claim.)
 - Confirm permission for project names, client logos, and photographs.
-- Replace or remove every labeled media placeholder.
-- Configure the Resend environment variables used by `/api/contact` and submit a real test scope.
+- Configure the Resend environment variables used by `/api/contact` and submit
+  a real test scope.
 - Set `NEXT_PUBLIC_SITE_URL` to the final production domain.
-- Remove the private `/templates` review archive when it is no longer needed.

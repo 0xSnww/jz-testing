@@ -47,7 +47,7 @@ function initials(name: string) {
   return name.trim().split(/\s+/).slice(0, 2).map((word) => word[0]?.toUpperCase() ?? "").join("");
 }
 
-function LinkedCard({ card, portraitRow = false }: { card: ContentCard; portraitRow?: boolean }) {
+export function LinkedCard({ card, portraitRow = false }: { card: ContentCard; portraitRow?: boolean }) {
   const body = (
     <>
       {card.image ? (
@@ -83,8 +83,9 @@ function LinkedCard({ card, portraitRow = false }: { card: ContentCard; portrait
 
 function sectionVariant(data: ContentPageData, section: ContentSection, media: MediaRef | null): SectionVariant {
   const cards = section.cards ?? [];
-  const isProjectProof = ["featured", "portfolio", "experience"].includes(section.id)
-    && (data.category === "projects" || data.category === "sector");
+  const isProjectProof = (data.category === "projects" || data.category === "sector")
+    && cards.length > 0
+    && cards.every((card) => !card.href);
 
   if (section.specifications?.length) return "specifications";
   if (isProjectProof) return "portfolio";
@@ -231,9 +232,9 @@ function ChapterRail({ items }: { items: ResolvedSection[] }) {
   );
 }
 
-export function ContentPage({ data }: { data: ContentPageData }) {
+export function ContentPage({ data, defaultDivision }: { data: ContentPageData; defaultDivision?: string }) {
   const contact = data.division ? divisionContacts[data.division] : null;
-  const contactHref = data.division ? `/${data.division}/contact` : "/contact";
+  const contactHref = data.division ? `/contact?division=${data.division}` : "/contact";
   const breadcrumb = data.division ? divisionLabels[data.division] : "JZ Group";
   const heroAsset = resolveJZMedia(data, { motion: Boolean(data.division) });
   const isContactPage = data.category === "contact";
@@ -324,7 +325,7 @@ export function ContentPage({ data }: { data: ContentPageData }) {
               </div>
             ) : null}
           </div>
-          <BidForm defaultDivision={data.division} />
+          <BidForm defaultDivision={defaultDivision ?? data.division} />
         </section>
       ) : null}
 

@@ -5,11 +5,10 @@ import Link from "next/link";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { useEffect, type MouseEvent } from "react";
 import { divisionContacts, divisionLabels } from "@/app/content-data";
-import type { TemplateSlug } from "@/app/templates/template-data";
+import type { TemplateSlug } from "@/app/division-data";
 
 const groupLinks = [
   { label: "Companies", href: "/#companies" },
-  { label: "Expertise", href: "/demolition" },
   { label: "Projects", href: "/projects" },
   { label: "Safety", href: "/safety" },
   { label: "About", href: "/about" },
@@ -119,8 +118,7 @@ function divisionLinks(division: TemplateSlug) {
   ];
 
   if (division !== "waste-management") links.push({ label: "Projects", href: `${base}/projects` });
-  links.push({ label: "About", href: `${base}/about` });
-  if (division !== "development") links.push({ label: "Team", href: `${base}/team` });
+  links.push({ label: "About", href: `${base}#about` });
   return links;
 }
 
@@ -138,12 +136,12 @@ export function DivisionHeader({ division }: { division: TemplateSlug }) {
       <nav aria-label={`${divisionLabels[division]} navigation`}>
         {links.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
       </nav>
-      <Link className="template-header-cta" href={`/${division}/contact`}>Send a scope <ArrowUpRight aria-hidden="true" size={15} /></Link>
+      <Link className="template-header-cta" href={`/contact?division=${division}`}>Send a scope <ArrowUpRight aria-hidden="true" size={15} /></Link>
       <details className="template-mobile-menu">
         <summary>Menu</summary>
         <nav aria-label={`${divisionLabels[division]} mobile navigation`}>
           {links.map((item) => <Link href={item.href} key={item.href} onClick={closeMobileMenu}>{item.label}</Link>)}
-          <Link href={`/${division}/contact`} onClick={closeMobileMenu}>Contact</Link>
+          <Link href={`/contact?division=${division}`} onClick={closeMobileMenu}>Contact</Link>
           <a href={`mailto:${contact.email}`} onClick={closeMobileMenu}>{contact.email}</a>
         </nav>
       </details>

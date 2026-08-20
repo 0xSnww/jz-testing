@@ -9,9 +9,9 @@ test("homepage presents the JZ operating group with real field proof", async ({ 
   await expect(page.locator(".compact-hero-chapter")).toHaveCount(4);
   await expect(page.locator(".compact-hero-resolution img")).toHaveCount(1);
   await expect(page.locator(".compact-hero-resolution p, .compact-hero-resolution i")).toHaveCount(0);
-  await expect(page.locator("#division-stack-title")).toHaveText("Four companies one operating group");
-  await expect(page.locator("#field-title")).toHaveText("The building keeps moving so do we");
-  await expect(page.locator("#projects-title")).toHaveText("Comparable work clear project records");
+  await expect(page.locator("#division-stack-title")).toHaveText("Four companies, one operating group");
+  await expect(page.locator("#field-title")).toHaveText("The building keeps moving — so do we");
+  await expect(page.locator("#projects-title")).toHaveText("Comparable work, clear project records");
   await expect(page.getByRole("heading", { name: "Safety is part of the deliverable" })).toBeAttached();
   await expect(page.getByText("50+", { exact: true })).toBeAttached();
   await expect(page.locator(".division-stack-card")).toHaveCount(4);
@@ -282,7 +282,7 @@ test("company cards use the final-testing stack and fan out at the end", async (
   const sectionHeight = await section.evaluate((element) => element.getBoundingClientRect().height);
   expect(sectionHeight).toBeGreaterThanOrEqual(viewportHeight * 4.49);
   expect(sectionHeight).toBeLessThanOrEqual(viewportHeight * 4.51);
-  await expect(heading).toContainText("Four companies one operating group");
+  await expect(heading).toContainText("Four companies, one operating group");
   await expect(cards).toHaveCount(4);
   const cardImages = page.locator(".division-card-media img");
   await expect(cardImages).toHaveCount(4);
@@ -293,10 +293,10 @@ test("company cards use the final-testing stack and fan out at the end", async (
     }),
   );
   expect(cardImagePaths).toEqual([
-    "/media/field-story/demolition-floor.webp",
-    "/media/field-story/hero-field.webp",
-    "/media/field-story/waste-truck.webp",
-    "/media/field-story/one-group.webp",
+    "/media/jzg/mob-pompano-demolition.webp",
+    "/media/jzg/division-construction.webp",
+    "/media/jzg/division-waste.webp",
+    "/media/development/workforce-housing-kitchen.webp",
   ]);
 
   const sectionTop = await section.evaluate((element) => (element as HTMLElement).offsetTop);

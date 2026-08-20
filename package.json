@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . --ignore-pattern .next",
+    "lint": "eslint . --ignore-pattern .next --ignore-pattern 'node_modules.audit-backup-20260815'",
     "test:e2e": "playwright test"
   },
   "dependencies": {

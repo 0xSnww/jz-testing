@@ -7,7 +7,7 @@ type ContentRouteProps = {
   params: Promise<{ division: string; path: string[] }>;
 };
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return divisionPageList.map((page) => ({

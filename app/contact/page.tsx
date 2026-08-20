@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   description: data.introduction,
 };
 
-export default function ContactPage() {
-  return <ContentPage data={data} />;
+type ContactPageProps = {
+  searchParams: Promise<{ division?: string }>;
+};
+
+export default async function ContactPage({ searchParams }: ContactPageProps) {
+  const { division } = await searchParams;
+  return <ContentPage data={data} defaultDivision={division} />;
 }
