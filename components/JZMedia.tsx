@@ -239,16 +239,6 @@ const divisionHeroRegistry: Record<TemplateSlug, MediaRef> = {
 const sectionMediaRegistry: Record<string, Record<string, MediaRef>> = {
   about: { field: mediaAssets.jzGroupFieldOps },
   safety: { "active-facilities": mediaAssets.safetyAirControl },
-  "demolition/projects": {
-    healthcare: mediaAssets.medicalFinish,
-    approach: mediaAssets.demolitionFloor,
-  },
-  "construction/projects": {
-    healthcare: mediaAssets.constructionFramedInterior,
-    commercial: mediaAssets.fieldControl,
-    delivery: mediaAssets.divisionConstructionFramed,
-  },
-  "development/projects": { portfolio: mediaAssets.developmentKitchen },
 };
 
 export function resolveJZMedia(

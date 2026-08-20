@@ -102,7 +102,7 @@ export default function Home() {
       <section className="metric-projects" id="projects" aria-labelledby="projects-title">
         <header className="metric-section-header">
           <h2 id="projects-title">Comparable work, clear project records</h2>
-          <Link className="metric-text-link" href="/projects">View all projects <ArrowUpRight aria-hidden="true" size={17} /></Link>
+          <Link className="metric-text-link" href="/#projects">View all projects <ArrowUpRight aria-hidden="true" size={17} /></Link>
         </header>
         <ProjectGallery />
       </section>

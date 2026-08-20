@@ -20,8 +20,10 @@ const nextConfig: NextConfig = {
       { source: `/${divisionPattern}/team`, destination: "/:division#about", permanent: true },
       { source: `/${divisionPattern}/services/:service`, destination: "/:division#capabilities", permanent: true },
       { source: `/${divisionPattern}/contact`, destination: "/contact?division=:division", permanent: true },
+      { source: "/projects", destination: "/#projects", permanent: true },
       { source: "/waste-management/projects", destination: "/waste-management", permanent: true },
-      { source: `/${divisionPattern}/projects/:sector`, destination: "/:division/projects#:sector", permanent: true },
+      { source: `/${divisionPattern}/projects`, destination: "/:division#record", permanent: true },
+      { source: `/${divisionPattern}/projects/:sector`, destination: "/:division#:sector", permanent: true },
     ];
   },
 };

@@ -49,6 +49,22 @@ export type DivisionTemplateData = {
     poster?: string;
     facts: Array<{ label: string; value: string }>;
   };
+  record?: {
+    title: string;
+    stats?: Array<{ value: string; label: string }>;
+    sectors: Array<{
+      id:
+        | "healthcare"
+        | "education"
+        | "business-community"
+        | "retail-entertainment"
+        | "commercial"
+        | "portfolio";
+      title: string;
+      paragraph: string;
+      cards: Array<{ title: string; subtitle?: string; description?: string }>;
+    }>;
+  };
   about: {
     title: string;
     paragraphs: string[];
@@ -95,9 +111,9 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
       { name: "Selective interior demolition", detail: "Walls, ceilings, floors, and systems removed while structure, adjacent finishes, and occupied areas stay protected behind containment." },
       { name: "Structural demolition", detail: "Full takedowns and selective structural separations planned around utilities, permits, environmental controls, and adjacent property." },
       { name: "Concrete scanning, cutting, and repair", detail: "GPR scanning locates embedded utilities and post-tension cables before precision cutting, removal, pour-backs, and repairs." },
-      { name: "Active-facility work", detail: "Healthcare and commercial work planned around continuing operations.", href: "/demolition/projects#healthcare" },
+      { name: "Active-facility work", detail: "Healthcare and commercial work planned around continuing operations.", href: "/demolition#healthcare" },
       { name: "Waste hauling", detail: "In-house dumpsters and trucks move debris with the demolition sequence, with material sorting and LEED-aligned load tracking." },
-      { name: "Final turnover", detail: "A cleared work area left ready for the trade that follows.", href: "/demolition/projects" },
+      { name: "Final turnover", detail: "A cleared work area left ready for the trade that follows.", href: "/demolition#record" },
     ],
     feature: {
       title: "Baptist Medical Arts Building",
@@ -109,6 +125,68 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
         { label: "Floor area", value: "16,300 SF" },
         { label: "Environment", value: "Active hospital" },
         { label: "Result", value: "Ready for next phase" },
+      ],
+    },
+    record: {
+      title: "Demolition experience organized around the environment.",
+      stats: [
+        { value: "50+", label: "Healthcare projects" },
+        { value: "25+", label: "Education projects" },
+        { value: "33+", label: "Business + community" },
+        { value: "45+", label: "Retail + entertainment" },
+      ],
+      sectors: [
+        {
+          id: "healthcare",
+          title: "Healthcare - Work planned around spaces of healing.",
+          paragraph:
+            "JZ Demolition specializes in sensitive medical environments, from interior-floor renovations to clinic clear-outs. Crews coordinate closely with facility stakeholders and contractors to reduce disruption to patients, staff, access, and essential services.",
+          cards: [
+            { title: "Baptist Health" },
+            { title: "UHealth" },
+            { title: "Memorial Healthcare" },
+            { title: "Broward Health" },
+            { title: "Jackson Health" },
+            { title: "Nicklaus Children's Hospital" },
+            { title: "Joe DiMaggio Children's Hospital" },
+          ],
+        },
+        {
+          id: "education",
+          title: "Education - Modern learning environments begin with precise removal.",
+          paragraph:
+            "Education work ranges from classroom renovation to full-building interior gut scopes. The team coordinates with school administrators, contractors, and project stakeholders to limit disruption while maintaining safety and cleanliness.",
+          cards: [
+            { title: "Gulliver Prep" },
+            { title: "Columbus High School" },
+            { title: "Miami Dade College" },
+            { title: "Florida International University" },
+          ],
+        },
+        {
+          id: "business-community",
+          title: "Business and community - Built for business continuity.",
+          paragraph:
+            "Interior demolition for offices, corporate spaces, restaurants, housing, mixed-use property, and community environments. Work ranges from reconfiguration to full interior renovation, coordinated with property managers and contractors around productivity and neighboring occupants.",
+          cards: [
+            { title: "Offices" },
+            { title: "Restaurants" },
+            { title: "Single-family homes" },
+            { title: "Apartments / Condominiums" },
+            { title: "Community facilities" },
+          ],
+        },
+        {
+          id: "retail-entertainment",
+          title: "Retail and entertainment - Clear the path for the next customer experience.",
+          paragraph:
+            "Store renovations, shopping environments, fitness facilities, entertainment spaces, and complex clear-outs, coordinated with property managers, developers, contractors, and adjacent businesses around patrons, deadlines, and cleanliness.",
+          cards: [
+            { title: "Luxury shopping districts" },
+            { title: "Malls and shops" },
+            { title: "Fitness / Entertainment" },
+          ],
+        },
       ],
     },
     about: {
@@ -278,6 +356,38 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
         { label: "Region", value: "South Florida" },
       ],
     },
+    record: {
+      title: "Construction work organized for rapid project review.",
+      stats: [
+        { value: "50+", label: "Healthcare projects" },
+        { value: "45+", label: "Retail + commercial" },
+        { value: "5+", label: "Years of service" },
+      ],
+      sectors: [
+        {
+          id: "healthcare",
+          title: "Healthcare - Build-outs planned around essential operations.",
+          paragraph:
+            "JZ Construction works in sensitive medical environments, including interior floor build-outs and complete clinic renovations. Crews coordinate with the project and facility teams to limit disruption to patients, staff, access, and essential services.",
+          cards: [
+            { title: "Joe DiMaggio Children's Hospital" },
+            { title: "UHealth" },
+            { title: "Memorial Healthcare" },
+          ],
+        },
+        {
+          id: "commercial",
+          title: "Commercial - High-traffic spaces transformed with control.",
+          paragraph:
+            "Commercial work includes interior store build-outs, retail and entertainment environments, office support, and active commercial facilities, coordinated with owners, property managers, developers, and surrounding businesses.",
+          cards: [
+            { title: "Integrated Cooling Solutions", subtitle: "West Palm Beach" },
+            { title: "Clerk of County Commissioners", subtitle: "Ninth-floor vault expansion" },
+            { title: "Coral Gables Minorca Garage", subtitle: "Temporary offices" },
+          ],
+        },
+      ],
+    },
     about: {
       title: "Grown from disciplined field execution.",
       paragraphs: [
@@ -335,8 +445,8 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
       { name: "Project planning", detail: "Shape the program, team, schedule, and delivery path before work begins." },
       { name: "Construction oversight", detail: "Maintain owner-side visibility as the project moves from plan to field." },
       { name: "Property management", detail: "Carry accountability beyond completion into the operation of the asset." },
-      { name: "Workforce housing", detail: "Development focused on practical housing needs and long-term community value.", href: "/development/projects" },
-      { name: "Redevelopment", detail: "Reposition existing property through a coordinated plan and delivery strategy.", href: "/development/projects" },
+      { name: "Workforce housing", detail: "Development focused on practical housing needs and long-term community value.", href: "/development#record" },
+      { name: "Redevelopment", detail: "Reposition existing property through a coordinated plan and delivery strategy.", href: "/development#record" },
     ],
     feature: {
       title: "Workforce housing development",
@@ -349,6 +459,54 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
         { label: "Asset type", value: "Workforce housing" },
         { label: "Model", value: "Full lifecycle" },
         { label: "Region", value: "South Florida" },
+      ],
+    },
+    record: {
+      title: "South Florida residential development.",
+      sectors: [
+        {
+          id: "portfolio",
+          title: "Projects across Coral Gables and Las Olas.",
+          paragraph:
+            "Boutique and waterfront condominium developments across Coral Gables and Fort Lauderdale, delivered through one accountable lifecycle from acquisition to management.",
+          cards: [
+            {
+              title: "Villa Valencia",
+              subtitle: "515 Valencia Avenue / Coral Gables",
+              description: "A collection of 39 ultra-luxury condominium residences with estate-sized units up to 6,263 square feet, combining tropical-modern interiors with Mediterranean design.",
+            },
+            {
+              title: "AquaVue Las Olas",
+              subtitle: "133 Isle of Venice Drive / Fort Lauderdale",
+              description: "An eight-unit condominium development completed in 2018, with unit sizes from 2,849 to 2,865 square feet.",
+            },
+            {
+              title: "AquaMar Las Olas",
+              subtitle: "Fort Lauderdale",
+              description: "A 24-unit, five-story waterfront condominium with private boat-slip access.",
+            },
+            {
+              title: "AquaBlu Fort Lauderdale",
+              subtitle: "Fort Lauderdale",
+              description: "A 45-unit, 24-story waterfront condominium near the Galleria Mall, currently in design.",
+            },
+            {
+              title: "1800 Las Olas",
+              subtitle: "East Las Olas Boulevard / Fort Lauderdale",
+              description: "An eight-unit, five-story waterfront condominium with private boat-slip access.",
+            },
+            {
+              title: "AquaLuna Las Olas",
+              subtitle: "Fort Lauderdale",
+              description: "A 16-unit, five-story waterfront condominium with private boat-slip access.",
+            },
+            {
+              title: "AquaVita Las Olas",
+              subtitle: "Fort Lauderdale",
+              description: "A 22-unit, five-story waterfront condominium with private boat-slip access.",
+            },
+          ],
+        },
       ],
     },
     about: {

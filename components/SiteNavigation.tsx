@@ -5,11 +5,11 @@ import Link from "next/link";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { useEffect, type MouseEvent } from "react";
 import { divisionContacts, divisionLabels } from "@/app/content-data";
-import type { TemplateSlug } from "@/app/division-data";
+import { templates, type TemplateSlug } from "@/app/division-data";
 
 const groupLinks = [
   { label: "Companies", href: "/#companies" },
-  { label: "Projects", href: "/projects" },
+  { label: "Projects", href: "/#projects" },
   { label: "Safety", href: "/safety" },
   { label: "About", href: "/about" },
 ];
@@ -117,7 +117,7 @@ function divisionLinks(division: TemplateSlug) {
     { label: "Capabilities", href: `${base}#capabilities` },
   ];
 
-  if (division !== "waste-management") links.push({ label: "Projects", href: `${base}/projects` });
+  if (templates[division].record) links.push({ label: "Projects", href: `${base}#record` });
   links.push({ label: "About", href: `${base}#about` });
   return links;
 }

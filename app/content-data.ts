@@ -35,7 +35,7 @@ export type ContentPageData = {
   key: string;
   division?: TemplateSlug;
   path: string;
-  category: "company" | "values" | "safety" | "service" | "team" | "projects" | "sector" | "contact";
+  category: "company" | "safety" | "service" | "team" | "contact";
   title: string;
   introduction: string;
   stats?: Stat[];
@@ -164,7 +164,7 @@ export const groupPages: Record<string, ContentPageData> = {
     ],
     related: [
       { title: "Safety", subtitle: "The operating standard behind the work", href: "/safety" },
-      { title: "Across JZ projects", subtitle: "Browse work by company and market", href: "/projects" },
+      { title: "Across JZ projects", subtitle: "Browse work by company and market", href: "/#projects" },
       { title: "Discuss a project", subtitle: "Route the scope to the right division", href: "/contact" },
     ],
     sourceUrl: "https://www.jz-groupmiami.com/about-us",
@@ -210,62 +210,10 @@ export const groupPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { title: "Active hospital demolition", subtitle: "JZ Demolition", href: "/demolition/projects#healthcare" },
+      { title: "Active hospital demolition", subtitle: "JZ Demolition", href: "/demolition#healthcare" },
       { title: "Request qualifications", subtitle: "Estimating", href: "/contact" },
     ],
     sourceUrl: "https://www.jz-groupmiami.com/",
-  },
-  projects: {
-    key: "projects",
-    path: "projects",
-    category: "projects",
-    title: "Browse the work by company and operating environment.",
-    introduction:
-      "The project library brings demolition sectors, construction markets, and development records into one clear path.",
-    sections: [
-      {
-        id: "featured",
-        title: "The right proof, one click away.",
-        cards: [
-          {
-            title: "Baptist Medical Arts Building",
-            subtitle: "Active healthcare / JZ Demolition",
-            description: "Fourth-floor selective interior demolition planned around an active hospital and overnight execution.",
-            href: "/demolition/projects#healthcare",
-          },
-          {
-            title: "Broward Medical Office Building",
-            subtitle: "Medical office / JZ Demolition",
-            description: "Multi-floor demolition supported by concrete scanning and cutting within the same scope.",
-            href: "/demolition/projects#healthcare",
-          },
-          {
-            title: "South Florida commercial work",
-            subtitle: "JZ Construction",
-            description: "Healthcare and commercial construction delivered through general contracting and in-house trade capability.",
-            href: "/construction/projects",
-          },
-        ],
-      },
-      {
-        id: "markets",
-        title: "Find the most comparable experience quickly.",
-        cards: [
-          { title: "Healthcare", subtitle: "50+ projects", href: "/demolition/projects#healthcare" },
-          { title: "Education", subtitle: "25+ projects", href: "/demolition/projects#education" },
-          { title: "Business / Community", subtitle: "33+ projects", href: "/demolition/projects#business-community" },
-          { title: "Retail / Entertainment", subtitle: "45+ projects", href: "/demolition/projects#retail-entertainment" },
-          { title: "Construction portfolio", subtitle: "Healthcare and commercial", href: "/construction/projects" },
-          { title: "Development portfolio", subtitle: "South Florida residential", href: "/development/projects" },
-        ],
-      },
-    ],
-    related: [
-      { title: "JZ Demolition projects", subtitle: "Healthcare, education, commercial, and retail", href: "/demolition/projects" },
-      { title: "JZ Construction projects", subtitle: "Healthcare and commercial work", href: "/construction/projects" },
-      { title: "JZ Development projects", subtitle: "South Florida development portfolio", href: "/development/projects" },
-    ],
-    sourceUrl: "https://www.jzdemolition.com/portfolio",
   },
   contact: {
     key: "contact",
@@ -295,228 +243,6 @@ export const groupPages: Record<string, ContentPageData> = {
   },
 };
 
-const demolitionProjects: ContentPageData = {
-  key: "demolition/projects",
-  division: "demolition",
-  path: "projects",
-  category: "projects",
-  title: "Demolition experience organized around the environment.",
-  introduction:
-    "JZ Demolition's portfolio spans healthcare, education, business and community, retail and entertainment, along with commercial, industrial, and residential work across South Florida.",
-  stats: [
-    { value: "50+", label: "Healthcare projects" },
-    { value: "25+", label: "Education projects" },
-    { value: "33+", label: "Business + community" },
-    { value: "45+", label: "Retail + entertainment" },
-  ],
-  sections: [
-    {
-      id: "healthcare",
-      title: "Healthcare - Work planned around spaces of healing.",
-      paragraphs: [
-        "JZ Demolition specializes in sensitive medical environments, from interior-floor renovations to clinic clear-outs. Crews coordinate closely with facility stakeholders and contractors to reduce disruption to patients, staff, access, and essential services.",
-      ],
-      cards: [
-        { title: "Baptist Health" },
-        { title: "UHealth" },
-        { title: "Memorial Healthcare" },
-        { title: "Broward Health" },
-        { title: "Jackson Health" },
-        { title: "Nicklaus Children's Hospital" },
-        { title: "Joe DiMaggio Children's Hospital" },
-      ],
-    },
-    {
-      id: "education",
-      title: "Education - Modern learning environments begin with precise removal.",
-      paragraphs: [
-        "Education work ranges from classroom renovation to full-building interior gut scopes. The team coordinates with school administrators, contractors, and project stakeholders to limit disruption while maintaining safety and cleanliness.",
-      ],
-      cards: [
-        { title: "Gulliver Prep" },
-        { title: "Columbus High School" },
-        { title: "Miami Dade College" },
-        { title: "Florida International University" },
-      ],
-    },
-    {
-      id: "business-community",
-      title: "Business and community - Built for business continuity.",
-      paragraphs: [
-        "Interior demolition for offices, corporate spaces, restaurants, housing, mixed-use property, and community environments. Work ranges from reconfiguration to full interior renovation, coordinated with property managers and contractors around productivity and neighboring occupants.",
-      ],
-      cards: [
-        { title: "Offices" },
-        { title: "Restaurants" },
-        { title: "Single-family homes" },
-        { title: "Apartments / Condominiums" },
-        { title: "Community facilities" },
-      ],
-    },
-    {
-      id: "retail-entertainment",
-      title: "Retail and entertainment - Clear the path for the next customer experience.",
-      paragraphs: [
-        "Store renovations, shopping environments, fitness facilities, entertainment spaces, and complex clear-outs, coordinated with property managers, developers, contractors, and adjacent businesses around patrons, deadlines, and cleanliness.",
-      ],
-      cards: [
-        { title: "Luxury shopping districts" },
-        { title: "Malls and shops" },
-        { title: "Fitness / Entertainment" },
-      ],
-    },
-    {
-      id: "approach",
-      title: "The same standard at every scale.",
-      paragraphs: [
-        "From selective interior tear-outs to complete structural removals, JZ approaches each project around safety, quality, environmental responsibility, modern equipment, and a clean site prepared for the next construction phase.",
-      ],
-    },
-  ],
-  related: [
-    { title: "JZ Demolition capabilities", subtitle: "Selective, structural, and concrete work", href: "/demolition#capabilities" },
-    { title: "JZ Construction projects", subtitle: "Healthcare and commercial work", href: "/construction/projects" },
-    { title: "Send a demolition scope", subtitle: "Estimating", href: "/contact?division=demolition" },
-  ],
-  sourceUrl: "https://www.jzdemolition.com/portfolio",
-};
-
-const constructionProjects: ContentPageData = {
-  key: "construction/projects",
-  division: "construction",
-  path: "projects",
-  category: "projects",
-  title: "Construction work organized for rapid project review.",
-  introduction:
-    "The portfolio centers on healthcare and commercial work delivered through general contracting and in-house trade capability across South Florida.",
-  stats: [
-    { value: "50+", label: "Healthcare projects" },
-    { value: "45+", label: "Retail + commercial" },
-    { value: "5+", label: "Years of service" },
-  ],
-  sections: [
-    {
-      id: "healthcare",
-      title: "Healthcare - Build-outs planned around essential operations.",
-      paragraphs: [
-        "JZ Construction works in sensitive medical environments, including interior floor build-outs and complete clinic renovations. Crews coordinate with the project and facility teams to limit disruption to patients, staff, access, and essential services.",
-      ],
-      cards: [
-        { title: "Joe DiMaggio Children's Hospital" },
-        { title: "UHealth" },
-        { title: "Memorial Healthcare" },
-      ],
-    },
-    {
-      id: "commercial",
-      title: "Commercial - High-traffic spaces transformed with control.",
-      paragraphs: [
-        "Commercial work includes interior store build-outs, retail and entertainment environments, office support, and active commercial facilities, coordinated with owners, property managers, developers, and surrounding businesses.",
-      ],
-      cards: [
-        { title: "Integrated Cooling Solutions", subtitle: "West Palm Beach" },
-        { title: "Clerk of County Commissioners", subtitle: "Ninth-floor vault expansion" },
-        { title: "Coral Gables Minorca Garage", subtitle: "Temporary offices" },
-      ],
-    },
-    {
-      id: "delivery",
-      title: "General contracting and self-performed scopes in one view.",
-      paragraphs: [
-        "JZ Construction combines planning and project management with in-house drywall, framing, ceilings, specialties, concrete, and waste support. That operating model gives reviewers one place to understand both management capability and field execution.",
-      ],
-    },
-  ],
-  related: [
-    { title: "JZ Construction capabilities", subtitle: "General contracting and trades", href: "/construction#capabilities" },
-    { title: "JZ Demolition projects", subtitle: "Healthcare, education, commercial, and retail", href: "/demolition/projects" },
-    { title: "Send a construction scope", subtitle: "Estimating", href: "/contact?division=construction" },
-  ],
-  sourceUrl: "https://chris16166.wixsite.com/website/portfolio",
-};
-
-const developmentProjects: ContentPageData = {
-  key: "development/projects",
-  division: "development",
-  path: "projects",
-  category: "projects",
-  title: "South Florida residential development.",
-  introduction:
-    "Boutique and waterfront condominium developments across Coral Gables and Fort Lauderdale, delivered through one accountable lifecycle from acquisition to management.",
-  sections: [
-    {
-      id: "portfolio",
-      title: "Projects across Coral Gables and Las Olas.",
-      cards: [
-        {
-          title: "Villa Valencia",
-          subtitle: "515 Valencia Avenue / Coral Gables",
-          description: "A collection of 39 ultra-luxury condominium residences with estate-sized units up to 6,263 square feet, combining tropical-modern interiors with Mediterranean design.",
-        },
-        {
-          title: "AquaVue Las Olas",
-          subtitle: "133 Isle of Venice Drive / Fort Lauderdale",
-          description: "An eight-unit condominium development completed in 2018, with unit sizes from 2,849 to 2,865 square feet.",
-        },
-        {
-          title: "AquaMar Las Olas",
-          subtitle: "Fort Lauderdale",
-          description: "A 24-unit, five-story waterfront condominium with private boat-slip access.",
-        },
-        {
-          title: "AquaBlu Fort Lauderdale",
-          subtitle: "Fort Lauderdale",
-          description: "A 45-unit, 24-story waterfront condominium near the Galleria Mall, currently in design.",
-        },
-        {
-          title: "1800 Las Olas",
-          subtitle: "East Las Olas Boulevard / Fort Lauderdale",
-          description: "An eight-unit, five-story waterfront condominium with private boat-slip access.",
-        },
-        {
-          title: "AquaLuna Las Olas",
-          subtitle: "Fort Lauderdale",
-          description: "A 16-unit, five-story waterfront condominium with private boat-slip access.",
-        },
-        {
-          title: "AquaVita Las Olas",
-          subtitle: "Fort Lauderdale",
-          description: "A 22-unit, five-story waterfront condominium with private boat-slip access.",
-        },
-      ],
-    },
-    {
-      id: "lifecycle",
-      title: "Acquire, plan, oversee, and manage.",
-      paragraphs: [
-        "JZ Development covers land acquisition, project planning, construction oversight, property management, partnership, and investment conversations across the full life of a property.",
-      ],
-    },
-  ],
-  related: [
-    { title: "About JZ Development", subtitle: "Lifecycle and leadership", href: "/development#about" },
-    { title: "Discuss a partnership", subtitle: "Estimating", href: "/contact?division=development" },
-  ],
-  sourceUrl: "https://jz-developments.com/our-projects",
-};
-
-export const divisionPageList = [
-  demolitionProjects,
-  constructionProjects,
-  developmentProjects,
-];
-
-export const divisionPageMap = new Map(
-  divisionPageList.map((page) => [page.key, page]),
-);
-
-export function getDivisionPage(division: string, path: string[]) {
-  return divisionPageMap.get(`${division}/${path.join("/")}`);
-}
-
 export const groupPageList = Object.values(groupPages);
 
-export const publicContentRoutes = [
-  ...groupPageList.map((page) => `/${page.path}`),
-  ...divisionPageList.map((page) => `/${page.key}`),
-];
+export const publicContentRoutes = groupPageList.map((page) => `/${page.path}`);

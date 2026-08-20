@@ -12,6 +12,7 @@ test("homepage presents the JZ operating group with real field proof", async ({ 
   await expect(page.locator("#division-stack-title")).toHaveText("Four companies, one operating group");
   await expect(page.locator("#field-title")).toHaveText("The building keeps moving — so do we");
   await expect(page.locator("#projects-title")).toHaveText("Comparable work, clear project records");
+  await expect(page.getByRole("link", { name: /View all projects/ })).toHaveAttribute("href", "/#projects");
   await expect(page.getByRole("heading", { name: "Safety is part of the deliverable" })).toBeAttached();
   await expect(page.getByText("50+", { exact: true })).toBeAttached();
   await expect(page.locator(".division-stack-card")).toHaveCount(4);

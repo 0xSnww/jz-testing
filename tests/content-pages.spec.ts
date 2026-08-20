@@ -4,7 +4,7 @@ import { publicContentRoutes } from "../app/content-data";
 import { templateOrder } from "../app/division-data";
 
 test("every public content page is reachable", async ({ request }) => {
-  expect(publicContentRoutes).toHaveLength(7);
+  expect(publicContentRoutes).toHaveLength(3);
 
   for (const route of publicContentRoutes) {
     const response = await request.get(route);
@@ -26,8 +26,14 @@ test("retired routes redirect to their consolidated destinations", async ({ requ
     ["/waste-management/services/dumpster-rentals", "/waste-management#capabilities"],
     ["/construction/services/general-contracting", "/construction#capabilities"],
     ["/demolition/contact", "/contact?division=demolition"],
-    ["/demolition/projects/healthcare", "/demolition/projects#healthcare"],
-    ["/construction/projects/commercial", "/construction/projects#commercial"],
+    ["/projects", "/#projects"],
+    ["/demolition/projects", "/demolition#record"],
+    ["/construction/projects", "/construction#record"],
+    ["/development/projects", "/development#record"],
+    ["/waste-management/projects", "/waste-management"],
+    ["/demolition/projects/healthcare", "/demolition#healthcare"],
+    ["/construction/projects/commercial", "/construction#commercial"],
+    ["/development/projects/portfolio", "/development#portfolio"],
   ];
 
   for (const [source, destination] of redirects) {
@@ -40,9 +46,9 @@ test("retired routes redirect to their consolidated destinations", async ({ requ
 const representativePages = [
   "/about",
   "/safety",
-  "/demolition/projects",
-  "/construction/projects",
-  "/development/projects",
+  "/demolition",
+  "/construction",
+  "/development",
 ];
 
 for (const route of representativePages) {
@@ -50,7 +56,7 @@ for (const route of representativePages) {
     await page.goto(route);
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator(".metric-content-hero-media")).toBeVisible();
+    await expect(page.locator(".metric-content-hero-media, .metric-division-hero-media").first()).toBeVisible();
     await expect(page.locator(".metric-subpage-footer")).toBeVisible();
     await expect(page.getByText(/ASSETS? PENDING/i)).toHaveCount(0);
     await expect(page.locator(".section-index")).toHaveCount(0);
@@ -59,7 +65,12 @@ for (const route of representativePages) {
     expect(headingCopy.every((heading) => !heading.includes("."))).toBe(true);
 
     const expectedAlignment = testInfo.project.name === "mobile" ? "center" : "left";
-    await expect(page.locator(".metric-content-hero-bottom > p")).toHaveCSS("text-align", expectedAlignment);
+    const contentHeroIntroduction = page.locator(".metric-content-hero-bottom > p");
+    const hasContentHero = Boolean(await contentHeroIntroduction.count());
+    const heroIntroduction = hasContentHero
+      ? contentHeroIntroduction
+      : page.locator(".metric-division-hero-copy p").first();
+    await expect(heroIntroduction).toHaveCSS("text-align", hasContentHero ? expectedAlignment : "center");
 
     const editorialAlignment = await page.locator(
       ".metric-content-section .metric-content-body > p",
@@ -90,19 +101,31 @@ test("division pages carry capabilities, about, and contact in one place", async
 
   await page.goto("/demolition");
   await expect(page.locator(".metric-faq details").first()).toBeVisible();
-  expect(await page.locator('a[href="/demolition/projects"]').count()).toBeGreaterThan(0);
+  expect(await page.locator('a[href="/demolition#record"]').count()).toBeGreaterThan(0);
+  await expect(page.locator("#record")).toHaveCount(1);
+  await expect(page.locator("#healthcare, #education, #business-community, #retail-entertainment")).toHaveCount(4);
+  await expect(page.locator(".metric-division-record .metric-content-card")).toHaveCount(19);
+
+  await page.goto("/construction");
+  await expect(page.locator("#record, #healthcare, #commercial")).toHaveCount(3);
+
+  await page.goto("/development");
+  await expect(page.locator("#record, #portfolio")).toHaveCount(2);
+  await expect(page.locator("#portfolio .metric-content-card")).toHaveCount(7);
+
+  await page.goto("/waste-management");
+  await expect(page.locator("#record")).toHaveCount(0);
 });
 
-test("mobile division and project pages preserve the centered hierarchy", async ({ page }, testInfo) => {
+test("mobile division pages preserve the centered hierarchy through their records", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "Mobile layout only");
 
   await page.goto("/demolition");
   await expect(page.locator(".metric-division-hero-copy")).toHaveCSS("text-align", "center");
   await expect(page.locator(".metric-division-intro")).toHaveCSS("text-align", "center");
 
-  await page.goto("/demolition/projects");
-  await expect(page.locator(".metric-content-hero-copy")).toHaveCSS("text-align", "center");
-  await expect(page.locator(".metric-content-section > header").first()).toHaveCSS("text-align", "center");
+  await expect(page.locator("#record > header")).toHaveCSS("text-align", "center");
+  await expect(page.locator("#healthcare > header")).toHaveCSS("text-align", "center");
 
   const hasHorizontalOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,
@@ -139,14 +162,22 @@ test("all content routes obey the responsive editorial contract", async ({ page,
     { width: 390, height: 844, maxLines: 4, alignment: "center", bottomClearance: 32 },
   ] as const;
   const checkedMedia = new Set<string>();
+  const responsiveRoutes = [
+    ...publicContentRoutes,
+    "/demolition",
+    "/construction",
+    "/development",
+  ];
 
   for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
-    for (const route of publicContentRoutes) {
+    for (const route of responsiveRoutes) {
       await page.goto(route, { waitUntil: "domcontentloaded" });
 
-      const heroMetrics = await page.locator(".metric-content-hero").evaluate((hero) => {
+      const contentHero = page.locator(".metric-content-hero");
+      if (await contentHero.count()) {
+        const heroMetrics = await contentHero.evaluate((hero) => {
         const title = hero.querySelector("h1");
         const lowerCopy = hero.querySelector<HTMLElement>(".metric-content-hero-bottom");
         if (!(title instanceof HTMLElement) || !lowerCopy) throw new Error("Content hero is incomplete");
@@ -166,15 +197,21 @@ test("all content routes obey the responsive editorial contract", async ({ page,
           bottomClearance: heroRect.bottom - lowerRect.bottom,
           overflow: document.documentElement.scrollWidth > window.innerWidth,
         };
-      });
+        });
 
-      expect(heroMetrics.alignment, `${route} alignment at ${viewport.width}px`).toBe(viewport.alignment);
-      expect(heroMetrics.lines, `${route} title lines at ${viewport.width}px`).toBeLessThanOrEqual(viewport.maxLines);
-      expect(heroMetrics.left, `${route} left title edge at ${viewport.width}px`).toBeGreaterThanOrEqual(0);
-      expect(heroMetrics.right, `${route} right title edge at ${viewport.width}px`).toBeLessThanOrEqual(viewport.width + 1);
-      expect(heroMetrics.titleGap, `${route} title gap at ${viewport.width}px`).toBeGreaterThanOrEqual(24);
-      expect(heroMetrics.bottomClearance, `${route} hero bottom clearance at ${viewport.width}px`).toBeGreaterThanOrEqual(viewport.bottomClearance - 1);
-      expect(heroMetrics.overflow, `${route} horizontal overflow at ${viewport.width}px`).toBe(false);
+        expect(heroMetrics.alignment, `${route} alignment at ${viewport.width}px`).toBe(viewport.alignment);
+        expect(heroMetrics.lines, `${route} title lines at ${viewport.width}px`).toBeLessThanOrEqual(viewport.maxLines);
+        expect(heroMetrics.left, `${route} left title edge at ${viewport.width}px`).toBeGreaterThanOrEqual(0);
+        expect(heroMetrics.right, `${route} right title edge at ${viewport.width}px`).toBeLessThanOrEqual(viewport.width + 1);
+        expect(heroMetrics.titleGap, `${route} title gap at ${viewport.width}px`).toBeGreaterThanOrEqual(24);
+        expect(heroMetrics.bottomClearance, `${route} hero bottom clearance at ${viewport.width}px`).toBeGreaterThanOrEqual(viewport.bottomClearance - 1);
+        expect(heroMetrics.overflow, `${route} horizontal overflow at ${viewport.width}px`).toBe(false);
+      }
+
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
+        `${route} horizontal overflow at ${viewport.width}px`,
+      ).toBe(false);
 
       const mediaSources = await page.locator("[data-media-src]").evaluateAll((elements) =>
         elements.map((element) => element.getAttribute("data-media-src") ?? ""),

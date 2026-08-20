@@ -6,6 +6,7 @@ import type {
   ContentCard,
   ContentPageData,
   ContentSection,
+  Specification,
 } from "@/app/content-data";
 import { divisionContacts, divisionLabels } from "@/app/content-data";
 import { displayHeading } from "@/app/display-text";
@@ -47,7 +48,15 @@ function initials(name: string) {
   return name.trim().split(/\s+/).slice(0, 2).map((word) => word[0]?.toUpperCase() ?? "").join("");
 }
 
-export function LinkedCard({ card, portraitRow = false }: { card: ContentCard; portraitRow?: boolean }) {
+export function LinkedCard({
+  card,
+  portraitRow = false,
+  headingLevel = 3,
+}: {
+  card: ContentCard;
+  portraitRow?: boolean;
+  headingLevel?: 3 | 4;
+}) {
   const body = (
     <>
       {card.image ? (
@@ -67,7 +76,9 @@ export function LinkedCard({ card, portraitRow = false }: { card: ContentCard; p
         </span>
       ) : null}
       <div>
-        <h3>{displayHeading(card.title)}</h3>
+        {headingLevel === 4
+          ? <h4>{displayHeading(card.title)}</h4>
+          : <h3>{displayHeading(card.title)}</h3>}
         {card.subtitle ? <p className="metric-card-subtitle">{card.subtitle}</p> : null}
         {card.description ? <p>{card.description}</p> : null}
       </div>
@@ -83,12 +94,8 @@ export function LinkedCard({ card, portraitRow = false }: { card: ContentCard; p
 
 function sectionVariant(data: ContentPageData, section: ContentSection, media: MediaRef | null): SectionVariant {
   const cards = section.cards ?? [];
-  const isProjectProof = (data.category === "projects" || data.category === "sector")
-    && cards.length > 0
-    && cards.every((card) => !card.href);
 
   if (section.specifications?.length) return "specifications";
-  if (isProjectProof) return "portfolio";
   if (["markets", "sectors"].includes(section.id)) return "directory";
   if (cards.length && cards.every((card) => Boolean(card.href))) return "directory";
   if (
@@ -98,7 +105,7 @@ function sectionVariant(data: ContentPageData, section: ContentSection, media: M
       || ["leadership", "team", "office", "field"].includes(section.id)
     )
   ) return "roster";
-  if (cards.length && (data.category === "values" || ["values", "standards", "reliability"].includes(section.id))) {
+  if (cards.length && ["values", "standards", "reliability"].includes(section.id)) {
     return "principles";
   }
   if (cards.length && data.category === "service") return "directory";
@@ -144,26 +151,43 @@ function SectionBody({ section }: { section: ContentSection }) {
   );
 }
 
-function SectionCards({ section }: { section: ContentSection }) {
-  if (!section.cards?.length) return null;
+export function SectionCards({
+  cards,
+  headingLevel = 3,
+}: {
+  cards?: ContentCard[];
+  headingLevel?: 3 | 4;
+}) {
+  if (!cards?.length) return null;
 
-  const portraitRow = section.cards.some((card) => Boolean(card.image));
+  const portraitRow = cards.some((card) => Boolean(card.image));
 
   return (
-    <div className="metric-content-card-grid" data-card-count={section.cards.length}>
-      {section.cards.map((card, index) => (
-        <LinkedCard card={card} portraitRow={portraitRow} key={`${card.title}-${index}`} />
+    <div className="metric-content-card-grid" data-card-count={cards.length}>
+      {cards.map((card, index) => (
+        <LinkedCard
+          card={card}
+          portraitRow={portraitRow}
+          headingLevel={headingLevel}
+          key={`${card.title}-${index}`}
+        />
       ))}
     </div>
   );
 }
 
-function SectionSpecifications({ section, contactHref }: { section: ContentSection; contactHref: string }) {
-  if (!section.specifications?.length) return null;
+export function SectionSpecifications({
+  specifications,
+  contactHref,
+}: {
+  specifications?: Specification[];
+  contactHref: string;
+}) {
+  if (!specifications?.length) return null;
 
   return (
-    <div className="metric-spec-grid" data-card-count={section.specifications.length}>
-      {section.specifications.map((spec) => (
+    <div className="metric-spec-grid" data-card-count={specifications.length}>
+      {specifications.map((spec) => (
         <article key={spec.title}>
           <h3>{displayHeading(spec.title)}</h3>
           {spec.dimensions?.length ? <p>{spec.dimensions.join(" / ")}</p> : null}
@@ -208,8 +232,8 @@ function EditorialSection({ item, contactHref }: { item: ResolvedSection; contac
         </figure>
       ) : null}
 
-      <SectionCards section={section} />
-      <SectionSpecifications section={section} contactHref={contactHref} />
+      <SectionCards cards={section.cards} />
+      <SectionSpecifications specifications={section.specifications} contactHref={contactHref} />
     </section>
   );
 }

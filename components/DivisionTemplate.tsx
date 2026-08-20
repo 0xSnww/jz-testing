@@ -4,7 +4,11 @@ import { ArrowUpRight } from "lucide-react";
 import { divisionContacts } from "@/app/content-data";
 import { displayHeading } from "@/app/display-text";
 import type { DivisionTemplateData } from "@/app/division-data";
-import { LinkedCard } from "@/components/ContentPage";
+import {
+  LinkedCard,
+  SectionCards,
+  SectionSpecifications,
+} from "@/components/ContentPage";
 import { DivisionHeader } from "@/components/SiteNavigation";
 
 function HeroMedia({ data }: { data: DivisionTemplateData }) {
@@ -95,7 +99,7 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
       {data.specifications ? (
         <div className="metric-content-page">
           <section
-            className="metric-content-section layout-specifications tone-concrete has-specifications"
+            className="metric-content-section layout-specifications has-specifications"
             id="specifications"
             data-layout="specifications"
             data-card-count={data.specifications.items.length}
@@ -103,17 +107,10 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
             <header>
               <h2>{displayHeading(data.specifications.title)}</h2>
             </header>
-            <div className="metric-spec-grid" data-card-count={data.specifications.items.length}>
-              {data.specifications.items.map((spec) => (
-                <article key={spec.title}>
-                  <h3>{displayHeading(spec.title)}</h3>
-                  <p>{spec.dimensions.join(" / ")}</p>
-                  <h4>Best used for</h4>
-                  <ul>{spec.bestFor.map((item) => <li key={item}>{item}</li>)}</ul>
-                  <Link href={contactHref}>Request this service <ArrowUpRight aria-hidden="true" size={16} /></Link>
-                </article>
-              ))}
-            </div>
+            <SectionSpecifications
+              specifications={data.specifications.items}
+              contactHref={contactHref}
+            />
           </section>
         </div>
       ) : null}
@@ -129,6 +126,50 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
           </div>
         </div>
       </section>
+
+      {data.record ? (
+        <div className="metric-content-page metric-division-record">
+          <div className="metric-content-sections">
+            <section
+              className="metric-content-section layout-editorial"
+              id="record"
+              data-layout="editorial"
+            >
+              <header>
+                <h2>{displayHeading(data.record.title)}</h2>
+              </header>
+              {data.record.stats?.length ? (
+                <div className="metric-content-stats" aria-label={`${data.name} project record facts`}>
+                  {data.record.stats.map((stat) => (
+                    <div key={stat.label}>
+                      <strong>{stat.value}</strong>
+                      <span>{stat.label}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </section>
+
+            {data.record.sectors.map((sector) => (
+              <section
+                className="metric-content-section layout-portfolio has-body has-cards"
+                id={sector.id}
+                data-layout="portfolio"
+                data-card-count={sector.cards.length}
+                key={sector.id}
+              >
+                <header>
+                  <h2>{displayHeading(sector.title)}</h2>
+                </header>
+                <div className="metric-content-body">
+                  <p>{sector.paragraph}</p>
+                </div>
+                <SectionCards cards={sector.cards} />
+              </section>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <div className="metric-content-page">
         <section

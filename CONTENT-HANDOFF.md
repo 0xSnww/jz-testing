@@ -2,39 +2,39 @@
 
 ## Site structure (simplified 2026-08)
 
-The site is 12 pages. Each division has one deep landing page carrying its
-services, container/fencing specifications (waste), company story, team roster,
-and FAQs; divisions with a public project record also have one projects page.
+The site is 8 pages. Each division has one deep landing page carrying its
+services, project record where available, container/fencing specifications
+(waste), company story, team roster, and FAQs.
 
 ### JZ Group
 
 - `/` — homepage
 - `/about` — history, mission, group standards (former `/values`), leadership, field team
 - `/safety`
-- `/projects` — cross-company project index
 - `/contact` — single intake for all four companies (`?division=` preselects the service lane)
 
 ### Divisions
 
 - `/demolition`, `/construction`, `/waste-management`, `/development` — full
   division pages (hero, proof, capabilities, feature project, about + team,
-  process, FAQs, contact close)
-- `/demolition/projects`, `/construction/projects`, `/development/projects` —
-  project pages with sector sections (`#healthcare`, `#education`,
-  `#business-community`, `#retail-entertainment`, `#commercial`, `#portfolio`)
+  process, FAQs, contact close). Demolition, construction, and development also
+  carry their project records at `#record`, with sector anchors `#healthcare`,
+  `#education`, `#business-community`, `#retail-entertainment`, `#commercial`,
+  and `#portfolio`. The homepage project gallery remains at `/#projects`.
 
 All retired URLs (`/values`, `/*/about`, `/*/team`, `/*/services/*`,
-`/*/contact`, `/*/projects/<sector>`, `/templates`, `/walkthrough`) permanently
-redirect to their consolidated destinations via `next.config.ts`.
+`/*/contact`, `/projects`, `/*/projects`, `/*/projects/<sector>`, `/templates`,
+`/walkthrough`) permanently redirect to their consolidated destinations via
+`next.config.ts`.
 
 ## Where to edit
 
 - `app/division-data.ts` — the four division pages: headline, services,
-  specifications, feature, about paragraphs, team roster, process, FAQs.
-- `app/content-data.ts` — the group pages and the three division project pages.
-  Each page object has `title`, `introduction`, `sections`, optional `stats`,
-  `faqs`, `related`, and `sourceUrl` (the official JZ page used during
-  migration).
+  specifications, feature, project records, about paragraphs, team roster,
+  process, and FAQs.
+- `app/content-data.ts` — the three group detail pages (`/about`, `/safety`, and
+  `/contact`). Each page object has `title`, `introduction`, `sections`, and
+  `sourceUrl` (the official JZ page used during migration).
 - `components/SiteNavigation.tsx` — group and division headers.
 - `components/DivisionTemplate.tsx` — division page layout.
 - `components/ContentPage.tsx` — reusable detail-page layout.
@@ -55,6 +55,9 @@ feature media are set directly in `app/division-data.ts`.
   current. (Copy is now written in direct voice — it states these programs as
   fact, so JZ must stand behind each claim.)
 - Confirm permission for project names, client logos, and photographs.
+- Confirm whether the seven luxury condominium records in the JZ Development
+  portfolio belong with the division's workforce-housing-led story before
+  launch. The source narratives currently point in different directions.
 - Configure the Resend environment variables used by `/api/contact` and submit
   a real test scope.
 - Set `NEXT_PUBLIC_SITE_URL` to the final production domain.

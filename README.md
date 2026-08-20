@@ -5,13 +5,14 @@ Client-review build for the revised JZ Group flagship website and the four conne
 ## Live Review
 
 - Flagship: https://jz-group-redesign-v2.vercel.app/
-- Division review hub: https://jz-group-redesign-v2.vercel.app/templates
-- JZ Demolition: https://jz-group-redesign-v2.vercel.app/templates/demolition
-- JZ Waste Management: https://jz-group-redesign-v2.vercel.app/templates/waste-management
-- JZ Construction: https://jz-group-redesign-v2.vercel.app/templates/construction
-- JZ Development: https://jz-group-redesign-v2.vercel.app/templates/development
+- JZ Demolition: https://jz-group-redesign-v2.vercel.app/demolition
+- JZ Waste Management: https://jz-group-redesign-v2.vercel.app/waste-management
+- JZ Construction: https://jz-group-redesign-v2.vercel.app/construction
+- JZ Development: https://jz-group-redesign-v2.vercel.app/development
 
-The public route system now uses clean division URLs such as `/demolition`, `/construction`, `/waste-management`, and `/development`. The `/templates` paths remain as a private comparison archive and are excluded from search indexing.
+The public route system contains eight pages: the homepage, three group pages,
+and the four division landings. Retired `/templates` and project-detail paths
+permanently redirect into this simplified structure.
 
 ## Local Setup
 
@@ -32,8 +33,9 @@ npm run test:e2e
 
 ## Project Structure
 
-- `app/content-data.ts`: approved draft copy, source URLs, contacts, page sections, services, and project records
-- `app/[division]/[...path]/`: shared route generator for every division subpage
+- `app/content-data.ts`: approved draft copy, source URLs, contacts, and group-page sections
+- `app/division-data.ts`: division services, project records, teams, process, and FAQs
+- `app/[division]/`: shared route generator for the four division pages
 - `app/`: Next.js pages, global styling, metadata, and sitemap
 - `components/`: shared and division-specific interface components
 - `public/`: approved draft media and brand assets used by the site
