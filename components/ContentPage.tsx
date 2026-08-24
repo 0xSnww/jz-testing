@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownToLine, ArrowUpRight, Phone } from "lucide-react";
+import { ArrowDownToLine, Phone } from "lucide-react";
 import type {
   ContentAction,
   ContentCard,
@@ -11,7 +11,8 @@ import type {
 import { displayHeading } from "@/app/display-text";
 import { BidForm } from "@/components/BidForm";
 import { JZMedia, resolveJZMedia, type MediaRef } from "@/components/JZMedia";
-import { GroupHeader } from "@/components/SiteNavigation";
+import { GroupHeader } from "@/components/GroupNavigation";
+import { ArrowGlyph } from "@/components/ArrowGlyph";
 
 type ResolvedSection = {
   section: ContentSection;
@@ -22,10 +23,10 @@ type SectionRun =
   | { kind: "section"; item: ResolvedSection }
   | { kind: "rail"; items: ResolvedSection[] };
 
-function ActionLink({ action }: { action: ContentAction }) {
+export function ActionLink({ action }: { action: ContentAction }) {
   const icon = action.label.toLowerCase().includes("download")
     ? <ArrowDownToLine aria-hidden="true" size={17} />
-    : <ArrowUpRight aria-hidden="true" size={17} />;
+    : <ArrowGlyph />;
   const content = <>{action.label}{icon}</>;
 
   if (action.external) return <a className="metric-button" href={action.href} target="_blank" rel="noreferrer">{content}</a>;
@@ -71,7 +72,7 @@ export function LinkedCard({
         {card.subtitle ? <p className="metric-card-subtitle">{card.subtitle}</p> : null}
         {card.description ? <p>{card.description}</p> : null}
       </div>
-      {card.href ? <ArrowUpRight aria-hidden="true" size={21} /> : null}
+      {card.href ? <ArrowGlyph /> : null}
     </>
   );
 
@@ -107,11 +108,11 @@ function groupContentSections(items: ResolvedSection[]): SectionRun[] {
   return runs;
 }
 
-function SectionBody({ section }: { section: ContentSection }) {
+function SectionBody({ section, reveal = true }: { section: ContentSection; reveal?: boolean }) {
   if (!section.paragraphs?.length && !section.bullets?.length) return null;
 
   return (
-    <div className="metric-content-body">
+    <div className="metric-content-body" data-reveal={reveal ? "copy" : undefined}>
       {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       {section.bullets?.length ? <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul> : null}
     </div>
@@ -153,14 +154,14 @@ export function SectionSpecifications({
   if (!specifications?.length) return null;
 
   return (
-    <div className="metric-spec-grid" data-card-count={specifications.length}>
+    <div className="metric-spec-grid" data-card-count={specifications.length} data-reveal="fade">
       {specifications.map((spec) => (
         <article key={spec.title}>
           <h3>{displayHeading(spec.title)}</h3>
           {spec.dimensions?.length ? <p>{spec.dimensions.join(" / ")}</p> : null}
           <h4>Best used for</h4>
           <ul>{spec.bestFor.map((item) => <li key={item}>{item}</li>)}</ul>
-          <Link href={contactHref}>Request this service <ArrowUpRight aria-hidden="true" size={16} /></Link>
+          <Link href={contactHref}>Request this service <ArrowGlyph /></Link>
         </article>
       ))}
     </div>
@@ -186,14 +187,14 @@ function EditorialSection({ item, contactHref }: { item: ResolvedSection; contac
       data-card-count={cardCount}
       data-media-orientation={media?.orientation}
     >
-      <header>
+      <header data-reveal="heading">
         <h2>{displayHeading(section.title)}</h2>
       </header>
 
       <SectionBody section={section} />
 
       {media ? (
-        <figure className="metric-content-media" data-media-orientation={media.orientation}>
+        <figure className="metric-content-media" data-media-orientation={media.orientation} data-reveal="media">
           <JZMedia asset={media} />
         </figure>
       ) : null}
@@ -209,13 +210,14 @@ function ChapterRail({ items }: { items: ResolvedSection[] }) {
     <section
       className="metric-content-chapter-rail"
       data-layout="chapter-rail"
+      data-reveal="stagger"
       aria-label="More about this capability"
     >
       {items.map(({ section }, index) => (
-        <article className="metric-content-chapter" id={section.id} key={section.id}>
+        <article className="metric-content-chapter" id={section.id} key={section.id} data-reveal-item>
           <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
           <header><h2>{displayHeading(section.title)}</h2></header>
-          <SectionBody section={section} />
+          <SectionBody section={section} reveal={false} />
         </article>
       ))}
     </section>
@@ -257,7 +259,7 @@ export function ContentPage({ data, defaultDivision }: { data: ContentPageData; 
             <p>{data.introduction}</p>
             <div>
               {data.actions?.map((action) => <ActionLink action={action} key={action.href} />)}
-              <Link className="metric-hero-link" href={contactHref}>Discuss a project <ArrowUpRight aria-hidden="true" size={17} /></Link>
+              <a className="metric-hero-link" href={contactHref}>Discuss a project <ArrowGlyph /></a>
             </div>
           </div>
         </div>
@@ -271,10 +273,10 @@ export function ContentPage({ data, defaultDivision }: { data: ContentPageData; 
 
       {data.faqs?.length ? (
         <section className="metric-faq" id="questions">
-          <header>
+          <header data-reveal="heading">
             <h2>What reviewers usually need to know</h2>
           </header>
-          <div>
+          <div data-reveal="fade">
             {data.faqs.map((faq) => (
               <details key={faq.question}>
                 <summary>{faq.question}<i aria-hidden="true">+</i></summary>
@@ -287,7 +289,7 @@ export function ContentPage({ data, defaultDivision }: { data: ContentPageData; 
 
       {isContactPage ? (
         <section className="metric-content-form" aria-labelledby="content-form-title">
-          <div>
+          <div data-reveal="copy">
             <h2 id="content-form-title">Put the project in front of estimating</h2>
             <p>Include the service lane, location, facility status, bid date, and the scope information currently available.</p>
             <div className="metric-contact-identity">
@@ -311,26 +313,26 @@ export function ContentPage({ data, defaultDivision }: { data: ContentPageData; 
 
       {data.related?.length ? (
         <section className="metric-related" aria-labelledby="related-title">
-          <header>
+          <header data-reveal="heading">
             <h2 id="related-title">Related JZ capabilities</h2>
           </header>
-          <div data-card-count={data.related.length}>
+          <div data-card-count={data.related.length} data-reveal="fade">
             {data.related.map((item, index) => <LinkedCard card={item} key={`${item.title}-${index}`} />)}
           </div>
         </section>
       ) : null}
 
       {!isContactPage ? (
-        <section className="metric-page-cta" data-align="center">
+        <section className="metric-page-cta" data-reveal="heading">
           <h2>Let&apos;s put the right JZ company behind it</h2>
-          <Link href={contactHref}>Send project details <ArrowUpRight aria-hidden="true" size={22} /></Link>
+          <a href={contactHref}>Send project details <ArrowGlyph /></a>
         </section>
       ) : null}
 
       <footer className="metric-subpage-footer">
         <div><strong>{breadcrumb}</strong><span>15219 NW 60th Ave, Miami Lakes, Florida 33014</span></div>
         <div><span>South Florida</span><a href="tel:+13057932984">(305) 793-2984</a></div>
-        <div><Link href="/">JZ Group</Link><Link href={contactHref}>Contact</Link></div>
+        <div><Link href="/">JZ Group</Link><a href={contactHref}>Contact</a></div>
       </footer>
     </main>
   );

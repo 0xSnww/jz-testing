@@ -27,10 +27,10 @@ test("retired routes redirect to their consolidated destinations", async ({ requ
     ["/construction/services/general-contracting", "/construction#capabilities"],
     ["/demolition/contact", "/contact?division=demolition"],
     ["/projects", "/#projects"],
+    ["/waste-management/projects", "/waste-management"],
     ["/demolition/projects", "/demolition#record"],
     ["/construction/projects", "/construction#record"],
     ["/development/projects", "/development#record"],
-    ["/waste-management/projects", "/waste-management"],
     ["/demolition/projects/healthcare", "/demolition#healthcare"],
     ["/construction/projects/commercial", "/construction#commercial"],
     ["/development/projects/portfolio", "/development#portfolio"],
@@ -52,7 +52,7 @@ const representativePages = [
 ];
 
 for (const route of representativePages) {
-  test(`${route} is readable and accessible`, async ({ page }, testInfo) => {
+  test(`${route} is readable and accessible`, async ({ page }) => {
     await page.goto(route);
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -64,13 +64,13 @@ for (const route of representativePages) {
     const headingCopy = await page.locator("main h1, main h2, main h3, main h4").allTextContents();
     expect(headingCopy.every((heading) => !heading.includes("."))).toBe(true);
 
-    const expectedAlignment = testInfo.project.name === "mobile" ? "center" : "left";
+    const expectedAlignment = "start";
     const contentHeroIntroduction = page.locator(".metric-content-hero-bottom > p");
     const hasContentHero = Boolean(await contentHeroIntroduction.count());
     const heroIntroduction = hasContentHero
       ? contentHeroIntroduction
       : page.locator(".metric-division-hero-copy p").first();
-    await expect(heroIntroduction).toHaveCSS("text-align", hasContentHero ? expectedAlignment : "center");
+    await expect(heroIntroduction).toHaveCSS("text-align", expectedAlignment);
 
     const editorialAlignment = await page.locator(
       ".metric-content-section .metric-content-body > p",
@@ -117,22 +117,28 @@ test("division pages carry capabilities, about, and contact in one place", async
   await expect(page.locator("#record")).toHaveCount(0);
 });
 
-test("mobile division pages preserve the centered hierarchy through their records", async ({ page }, testInfo) => {
+test("mobile division pages keep the left-aligned hierarchy through their records", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "Mobile layout only");
 
   await page.goto("/demolition");
-  await expect(page.locator(".metric-division-hero-copy")).toHaveCSS("text-align", "center");
-  await expect(page.locator(".metric-division-intro")).toHaveCSS("text-align", "center");
+  await expect(page.locator(".metric-division-hero-copy")).toHaveCSS("text-align", "start");
+  await expect(page.locator(".metric-division-intro")).toHaveCSS("text-align", "start");
 
-  await expect(page.locator("#record > header")).toHaveCSS("text-align", "center");
-  await expect(page.locator("#healthcare > header")).toHaveCSS("text-align", "center");
+  await expect(page.locator("#record > header")).toHaveCSS("text-align", "start");
+  await expect(page.locator("#healthcare > header")).toHaveCSS("text-align", "start");
+
+  // Every block hangs off the same 20px compact gutter.
+  const leftEdges = await page
+    .locator(".metric-division-hero-copy h1, .metric-division-intro h2, #record > header h2")
+    .evaluateAll((elements) => elements.map((element) => Math.round(element.getBoundingClientRect().left)));
+  expect(leftEdges.length).toBeGreaterThan(0);
+  expect(leftEdges.every((left) => left === 20)).toBe(true);
 
   const hasHorizontalOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,
   );
   expect(hasHorizontalOverflow).toBe(false);
 });
-
 test("contact intake marks required fields and keeps a direct fallback visible", async ({ page }) => {
   await page.goto("/contact");
 
@@ -157,9 +163,9 @@ test("all content routes obey the responsive editorial contract", async ({ page,
   test.setTimeout(240_000);
 
   const viewports = [
-    { width: 1440, height: 900, maxLines: 3, alignment: "left", bottomClearance: 56 },
-    { width: 768, height: 1024, maxLines: 3, alignment: "center", bottomClearance: 32 },
-    { width: 390, height: 844, maxLines: 4, alignment: "center", bottomClearance: 32 },
+    { width: 1440, height: 900, maxLines: 3, alignment: "start", bottomClearance: 56 },
+    { width: 768, height: 1024, maxLines: 3, alignment: "start", bottomClearance: 32 },
+    { width: 390, height: 844, maxLines: 4, alignment: "start", bottomClearance: 32 },
   ] as const;
   const checkedMedia = new Set<string>();
   const responsiveRoutes = [
@@ -168,7 +174,6 @@ test("all content routes obey the responsive editorial contract", async ({ page,
     "/construction",
     "/development",
   ];
-
   for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
@@ -245,7 +250,9 @@ test("all content routes obey the responsive editorial contract", async ({ page,
       for (const figure of mediaFigures) {
         const widthCap = viewport.width >= 1100 ? 560 : viewport.width > 560 ? 680 : viewport.width - 40;
         const heightCap = viewport.width >= 1100 ? 650 : viewport.width > 560 ? 650 : 520;
-        const expectedRatio = figure.orientation === "portrait" ? 4 / 5 : figure.orientation === "wide" ? 16 / 9 : 4 / 3;
+        // Editorial photography runs at the system's 880:568 crop unless a
+        // section declares a portrait or wide asset.
+        const expectedRatio = figure.orientation === "portrait" ? 4 / 5 : figure.orientation === "wide" ? 16 / 9 : 880 / 568;
         expect(figure.width, `${route} media width at ${viewport.width}px`).toBeLessThanOrEqual(widthCap + 1);
         expect(figure.height, `${route} media height at ${viewport.width}px`).toBeLessThanOrEqual(heightCap + 1);
         expect(Math.abs(figure.ratio - expectedRatio), `${route} media ratio at ${viewport.width}px`).toBeLessThan(0.04);

@@ -1,14 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowGlyph } from "@/components/ArrowGlyph";
 import { divisions } from "@/app/data";
+import { templates, type TemplateSlug } from "@/app/division-data";
+import { DivisionOverlay } from "@/components/DivisionOverlay";
+import { RouteOverlay } from "@/components/RouteOverlay";
 
 const CARD_COUNT = divisions.length;
 
-// Timeline values ported from the final-testing card stack. Cards fly in
-// from below, compact into a dimmed stack, pause, then fan out together.
+/* Four cards rise into one shared stack, dim as the next company arrives, and
+   then fan into a complete operating-group view. The shorter timeline keeps
+   the choreography deliberate without turning the section into a long detour. */
 const HEADER_DURATION = 0.8;
 const ENTRANCE_OFFSET = 0.4;
 const ENTRANCE_DURATION = 0.82;
@@ -19,8 +23,8 @@ const SPREAD_TRIGGER_T = 4.5;
 const FINAL_HOLD_DURATION = 0.75;
 const TIMELINE_END = SPREAD_TRIGGER_T + FINAL_HOLD_DURATION;
 const SPREAD_THRESHOLD = SPREAD_TRIGGER_T / TIMELINE_END;
-const SPREAD_ANIM_MS = 620;
-const SCROLL_UNIT_SVH = 40;
+const SPREAD_ANIM_MS = 520;
+const SCROLL_UNIT_SVH = 34;
 const SCROLL_DAMPING = 0.18;
 const SETTLE_EPSILON = 0.0004;
 
@@ -44,6 +48,71 @@ type StackLayout = {
   enterY: number;
   targets: SpreadTarget[];
 };
+
+function DivisionCardAction({
+  name,
+  onOpen,
+}: {
+  name: string;
+  onOpen: () => void;
+}) {
+  const touchStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
+  const handledTouch = useRef(false);
+  const clearHandledTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (clearHandledTimer.current) clearTimeout(clearHandledTimer.current);
+  }, []);
+
+  return (
+    <button
+      type="button"
+      className="division-card-link"
+      onPointerDown={(event) => {
+        if (event.pointerType !== "touch") return;
+        touchStart.current = {
+          pointerId: event.pointerId,
+          x: event.clientX,
+          y: event.clientY,
+        };
+      }}
+      onPointerCancel={() => {
+        touchStart.current = null;
+      }}
+      onPointerUp={(event) => {
+        const start = touchStart.current;
+        touchStart.current = null;
+        if (!start || start.pointerId !== event.pointerId) return;
+
+        const distance = Math.hypot(event.clientX - start.x, event.clientY - start.y);
+        if (distance > 10) return;
+
+        /* A horizontal touch rail can consume the first native click while it
+           is settling. Open on a deliberate tap's pointer-up instead, but
+           preserve swipe cancellation through the movement threshold above. */
+        handledTouch.current = true;
+        onOpen();
+        if (clearHandledTimer.current) clearTimeout(clearHandledTimer.current);
+        clearHandledTimer.current = setTimeout(() => {
+          handledTouch.current = false;
+          clearHandledTimer.current = null;
+        }, 500);
+      }}
+      onClick={(event) => {
+        if (handledTouch.current) {
+          event.preventDefault();
+          handledTouch.current = false;
+          return;
+        }
+        onOpen();
+      }}
+    >
+      Learn more
+      <span className="sr-only"> about {name}</span>
+      <ArrowGlyph />
+    </button>
+  );
+}
 
 function stackedState(index: number, t: number) {
   let scale = 1;
@@ -73,7 +142,6 @@ export function DivisionSequence() {
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const overlayRefs = useRef<(HTMLDivElement | null)[]>([]);
   const layoutRef = useRef<StackLayout | null>(null);
-  const isMobileRef = useRef(false);
   const isNearViewportRef = useRef(false);
   const targetRef = useRef(0);
   const progressRef = useRef(0);
@@ -81,7 +149,11 @@ export function DivisionSequence() {
   const spreadRef = useRef(0);
   const spreadTriggeredRef = useRef(false);
   const spreadAnimRef = useRef({ from: 0, to: 0, start: 0 });
-  const [isStatic, setIsStatic] = useState(false);
+
+  /* Static is the progressive-enhancement default: the companies remain
+     readable without JavaScript, on compact screens, and for reduced motion. */
+  const [isStatic, setIsStatic] = useState(true);
+  const [openDivision, setOpenDivision] = useState<TemplateSlug | null>(null);
 
   const measure = useCallback(() => {
     const stage = stageRef.current;
@@ -92,8 +164,8 @@ export function DivisionSequence() {
     const cardHeight = card.offsetHeight;
     const stageWidth = stage.clientWidth;
     const stageHeight = stage.clientHeight;
-    const gap = stageWidth < 640 ? 16 : 20;
-    const fanInset = stageWidth < 640 ? 0 : 16;
+    const gap = stageWidth < 900 ? 14 : 20;
+    const fanInset = stageWidth < 900 ? 0 : 16;
 
     const rowScale = Math.min(
       1,
@@ -123,7 +195,7 @@ export function DivisionSequence() {
     }
 
     layoutRef.current = {
-      enterY: window.innerHeight * 0.6 + cardHeight,
+      enterY: window.innerHeight * 0.55 + cardHeight,
       targets,
     };
   }, []);
@@ -133,11 +205,10 @@ export function DivisionSequence() {
     if (!layout) return;
 
     const viewportHeight = window.innerHeight;
-    const mobile = isMobileRef.current;
     const header = headerRef.current;
     if (header) {
       const headerProgress = clamp(t / HEADER_DURATION);
-      const transform = `translate3d(0, ${lerp(viewportHeight * 0.25, 0, headerProgress)}px, 0) scale(${lerp(1, 0.85, headerProgress)})`;
+      const transform = `translate3d(0, ${lerp(viewportHeight * 0.18, 0, headerProgress)}px, 0) scale(${lerp(1, 0.9, headerProgress)})`;
       if (header.style.transform !== transform) header.style.transform = transform;
     }
 
@@ -158,20 +229,16 @@ export function DivisionSequence() {
         target.y,
         spreadProgress,
       );
-      const rotateX = mobile ? 0 : lerp(90, 0, entranceProgress);
-      const translateZ = mobile ? 0 : lerp(750, 0, entranceProgress);
+      const rotateX = lerp(82, 0, entranceProgress);
+      const translateZ = lerp(620, 0, entranceProgress);
       const scale = lerp(stacked.scale, target.scale, spreadProgress);
-      const transform = mobile
-        ? `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale})`
-        : `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) perspective(1200px) translateZ(${translateZ}px) rotateX(${rotateX}deg) scale(${scale})`;
+      const transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) perspective(1200px) translateZ(${translateZ}px) rotateX(${rotateX}deg) scale(${scale})`;
       if (card.style.transform !== transform) card.style.transform = transform;
 
-      if (!mobile) {
-        const originY = lerp(entranceProgress < 1 ? 100 : -20, 50, spreadProgress);
-        const transformOrigin = `50% ${originY}%`;
-        if (card.style.transformOrigin !== transformOrigin) {
-          card.style.transformOrigin = transformOrigin;
-        }
+      const originY = lerp(entranceProgress < 1 ? 100 : -20, 50, spreadProgress);
+      const transformOrigin = `50% ${originY}%`;
+      if (card.style.transformOrigin !== transformOrigin) {
+        card.style.transformOrigin = transformOrigin;
       }
 
       const overlay = overlayRefs.current[index];
@@ -184,22 +251,22 @@ export function DivisionSequence() {
 
   useEffect(() => {
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const compactQuery = window.matchMedia("(max-width: 719px), (max-height: 500px)");
     let frame = 0;
 
     const syncLayoutMode = () => {
       if (frame) window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
-        setIsStatic(reducedMotionQuery.matches || mobileQuery.matches);
+        setIsStatic(reducedMotionQuery.matches || compactQuery.matches);
       });
     };
 
     syncLayoutMode();
     reducedMotionQuery.addEventListener("change", syncLayoutMode);
-    mobileQuery.addEventListener("change", syncLayoutMode);
+    compactQuery.addEventListener("change", syncLayoutMode);
     return () => {
       reducedMotionQuery.removeEventListener("change", syncLayoutMode);
-      mobileQuery.removeEventListener("change", syncLayoutMode);
+      compactQuery.removeEventListener("change", syncLayoutMode);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -222,7 +289,6 @@ export function DivisionSequence() {
       frameRef.current = 0;
       const target = targetRef.current;
       const delta = target - progressRef.current;
-      const mobile = isMobileRef.current;
       const animation = spreadAnimRef.current;
       const animationProgress = clamp(
         (performance.now() - animation.start) / SPREAD_ANIM_MS,
@@ -233,7 +299,7 @@ export function DivisionSequence() {
         easeInOutCubic(animationProgress),
       );
 
-      const settled = mobile || Math.abs(delta) < SETTLE_EPSILON;
+      const settled = Math.abs(delta) < SETTLE_EPSILON;
       if (settled) progressRef.current = target;
       else progressRef.current += delta * SCROLL_DAMPING;
 
@@ -272,20 +338,6 @@ export function DivisionSequence() {
     const handleResize = () => {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
-      measure();
-      syncTarget(true);
-    };
-
-    const mobileQuery = window.matchMedia("(max-width: 767px)");
-    const syncMobileMode = () => {
-      isMobileRef.current = mobileQuery.matches;
-      cardRefs.current.forEach((card) => {
-        if (card) card.style.transformOrigin = isMobileRef.current ? "50% 50%" : "";
-      });
-    };
-    syncMobileMode();
-    const handleMobileChange = () => {
-      syncMobileMode();
       measure();
       syncTarget(true);
     };
@@ -332,11 +384,9 @@ export function DivisionSequence() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
-    mobileQuery.addEventListener("change", handleMobileChange);
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
-      mobileQuery.removeEventListener("change", handleMobileChange);
       sectionObserver?.disconnect();
       animatedSection?.classList.remove("is-active");
       isNearViewportRef.current = false;
@@ -347,19 +397,24 @@ export function DivisionSequence() {
     };
   }, [applyFrame, isStatic, measure]);
 
+  const overlayData = openDivision ? templates[openDivision] : null;
+
   return (
-    <section
+    <>
+      <section
       ref={sectionRef}
       className={`division-stack${isStatic ? " division-stack--static" : ""}`}
       id="companies"
-      data-align="center"
+      data-motion={isStatic ? "static" : "stack"}
       style={isStatic ? undefined : { height: `${(TIMELINE_END + 1) * SCROLL_UNIT_SVH}svh` }}
       aria-labelledby="division-stack-title"
     >
+      <span className="anchor-target" id="capabilities" aria-hidden="true" />
       <span className="anchor-target" id="group" aria-hidden="true" />
       <div className="division-stack-pin">
         <header className="division-stack-heading" ref={headerRef}>
-          <h2 id="division-stack-title">Four companies, one operating group</h2>
+          <h2 id="division-stack-title">One general contractor, four in-house companies</h2>
+          <p>Each company arrives as its own capability, then resolves into one coordinated operating group.</p>
         </header>
 
         <div className="division-card-deck" ref={stageRef}>
@@ -372,26 +427,21 @@ export function DivisionSequence() {
               }}
               style={{ zIndex: index + 1 }}
             >
-              <Link
-                className="division-card-media"
-                href={`/${division.slug}`}
-                tabIndex={-1}
-                aria-hidden="true"
-              >
+              <div className="division-card-media">
                 <Image
                   src={divisionCardImage[division.slug]}
-                  alt=""
+                  alt={`${division.name} field operations`}
                   fill
-                  sizes="(max-width: 767px) 90vw, 340px"
+                  sizes="(max-width: 719px) 90vw, 450px"
                 />
                 <div className="division-card-shade" aria-hidden="true" />
-                <h3>{division.short}</h3>
-              </Link>
+                <h3>{division.name}</h3>
+              </div>
               <p className="division-card-copy">{division.description}</p>
-              <Link className="division-card-link" href={`/${division.slug}`}>
-                Learn more
-                <span className="sr-only"> about {division.name}</span>
-              </Link>
+              <DivisionCardAction
+                name={division.name}
+                onOpen={() => setOpenDivision(division.slug as TemplateSlug)}
+              />
               <div
                 className="division-card-overlay"
                 aria-hidden="true"
@@ -403,6 +453,19 @@ export function DivisionSequence() {
           ))}
         </div>
       </div>
-    </section>
+      </section>
+      {overlayData ? (
+        <RouteOverlay
+          labelledBy={`fan-overlay-title-${overlayData.slug}`}
+          documentTitle={`${overlayData.name} | JZ Group`}
+          onDismiss={() => setOpenDivision(null)}
+        >
+          <DivisionOverlay
+            data={overlayData}
+            titleId={`fan-overlay-title-${overlayData.slug}`}
+          />
+        </RouteOverlay>
+      ) : null}
+    </>
   );
 }

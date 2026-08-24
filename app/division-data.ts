@@ -75,9 +75,11 @@ export type DivisionTemplateData = {
   close: string;
 };
 
+/* General contracting leads the group; specialty demolition supports it. This
+   order drives the homepage card sequence, the sitemap, and the 01-04 indices. */
 export const templateOrder: TemplateSlug[] = [
-  "demolition",
   "construction",
+  "demolition",
   "waste-management",
   "development",
 ];
@@ -85,14 +87,14 @@ export const templateOrder: TemplateSlug[] = [
 export const templates: Record<TemplateSlug, DivisionTemplateData> = {
   demolition: {
     slug: "demolition",
-    index: "01",
+    index: "02",
     name: "JZ Demolition",
     shortName: "Demolition",
     legalName: "A JZ Group company",
-    discipline: "Selective / Structural / Concrete",
+    discipline: "Specialty / Selective / Structural / Concrete",
     headline: "Specialty demolition where the building cannot stop.",
     introduction:
-      "Built for active hospitals, occupied facilities, and complex commercial scopes where precision, safety, and continuity matter as much as removal.",
+      "Selective interior, structural, concrete, and robotic demolition for active hospitals, occupied facilities, and complex commercial sites across South Florida.",
     email: "estimating@jzdemo.com",
     hero: {
       type: "video",
@@ -106,14 +108,15 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
       { label: "Execution window", value: "Overnight" },
     ],
     servicesLead:
-      "JZ Demolition removes exactly what the next phase requires while protecting what stays in service around it.",
+      "Organized demolition capabilities engineered for precision, containment, and seamless turnover to the next trade.",
     services: [
-      { name: "Selective interior demolition", detail: "Walls, ceilings, floors, and systems removed while structure, adjacent finishes, and occupied areas stay protected behind containment." },
-      { name: "Structural demolition", detail: "Full takedowns and selective structural separations planned around utilities, permits, environmental controls, and adjacent property." },
-      { name: "Concrete scanning, cutting, and repair", detail: "GPR scanning locates embedded utilities and post-tension cables before precision cutting, removal, pour-backs, and repairs." },
-      { name: "Active-facility work", detail: "Healthcare and commercial work planned around continuing operations.", href: "/demolition#healthcare" },
-      { name: "Waste hauling", detail: "In-house dumpsters and trucks move debris with the demolition sequence, with material sorting and LEED-aligned load tracking." },
-      { name: "Final turnover", detail: "A cleared work area left ready for the trade that follows.", href: "/demolition#record" },
+      { name: "Specialty demolition", detail: "Infection-control containment, HEPA air filtration, dust barriers, and low-vibration techniques for active hospitals and live commercial facilities.", href: "/demolition#healthcare" },
+      { name: "Selective interior demolition", detail: "Precision strip-outs of interior partitions, ceilings, MEP disconnects, millwork, and finishes while adjacent structures and occupied spaces remain protected.", href: "/demolition#healthcare" },
+      { name: "Total and structural demolition", detail: "Full building takedowns, structural separations, slab and foundation removals, and engineered demolition sequencing planned around utilities and permits." },
+      { name: "Site preparation and clearing", detail: "Mass site clearing, structure removal, grading preparation, excavation support, and site logistics for new construction.", href: "/demolition#record" },
+      { name: "Concrete scanning, cutting, and repair", detail: "Ground-penetrating radar (GPR) utility scanning, precision slab sawing, core drilling, trenching, pour-backs, and structural concrete repair." },
+      { name: "Robotic and precision demolition", detail: "Remote-controlled electric and hydraulic demolition robots for zero-emission, low-noise, and confined-space interior removal." },
+      { name: "Preconstruction, permitting, and logistics", detail: "Site assessments, engineered demolition plans, environmental controls, utility disconnects, and coordinated hauling schedules." },
     ],
     feature: {
       title: "Baptist Medical Arts Building",
@@ -224,14 +227,14 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
   },
   "waste-management": {
     slug: "waste-management",
-    index: "02",
+    index: "03",
     name: "JZ Waste Management",
     shortName: "Waste Management",
     legalName: "A JZ Group company",
-    discipline: "Dumpsters / Hauling / Site support",
-    headline: "Keep the site moving.",
+    discipline: "Dumpsters / Hauling / Site Logistics",
+    headline: "Keep the site clear and productive.",
     introduction:
-      "Dumpsters, debris hauling, temporary fencing, and cleanup support for contractors who need material to keep moving without slowing the work.",
+      "Roll-off dumpsters, scheduled debris hauling, temporary fencing, and site cleanup labor coordinated around the pace of construction.",
     email: "estimating@jzwastemanagement.com",
     hero: {
       type: "video",
@@ -315,14 +318,14 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
   },
   construction: {
     slug: "construction",
-    index: "03",
+    index: "01",
     name: "JZ Construction",
     shortName: "Construction",
     legalName: "A JZ Group company",
-    discipline: "Commercial / Interiors / Field execution",
-    headline: "Field execution, made visible.",
+    discipline: "General Contracting / Subcontracting / Commercial Interiors",
+    headline: "General contracting and disciplined trade execution.",
     introduction:
-      "Field-ready construction for framing, drywall, finishes, concrete support, remodeling, and site preparation across South Florida.",
+      "Full-scope general contracting, preconstruction, commercial build-outs, multifamily construction, and self-performed specialty trades across South Florida.",
     email: "estimating@jzconstruction.com",
     hero: {
       type: "video",
@@ -330,60 +333,61 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
       poster: "/media/website-photos/construction-framed-interior.webp",
     },
     proof: [
-      { label: "Field start", value: "Site preparation" },
-      { label: "Build", value: "Framing + drywall" },
-      { label: "Handover", value: "Finished space" },
+      { label: "Delivery model", value: "GC + Subcontracting" },
+      { label: "Self-performed", value: "Framing / Drywall / Finishes" },
+      { label: "Field reach", value: "South Florida" },
     ],
     servicesLead:
-      "JZ Construction brings field execution and accountable supervision to commercial interiors, renovations, and supporting concrete scopes.",
+      "Comprehensive general contracting and self-performed trade packages for commercial, healthcare, and multifamily projects.",
     services: [
-      { name: "General contracting", detail: "Preconstruction, estimating, project management, and delivery coordinated from one accountable team." },
-      { name: "Owner representation", detail: "Independent analysis, risk assessment, and progress monitoring that protect the owner's interests through delivery." },
-      { name: "Framing and drywall", detail: "Metal framing, insulation, board, taping, and finish work sequenced with adjacent trades." },
-      { name: "Acoustical ceilings", detail: "Layout, suspension systems, and panel installation coordinated with lighting, HVAC, and fire protection." },
-      { name: "Healthcare specialties", detail: "Wall protection, corner guards, handrails, and impact-resistant systems for hospitals and high-traffic interiors." },
-      { name: "Concrete work", detail: "Scanning, selective removal, pour-backs, and repair coordinated with the engineer's requirements." },
+      { name: "General contracting", detail: "Preconstruction, budgeting, scheduling, permitting, subcontractor coordination, and turnkey delivery managed from one accountable team.", href: "/construction#commercial" },
+      { name: "Commercial build-outs and remodeling", detail: "Interior fit-outs, tenant improvements, retail spaces, and facility modernizations executed with visible field control.", href: "/construction#commercial" },
+      { name: "Framing and drywall", detail: "Heavy-gauge metal framing, shaft walls, drywall, taping, and level-5 finishing sequenced with adjacent trades.", href: "/construction#healthcare" },
+      { name: "Acoustical ceiling systems", detail: "Layout, suspension systems, and panel installation coordinated with lighting, HVAC, and fire protection." },
+      { name: "Healthcare construction specialties", detail: "Infection-control containment, wall protection, crash rails, handrails, and impact-resistant systems for hospitals and clinics.", href: "/construction#healthcare" },
+      { name: "Concrete support and pour-backs", detail: "GPR scanning coordination, selective concrete removal, pour-backs, and structural repairs aligned with engineering specs." },
+      { name: "Owner representation and advisory", detail: "Constructability review, budget verification, risk assessment, and quality control that protect the owner's investment." },
     ],
     feature: {
-      title: "Built by people who understand the full site.",
+      title: "Memorial Cancer Institute",
       description:
-        "The construction team works within the same operating system as JZ's demolition and waste companies, giving overlapping scopes a clearer handoff and a single standard of accountability.",
-      media: "/media/website-photos/construction-project-coordination.webp",
+        "Healthcare interior build-out demonstrating JZ Construction's metal framing, drywall installation, specialty finishes, and coordinated trade delivery.",
+      media: "/media/website-photos/construction-framed-interior.webp",
       mediaType: "image",
       facts: [
-        { label: "Capability", value: "Commercial interiors" },
-        { label: "Delivery", value: "Field-led" },
-        { label: "Region", value: "South Florida" },
+        { label: "Market", value: "Active healthcare" },
+        { label: "Capability", value: "Framing / Drywall / Glazing" },
+        { label: "Delivery", value: "Coordinated trade package" },
       ],
     },
     record: {
-      title: "Construction work organized for rapid project review.",
+      title: "General contracting and commercial construction project records.",
       stats: [
         { value: "50+", label: "Healthcare projects" },
-        { value: "45+", label: "Retail + commercial" },
-        { value: "5+", label: "Years of service" },
+        { value: "45+", label: "Commercial & GC build-outs" },
+        { value: "5+", label: "Years of group service" },
       ],
       sectors: [
         {
           id: "healthcare",
           title: "Healthcare - Build-outs planned around essential operations.",
           paragraph:
-            "JZ Construction works in sensitive medical environments, including interior floor build-outs and complete clinic renovations. Crews coordinate with the project and facility teams to limit disruption to patients, staff, access, and essential services.",
+            "JZ Construction delivers healthcare interior build-outs and clinic renovations with strict ICRA compliance. Crews coordinate with facility teams to safeguard patient care, staff access, and life-safety systems while construction proceeds.",
           cards: [
-            { title: "Joe DiMaggio Children's Hospital" },
-            { title: "UHealth" },
-            { title: "Memorial Healthcare" },
+            { title: "Memorial Cancer Institute", subtitle: "Interior build-out & finishes" },
+            { title: "Joe DiMaggio Children's Hospital", subtitle: "Specialized clinical spaces" },
+            { title: "UHealth Medical Center", subtitle: "Floor build-outs & renovations" },
           ],
         },
         {
           id: "commercial",
           title: "Commercial - High-traffic spaces transformed with control.",
           paragraph:
-            "Commercial work includes interior store build-outs, retail and entertainment environments, office support, and active commercial facilities, coordinated with owners, property managers, developers, and surrounding businesses.",
+            "Commercial work includes general contracting, full tenant build-outs, retail and office renovations, and municipal facility upgrades, coordinated with owners, property managers, and adjacent tenants.",
           cards: [
-            { title: "Integrated Cooling Solutions", subtitle: "West Palm Beach" },
-            { title: "Clerk of County Commissioners", subtitle: "Ninth-floor vault expansion" },
-            { title: "Coral Gables Minorca Garage", subtitle: "Temporary offices" },
+            { title: "Integrated Cooling Solutions", subtitle: "West Palm Beach / Commercial general contracting" },
+            { title: "Clerk of County Commissioners", subtitle: "Ninth-floor vault expansion & secure renovation" },
+            { title: "Coral Gables Minorca Garage", subtitle: "Commercial fit-out & temporary offices" },
           ],
         },
       ],
@@ -391,29 +395,31 @@ export const templates: Record<TemplateSlug, DivisionTemplateData> = {
     about: {
       title: "Grown from disciplined field execution.",
       paragraphs: [
-        "JZ Construction grew from the dependable field performance established through JZ's demolition work, as clients increasingly relied on the team to manage complex scopes beyond a single trade. Today it operates as an integrated general-contracting and subcontracting platform serving healthcare, commercial, mixed-use, and specialty work across South Florida.",
-        "The goal on every project is the same: make the building process clear, reliable, and well managed — from consulting and preconstruction through renovation, specialty trades, and final delivery — with a site-specific safety program built on training, OSHA 30-hour credentials, job-hazard analysis, and active field oversight.",
+        "JZ Construction operates as both an integrated general contractor and a specialized trade contractor, managing complete project delivery while self-performing drywall, framing, acoustical ceilings, and specialty finishes across South Florida.",
+        "The team provides single-source accountability from preconstruction estimating and scheduling through final inspections and closeout. Every project is backed by OSHA 30-hour leadership, job-hazard analyses, and seamless field coordination with JZ Demolition and JZ Waste Management.",
       ],
     },
     team: [
       { name: "Alexander DeArmas", role: "President", image: "/media/jzg/team-alex-dearmas.webp" },
       { name: "Christopher Carter", role: "Vice President / Lead Estimator", image: "/media/jzg/team-chris-carter.webp" },
+      { name: "Luis Perez", role: "Director of Construction" },
       { name: "Alberto DeArmas", role: "Head of Development" },
       { name: "Zenaida Balseiro", role: "Secretary" },
       { name: "Alfredo Valdez", role: "Project Manager" },
       { name: "Alejandro Osorio", role: "Superintendent" },
     ],
     process: [
-      { number: "01", title: "Scope", description: "Confirm the plans, field conditions, interfaces, and responsible parties." },
-      { number: "02", title: "Schedule", description: "Sequence labor and material around the project team's milestones." },
-      { number: "03", title: "Build", description: "Execute with experienced supervision and visible field coordination." },
-      { number: "04", title: "Handover", description: "Close the details and turn over a clean, finished environment." },
+      { number: "01", title: "Scope", description: "Confirm constructability, field conditions, project plans, and milestones." },
+      { number: "02", title: "Schedule", description: "Sequence labor, materials, and trade handoffs around project targets." },
+      { number: "03", title: "Build", description: "Execute with direct supervision, self-performed trades, and field quality control." },
+      { number: "04", title: "Handover", description: "Complete punch-list items, close out documentation, and turn over clean space." },
     ],
     faqs: [
-      { question: "Does JZ work as a general contractor or a subcontractor?", answer: "Both. JZ delivers full general-contracting and owner-representation services, and self-performs drywall, framing, ceilings, specialties, and concrete as a subcontractor within one standard of field control." },
-      { question: "What happens in preconstruction?", answer: "Cost estimating, budgeting, constructability review, value analysis, risk identification, and procurement planning — so the delivery plan starts with fewer unknowns." },
-      { question: "How is safety managed on site?", answer: "Field personnel use appropriate PPE and follow site-specific protocols. Crews maintain CPR and first-aid credentials, OSHA 30-hour training, and equipment certifications for aerial lifts, forklifts, and telehandlers, supported by toolbox talks and regular inspections." },
-      { question: "Can JZ handle work in active healthcare facilities?", answer: "Yes. Healthcare build-outs and renovations are coordinated with facility teams to protect patients, staff, access, and essential services while the work proceeds." },
+      { question: "Does JZ work as a general contractor or a subcontractor?", answer: "Both. JZ Construction delivers full general-contracting and owner-representation services, and also self-performs metal framing, drywall, acoustical ceilings, and specialty finishes as a specialized subcontractor." },
+      { question: "What happens in preconstruction?", answer: "Cost estimating, constructability analysis, value engineering, risk identification, phasing logistics, and procurement planning to eliminate unknowns before ground-break." },
+      { question: "How is safety managed on site?", answer: "Field crews follow site-specific safety plans with OSHA 30-hour supervisory oversight, daily job-hazard analyses (JHA), mandatory PPE, and equipment certifications for lifts and machinery." },
+      { question: "Can JZ handle work in active healthcare facilities?", answer: "Yes. Healthcare build-outs are executed with strict ICRA infection-control barriers, negative air machines, HEPA filtration, and close coordination with hospital facilities staff." },
+      { question: "What geographic areas are served?", answer: "Miami-Dade, Broward, Palm Beach, and surrounding South Florida commercial markets." },
     ],
     close: "Bring us the scope. We will bring the field plan.",
   },

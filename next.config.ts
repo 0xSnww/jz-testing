@@ -4,6 +4,10 @@ const divisionPattern = ":division(demolition|construction|waste-management|deve
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Keep the shared 127.0.0.1 preview URL fully hydrated in development.
+  // Without this, Next blocks its own chunks/HMR and DivisionSequence stays
+  // in the server-rendered static fallback instead of running the fan-out.
+  allowedDevOrigins: ["127.0.0.1"],
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1600, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -11,7 +15,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Consolidated pages (2026 site simplification). Old URLs stay reachable.
+      // Consolidated General Contractor site. Legacy URLs cleanly route to section anchors.
       { source: "/values", destination: "/about", permanent: true },
       { source: "/templates", destination: "/", permanent: true },
       { source: "/templates/:slug", destination: "/:slug", permanent: true },

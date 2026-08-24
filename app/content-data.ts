@@ -104,9 +104,29 @@ export const groupPages: Record<string, ContentPageData> = {
     category: "company",
     title: "A family legacy built into one operating group.",
     introduction:
-      "JZ Group brings demolition, construction, waste management, and development together so clients can move through complex work with fewer handoffs and one shared standard.",
-    actions: [{ label: "Meet the four companies", href: "/#group" }],
+      "JZ Group brings general contracting, construction, specialty demolition, waste management, and development together under one umbrella — giving clients single-source accountability, disciplined field execution, and fewer handoffs.",
+    actions: [{ label: "Explore the four companies", href: "/#companies" }],
     sections: [
+      {
+        id: "identity",
+        title: "Local accountability with the resources of one coordinated group.",
+        layout: "media-split",
+        paragraphs: [
+          "JZ Group is a South Florida general contractor and family-led operating group built for projects where schedule, safety, and continuity matter. Clients work with one accountable team while drawing on four specialized in-house companies.",
+          "The group supports the complete project lifecycle: preconstruction and estimating, specialty demolition, commercial construction, site logistics and waste hauling, clean turnover, and long-term development oversight.",
+        ],
+      },
+      {
+        id: "record",
+        title: "A record built across active, occupied, and complex environments.",
+        layout: "portfolio",
+        cards: [
+          { title: "45+", subtitle: "Commercial and general-contracting build-outs" },
+          { title: "50+", subtitle: "Healthcare projects" },
+          { title: "25+", subtitle: "Education projects" },
+          { title: "33+", subtitle: "Business and community projects" },
+        ],
+      },
       {
         id: "history",
         title: "Founder - Jorge Balseiro",
@@ -119,55 +139,81 @@ export const groupPages: Record<string, ContentPageData> = {
       },
       {
         id: "mission",
-        title: "High-quality work, coordinated from one group.",
+        title: "High-quality project delivery, coordinated from one group.",
         layout: "chapter",
         paragraphs: [
-          "JZ Group provides high-quality services in demolition, construction, property development, and waste removal. Its professionals are committed to quality and efficiency on every project.",
-          "The group coordinates the machinery, tools, supplies, planning, and field support needed to complete the work. The goal is a clear process, dependable execution, and a result the client can stand behind.",
+          "JZ Group provides comprehensive general contracting, commercial construction, specialty demolition, waste management, and property development across South Florida.",
+          "By coordinating preconstruction, labor, machinery, specialty trades, and site hauling under one umbrella, JZ eliminates friction between phases and delivers predictable, accountable results.",
         ],
       },
       {
         id: "standards",
-        title: "One standard for how the work gets done.",
+        title: "One standard across every trade and handoff.",
         layout: "principles",
         paragraphs: [
-          "The divisions have different responsibilities, but they operate around the same expectations. JZ Demolition defines and clears the scope. JZ Waste Management keeps material and site logistics moving. JZ Construction carries the project into the build. JZ Development extends the view through planning, delivery, and long-term value.",
+          "Each company in the JZ portfolio brings distinct capabilities, but all operate under one standard of field discipline. JZ Demolition clears the scope with precision. JZ Waste Management keeps site logistics moving. JZ Construction drives general contracting, framing, and finishes. JZ Development extends the lifecycle through long-term value.",
         ],
         cards: [
           {
             title: "Safety first",
             description:
-              "Every project is approached with safety protocols intended to protect the team, the client, the public, and the operations around the work.",
+              "Every project operates under site-specific safety protocols, OSHA 30-hour supervision, and infection-control standards that protect crews, clients, and active facilities.",
           },
           {
             title: "Integrity",
             description:
-              "JZ Group operates with honesty, accountability, and transparency, including clear communication and dependable follow-through.",
+              "JZ Group operates with transparency, direct communication, and dependable follow-through from initial estimating to final punch-list closeout.",
           },
           {
             title: "Excellence",
             description:
-              "Planning, execution, cleanup, craftsmanship, and reliability are treated as parts of the same deliverable.",
+              "Preconstruction planning, self-performed craftsmanship, clean turnover, and schedule adherence are treated as essential parts of one deliverable.",
           },
           {
             title: "Community commitment",
             description:
-              "The work affects more than buildings. JZ Group aims to support safer, cleaner, and stronger communities through every service lane.",
+              "The work extends beyond jobsites. JZ Group supports safer, cleaner, and stronger South Florida communities through every project lane.",
+          },
+        ],
+      },
+      {
+        id: "markets",
+        title: "Where the operating model creates the most value.",
+        layout: "directory",
+        paragraphs: [
+          "JZ is structured for scopes that reward tight coordination between planning, field protection, construction, and turnover.",
+        ],
+        cards: [
+          {
+            title: "Active healthcare",
+            description: "Contained demolition and construction sequenced around patients, staff, infection-control requirements, and overnight work windows.",
+          },
+          {
+            title: "Commercial interiors",
+            description: "General contracting, framing, drywall, ceilings, glazing, finishes, and specialty trade coordination for occupied and fast-track environments.",
+          },
+          {
+            title: "Education and civic work",
+            description: "Controlled field execution, clean logistics, and dependable turnover for facilities that continue serving the public during construction.",
+          },
+          {
+            title: "Site logistics and hauling",
+            description: "Roll-off dumpsters, scheduled debris removal, temporary fencing, cleanup labor, and recycling coordinated with the active construction schedule.",
           },
         ],
       },
       {
         id: "leadership",
-        title: "The company behind every handoff.",
+        title: "The leadership behind every project.",
         layout: "roster",
         cards: leadershipCards,
       },
       {
         id: "field",
-        title: "Experience where the work happens.",
+        title: "Field leadership where the work happens.",
         layout: "roster",
         paragraphs: [
-          "JZ Group hires verified, experienced people and relies on field leadership to manage work according to project requirements, schedule, safety expectations, and the conditions around each scope.",
+          "JZ Group deploys verified, experienced superintendents to manage every jobsite according to project specifications, milestone schedules, and strict safety standards.",
         ],
         cards: [
           { title: "Yacel Frontela", subtitle: "Lead Superintendent" },
@@ -178,9 +224,9 @@ export const groupPages: Record<string, ContentPageData> = {
       },
     ],
     related: [
-      { title: "Safety", subtitle: "The operating standard behind the work", href: "/safety" },
+      { title: "Safety standard", subtitle: "The operational discipline behind the work", href: "/safety" },
       { title: "Across JZ projects", subtitle: "Browse work by company and market", href: "/#projects" },
-      { title: "Discuss a project", subtitle: "Route the scope to the right division", href: "/contact" },
+      { title: "Discuss a project", subtitle: "Route your scope to estimating", href: "/contact" },
     ],
     sourceUrl: "https://www.jz-groupmiami.com/about-us",
   },
@@ -190,7 +236,7 @@ export const groupPages: Record<string, ContentPageData> = {
     category: "safety",
     title: "Safety is part of the deliverable.",
     introduction:
-      "In active hospitals, occupied facilities, and complex commercial environments, safe work depends on planning, communication, controlled access, experienced supervision, and disciplined execution.",
+      "Across general contracting, specialty demolition, and field execution, safe work depends on preconstruction planning, controlled access, OSHA-certified supervision, and active-facility protections.",
     sections: [
       {
         id: "planning",
@@ -229,6 +275,7 @@ export const groupPages: Record<string, ContentPageData> = {
     ],
     related: [
       { title: "Active hospital demolition", subtitle: "JZ Demolition", href: "/demolition#healthcare" },
+      { title: "Commercial build-outs", subtitle: "JZ Construction", href: "/construction#commercial" },
       { title: "Request qualifications", subtitle: "Estimating", href: "/contact" },
     ],
     sourceUrl: "https://www.jz-groupmiami.com/",
@@ -237,17 +284,17 @@ export const groupPages: Record<string, ContentPageData> = {
     key: "contact",
     path: "contact",
     category: "contact",
-    title: "Send the scope once. We will route it to the right company.",
+    title: "Send the scope once. We route it to the right company.",
     introduction:
-      "Share the project type, location, facility status, timeline, and available documents. The group can route demolition, construction, waste management, and development inquiries from one intake.",
+      "Share the project type, location, facility status, timeline, and available plans. JZ Group coordinates intake for General Contracting, Demolition, Construction, Waste Management, and Development inquiries.",
     sections: [
       {
         id: "contacts",
         title: "Four service lanes. One phone number.",
         layout: "contact",
         cards: [
-          { title: "JZ Demolition", subtitle: "estimating@jzdemo.com", href: "mailto:estimating@jzdemo.com" },
           { title: "JZ Construction", subtitle: "estimating@jzconstruction.com", href: "mailto:estimating@jzconstruction.com" },
+          { title: "JZ Demolition", subtitle: "estimating@jzdemo.com", href: "mailto:estimating@jzdemo.com" },
           { title: "JZ Waste Management", subtitle: "estimating@jzwastemanagement.com", href: "mailto:estimating@jzwastemanagement.com" },
           { title: "JZ Development", subtitle: "estimating@jzdevelopment.com", href: "mailto:estimating@jzdevelopment.com" },
         ],

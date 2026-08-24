@@ -43,6 +43,12 @@ const mediaAssets = {
     fit: "cover",
     focus: focus(),
   },
+  jzOperatingGroup: {
+    src: "/media/field-story/one-group.webp",
+    alt: "A JZ Group field leader representing the four coordinated operating companies",
+    fit: "cover",
+    focus: focus("center 35%"),
+  },
   safetyContainmentBarrier: {
     src: "/media/jzg/safety-containment.webp",
     alt: "An infection-control containment barrier built around an active work zone",
@@ -71,7 +77,10 @@ const groupHeroRegistry: Record<string, MediaRef> = {
 
 /** A missing entry intentionally means that no truthful supporting image exists. */
 const sectionMediaRegistry: Record<string, Record<string, MediaRef>> = {
-  about: { field: mediaAssets.jzGroupFieldOps },
+  about: {
+    identity: mediaAssets.jzOperatingGroup,
+    field: mediaAssets.jzGroupFieldOps,
+  },
   safety: { "active-facilities": mediaAssets.safetyAirControl },
 };
 

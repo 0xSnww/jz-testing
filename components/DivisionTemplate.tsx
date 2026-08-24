@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+
 import { divisionContacts } from "@/app/content-data";
 import { displayHeading } from "@/app/display-text";
 import type { DivisionTemplateData } from "@/app/division-data";
@@ -10,6 +10,7 @@ import {
   SectionSpecifications,
 } from "@/components/ContentPage";
 import { DivisionHeader } from "@/components/SiteNavigation";
+import { ArrowGlyph } from "@/components/ArrowGlyph";
 
 function HeroMedia({ data }: { data: DivisionTemplateData }) {
   if (data.hero.type === "image" && data.hero.media) {
@@ -56,7 +57,7 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
     <main className={`metric-division metric-division-${data.slug}`}>
       <DivisionHeader division={data.slug} />
 
-      <section className="metric-division-hero" id="top" data-align="center">
+      <section className="metric-division-hero" id="top">
         <div className="metric-division-hero-media"><HeroMedia data={data} /></div>
         <div className="metric-division-hero-shade" />
         <div className="metric-division-hero-copy">
@@ -64,7 +65,7 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
           <div>
             <p>{data.introduction}</p>
             <div>
-              <Link className="metric-button" href={contactHref}>Send a scope <ArrowUpRight aria-hidden="true" size={17} /></Link>
+              <a className="metric-button" href={contactHref}>Send a scope <ArrowGlyph /></a>
               <a className="metric-hero-link" href={`mailto:${data.email}`}>{data.email}</a>
             </div>
           </div>
@@ -72,27 +73,27 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
       </section>
 
       <section className="metric-division-proof" aria-label={`${data.name} project facts`}>
-        <dl>
-          {data.proof.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+        <dl data-reveal="stagger">
+          {data.proof.map((item) => <div key={item.label} data-reveal-item><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
       </section>
 
-      <section className="metric-division-intro" id="capabilities" data-align="center">
-        <h2>{displayHeading(data.servicesLead)}</h2>
+      <section className="metric-division-intro" id="capabilities">
+        <h2 data-reveal="heading">{displayHeading(data.servicesLead)}</h2>
       </section>
 
-      <section className="metric-service-index" aria-label={`${data.name} services`}>
+      <section className="metric-service-index" aria-label={`${data.name} services`} data-reveal="stagger">
         {data.services.map((service) => {
           const content = (
             <>
               <h3>{displayHeading(service.name)}</h3>
               <p>{service.detail}</p>
-              <ArrowUpRight aria-hidden="true" size={24} />
+              <ArrowGlyph />
             </>
           );
           return service.href
-            ? <Link href={service.href} key={service.name}>{content}</Link>
-            : <article key={service.name}>{content}</article>;
+            ? <a href={service.href} key={service.name} data-reveal-item>{content}</a>
+            : <article key={service.name} data-reveal-item>{content}</article>;
         })}
       </section>
 
@@ -104,7 +105,7 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
             data-layout="specifications"
             data-card-count={data.specifications.items.length}
           >
-            <header>
+            <header data-reveal="heading">
               <h2>{displayHeading(data.specifications.title)}</h2>
             </header>
             <SectionSpecifications
@@ -116,9 +117,9 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
       ) : null}
 
       <section className="metric-division-feature" id="proof">
-        <div className="metric-division-feature-media"><FeatureMedia data={data} /></div>
+        <div className="metric-division-feature-media" data-reveal="media"><FeatureMedia data={data} /></div>
         <div className="metric-division-feature-shade" />
-        <div className="metric-division-feature-copy">
+        <div className="metric-division-feature-copy" data-reveal="copy">
           <h2>{displayHeading(data.feature.title)}</h2>
           <div>
             <p>{data.feature.description}</p>
@@ -134,15 +135,14 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
               className="metric-content-section"
               id="record"
               data-layout="editorial"
-              data-align="center"
             >
-              <header>
+              <header data-reveal="heading">
                 <h2>{displayHeading(data.record.title)}</h2>
               </header>
               {data.record.stats?.length ? (
-                <div className="metric-content-stats" aria-label={`${data.name} project record facts`}>
+                <div className="metric-content-stats" aria-label={`${data.name} project record facts`} data-reveal="stagger">
                   {data.record.stats.map((stat) => (
-                    <div key={stat.label}>
+                    <div key={stat.label} data-reveal-item>
                       <strong>{stat.value}</strong>
                       <span>{stat.label}</span>
                     </div>
@@ -159,10 +159,10 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
                 data-card-count={sector.cards.length}
                 key={sector.id}
               >
-                <header>
+                <header data-reveal="heading">
                   <h2>{displayHeading(sector.title)}</h2>
                 </header>
-                <div className="metric-content-body">
+                <div className="metric-content-body" data-reveal="copy">
                   <p>{sector.paragraph}</p>
                 </div>
                 <SectionCards cards={sector.cards} />
@@ -179,10 +179,10 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
           data-layout={data.team?.length ? "roster" : "editorial"}
           data-card-count={data.team?.length}
         >
-          <header>
+          <header data-reveal="heading">
             <h2>{displayHeading(data.about.title)}</h2>
           </header>
-          <div className="metric-content-body">
+          <div className="metric-content-body" data-reveal="copy">
             {data.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
           {data.team?.length ? (
@@ -200,12 +200,12 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
       </div>
 
       <section className="metric-division-process" id="process">
-        <header>
+        <header data-reveal="heading">
           <h2>One clear sequence</h2>
         </header>
-        <ol>
+        <ol data-reveal="stagger">
           {data.process.map((step) => (
-            <li key={step.number}>
+            <li key={step.number} data-reveal-item>
               <span className="metric-division-process-number" aria-hidden="true">{step.number}</span>
               <div>
                 <h3>{displayHeading(step.title)}</h3>
@@ -218,10 +218,10 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
 
       {data.faqs?.length ? (
         <section className="metric-faq" id="questions">
-          <header>
+          <header data-reveal="heading">
             <h2>Common questions</h2>
           </header>
-          <div>
+          <div data-reveal="fade">
             {data.faqs.map((faq) => (
               <details key={faq.question}>
                 <summary>{faq.question}<i aria-hidden="true">+</i></summary>
@@ -232,19 +232,19 @@ export function DivisionTemplate({ data }: { data: DivisionTemplateData }) {
         </section>
       ) : null}
 
-      <section className="metric-division-contact" id="contact">
+      <section className="metric-division-contact" id="contact" data-reveal="heading">
         <h2>{displayHeading(data.close)}</h2>
         <div>
-          <Link href={contactHref}>Send project details <ArrowUpRight aria-hidden="true" size={22} /></Link>
+          <a href={contactHref}>Send project details <ArrowGlyph /></a>
           <a href="tel:+13057932984">{contact.phone}</a>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
         </div>
       </section>
 
       <footer className="metric-subpage-footer">
-        <div><strong>{data.name}</strong><span>{contact.address}</span></div>
+        <div><strong>{data.name}</strong><span>{data.legalName}</span><span>{contact.address}</span></div>
         <div><span>South Florida</span><a href="tel:+13057932984">{contact.phone}</a></div>
-        <div><Link href="/">JZ Group</Link><Link href={contactHref}>Contact</Link></div>
+        <div><Link href="/">Back to JZ Group</Link><a href={contactHref}>Contact</a></div>
       </footer>
     </main>
   );

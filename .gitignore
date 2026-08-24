@@ -27,6 +27,8 @@ Thumbs.db
 
 # Local editor/agent tooling
 .claude/
+.nav-evidence/
+.pnpm-store/
 
 # Stale editor duplicates ("File 2.tsx") — superseded, not imported
 *\ [0-9].ts

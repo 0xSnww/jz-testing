@@ -6,7 +6,7 @@ import { templateOrder } from "@/app/division-data";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
   return [
-    { url: base, changeFrequency: "monthly", priority: 1 },
+    { url: base, changeFrequency: "weekly", priority: 1 },
     ...templateOrder.map((division) => ({
       url: `${base}/${division}`,
       changeFrequency: "monthly" as const,
@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publicContentRoutes.map((route) => ({
       url: `${base}${route}`,
       changeFrequency: "monthly" as const,
-      priority: route.split("/").length <= 2 ? 0.8 : 0.7,
+      priority: 0.8,
     })),
   ];
 }
